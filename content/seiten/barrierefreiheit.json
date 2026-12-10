@@ -1,0 +1,31 @@
+{
+  "titel": "Barrierefreiheit",
+  "beschreibung": "Erklärung zur Barrierefreiheit der Website der Beckmann Elektronik GmbH.",
+  "abschnitte": [
+    {
+      "typ": "rechtstext",
+      "ueberschrift": "Erklärung zur Barrierefreiheit",
+      "_hinweis": "Diese Erklärung beschreibt die alte WordPress-Seite (OneTap-Werkzeugleiste, reCAPTCHA). Nach dem Umzug bitte prüfen und anpassen.",
+      "absaetze": [
+        "Die Beckmann Elektronik GmbH ist bemüht, ihre Website im Einklang mit den nationalen Rechtsvorschriften zur Umsetzung der Richtlinie (EU) 2016/2102 des Europäischen Parlaments und des Rates barrierefrei zugänglich zu machen. Diese Erklärung zur Barrierefreiheit gilt für die Website beckmann-elektronik.de.",
+        "## Stand der Vereinbarkeit mit den Anforderungen",
+        "Diese Website ist wegen der folgenden Ausnahmen weitestgehend mit den Richtlinien zur Barrierefreiheit (WCAG 2.1 AA bzw. der harmonisierten europäischen Norm EN 301 549) vereinbar. Sämtliche redaktionellen und technischen Inhalte, einschließlich aller visuellen Kontraste, Menüstrukturen und der zugrundeliegenden HTML-Code-Struktur, wurden vollständig optimiert und erfüllen die gesetzlichen Vorgaben.",
+        "## Nicht barrierefreie Inhalte",
+        "Die nachstehend aufgeführten Inhalte sind aus den folgenden Gründen als Ausnahmen nicht barrierefrei:",
+        "Inhalte und Sicherheitsdienste von Drittanbietern:",
+        "- Eingebundene Sicherheits- und Validierungsdienste (wie Turnstile oder Google reCAPTCHA) sowie die Platzhalter für externe Medien (z. B. Vimeo/YouTube) liegen außerhalb unseres direkten technischen Einflussbereichs. Diese Elemente werden von den jeweiligen Drittanbietern bereitgestellt und können in Einzelfällen Barrieren bei der reinen Tastaturnavigation oder für Screenreader aufweisen.",
+        "## Zusätzliche Unterstützung",
+        "Zur Unterstützung von Menschen mit visuellen, kognitiven oder motorischen Einschränkungen haben wir zudem eine Barrierefreiheits-Werkzeugleiste (OneTap) integriert. Diese ermöglicht zusätzliche individuelle Anpassungen der Kontraste, Schriftgrößen sowie die Aktivierung spezieller Profile (z. B. für Epilepsie-Schutz oder ADHS-Optimierung).",
+        "## Erstellung dieser Erklärung zur Barrierefreiheit",
+        "Diese Erklärung wurde am 16. September 2026 aktualisiert. Die Bewertung der Barrierefreiheit basiert auf einer im eigenen Auftrag durchgeführten Selbstbewertung unter Zuhilfenahme automatisierter Prüftools (wie dem WAVE Web Accessibility Evaluation Tool).",
+        "## Feedback und Kontaktangaben",
+        "Wenn Ihnen trotz unserer umfassenden Bereinigungen Mängel oder Barrieren auf unserer Website auffallen, können Sie uns diese jederzeit mitteilen.",
+        "Kontakt für Barrierefreiheits-Anfragen:\nBeckmann Elektronik GmbH, Dieselstraße 7, 85232 Bergkirchen\nE-Mail: info@beckmann-elektronik.de\nTelefon: +49 (0) 8131 3118-0",
+        "## Durchsetzungsverfahren (Schlichtungsstelle)",
+        "Sollten Sie auf Ihre Anfrage über den oben genannten Kontakt keine Antwort erhalten oder die Antwort aus Ihrer Sicht unzureichend sein, können Sie sich an die zuständige Durchsetzungs- und Schlichtungsstelle wenden.",
+        "In Bayern ist dafür das Landesamt für Digitalisierung, Breitband und Vermessung zuständig:",
+        "Landesamt für Digitalisierung, Breitband und Vermessung\nIT-Dienstleistungszentrum des Freistaats Bayern\nDurchsetzungs- und Schlichtungsstelle für barrierefreie Informationstechnik\nSt.-Martin-Straße 47\n81541 München\nE-Mail: bitv@bayern.de\nWebsite: www.ldbv.bayern.de/digitalisierung/bitv.html"
+      ]
+    }
+  ]
+}

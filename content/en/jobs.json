@@ -1,0 +1,110 @@
+{
+  "_hinweis": "Job openings (English). Same structure as content/jobs.json; keep 'slug' identical to the German entry.",
+  "gemeinsam": {
+    "wir_bieten_titel": "What we offer…",
+    "wir_bieten": [
+      "Spacious, modern office",
+      "Fully equipped kitchen in the office",
+      "Working from home possible",
+      "Equipment for your home office",
+      "Individual training opportunities",
+      "Performance-related pay",
+      "Long-term prospects"
+    ],
+    "bewerben_text": "Want to get started right away and talk to us? Send us your CV and your contact details. We'll get back to you!",
+    "bewerben_kontakt": "Your careers contact: karriere@beckmann-elektronik.de · Beckmann Elektronik GmbH · Dieselstraße 7, 85232 Bergkirchen, Germany"
+  },
+  "eintraege": [
+    {
+      "slug": "sales-representative-baden-wuerttemberg-mfd",
+      "uebersetzung_von": "mitarbeiterin-vertrieb-baden-wuerttemberg-mwd",
+      "titel": "Sales Representative Baden-Württemberg (m|f|d)",
+      "einleitung": "For more than 40 years, everything here has revolved around people. We believe that building a shared foundation of trust and knowledge helps bring out the best in all of us. As specialists in our industry, we know that not everyone has to be able to do everything. But we do know that as a team we can achieve anything. We are looking for reinforcement for our Baden-Württemberg sales territory. You work from home and spend about half your time on site with our customers, usually on day trips.",
+      "listen": [
+        {
+          "titel": "You are…",
+          "punkte": [
+            "sales-minded and enjoy advising customers, selling and building long-term business relationships.",
+            "independent and structured in the way you work.",
+            "interested in technology and have a good technical understanding.",
+            "willing to travel within Baden-Württemberg (about 50% of working time, usually day trips)."
+          ]
+        },
+        {
+          "titel": "You have…",
+          "punkte": [
+            "experience in sales or customer care.",
+            "business-fluent German and good English.",
+            "ideally some first experience with AI tools.",
+            "the drive to get to know our portfolio of electronic components – previous knowledge is not a must."
+          ]
+        },
+        {
+          "titel": "You are looking for…",
+          "punkte": [
+            "a role with personal responsibility and development prospects in technical sales.",
+            "thorough, step-by-step onboarding into products, customers and sales territory.",
+            "an experienced team that supports you, challenges you and helps you grow.",
+            "the freedom to work from home."
+          ]
+        },
+        {
+          "titel": "You will…",
+          "punkte": [
+            "look after our existing customers in Baden-Württemberg and expand our cooperation with them.",
+            "win new projects with existing customers.",
+            "advise customers on electronic components from a technical and commercial point of view.",
+            "prepare quotations and actively follow them up.",
+            "work closely with inside sales, purchasing and logistics at our headquarters.",
+            "gradually take over responsibility for your territory after onboarding."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "internal-sales-representative-mfd",
+      "uebersetzung_von": "mitarbeiterin-vertriebsinnendienst-mwd",
+      "titel": "Inside Sales Representative (m|f|d)",
+      "einleitung": "For more than 40 years, everything here has revolved around people. We believe that building a shared foundation of trust and knowledge helps bring out the best in all of us. As specialists in our industry, we know that not everyone has to be able to do everything. But we do know that as a team we can achieve anything.",
+      "listen": [
+        {
+          "titel": "You are…",
+          "punkte": [
+            "commercially well-grounded and solution-oriented.",
+            "well organised and a strong team player.",
+            "a strong negotiator and enjoy working with customers."
+          ]
+        },
+        {
+          "titel": "You have…",
+          "punkte": [
+            "good German and can also express yourself in English.",
+            "several years of professional experience in inside sales.",
+            "strong communication skills and negotiating skills.",
+            "very good knowledge of Microsoft Office, Excel and Outlook."
+          ]
+        },
+        {
+          "titel": "You are looking for…",
+          "punkte": [
+            "the freedom to apply your knowledge and learn new things.",
+            "a team that supports you, challenges you and helps you grow.",
+            "a working relationship based on trust and communication on an equal footing.",
+            "a permanent position."
+          ]
+        },
+        {
+          "titel": "You will…",
+          "punkte": [
+            "independently look after our long-standing customers.",
+            "identify the needs of existing customers on your own and develop solutions in the team.",
+            "live our DNA in every customer contact.",
+            "actively follow up quotations and provide customer-specific service.",
+            "handle administrative tasks in the customer's interest.",
+            "work on projects together with the team – specifically with sales, engineering and purchasing."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "_hinweis": "Stellenangebote. Neue Stelle = einen Eintrag kopieren und anpassen. 'slug' ist der Teil der Adresse (#/karriere/slug), nur Kleinbuchstaben und Bindestriche.",
+  "gemeinsam": {
+    "wir_bieten_titel": "Das bieten wir…",
+    "wir_bieten": ["Großzügiges und modernes Büro", "Vollausgestattete Küche im Officebereich", "Homeoffice möglich", "Ausstattung für Homeoffice", "Individuelle Weiterbildungsmöglichkeiten", "Leistungsabhängige Vergütung", "Langfristige Perspektive"],
+    "bewerben_text": "Du willst gleich loslegen und mit uns ins Gespräch kommen? Schicke uns deinen Lebenslauf und deine Kontaktdaten. Wir melden uns bei dir!",
+    "bewerben_kontakt": "Dein Karriere-Kontakt: karriere@beckmann-elektronik.de · Beckmann Elektronik GmbH · Dieselstraße 7, 85232 Bergkirchen"
+  },
+  "eintraege": [
+    {
+      "slug": "mitarbeiterin-vertrieb-baden-wuerttemberg-mwd",
+      "titel": "MitarbeiterIn Vertrieb Baden-Württemberg (m|w|d)",
+      "einleitung": "Seit über 40 Jahren dreht sich bei uns alles um Menschen. Wir glauben, dass der Aufbau einer gemeinsamen Vertrauens- und Wissensgrundlage dazu beiträgt, das Beste aus uns allen herauszuholen. Als Spezialist unserer Branche ist uns klar, dass nicht jeder alles können muss. Aber wir wissen: als Team können wir alles erreichen. Für unser Vertriebsgebiet Baden-Württemberg suchen wir Verstärkung. Du arbeitest im Homeoffice und bist etwa die Hälfte deiner Zeit bei unseren Kunden vor Ort, meist auf Tagesreisen.",
+      "listen": [
+        { "titel": "Du bist…", "punkte": ["vertriebsorientiert und hast Freude an Kundenberatung, Verkauf und langfristigen Geschäftsbeziehungen.", "selbstständig und strukturiert in Deiner Arbeitsweise.", "technisch interessiert und hast ein gutes technisches Verständnis.", "reisebereit innerhalb Baden-Württembergs (ca. 50 % der Arbeitszeit, in der Regel Tagesreisen)."] },
+        { "titel": "Du hast…", "punkte": ["Erfahrung im Vertrieb bzw. in der Kundenbetreuung.", "verhandlungssichere Deutschkenntnisse und gute Englischkenntnisse.", "idealerweise erste Erfahrung mit KI-Tools.", "Lust, Dich in unser Produktportfolio elektronischer Bauelemente einzuarbeiten – Vorkenntnisse sind kein Muss."] },
+        { "titel": "Du suchst…", "punkte": ["eine eigenverantwortliche Aufgabe mit Entwicklungsperspektive im technischen Vertrieb.", "eine fundierte, schrittweise Einarbeitung in Produkte, Kunden und Vertriebsgebiet.", "ein erfahrenes Team, das Dich fördert, fordert und unterstützt.", "die Freiheit, von zu Hause aus zu arbeiten."] },
+        { "titel": "Du wirst…", "punkte": ["unsere Bestandskunden in Baden-Württemberg betreuen und die Zusammenarbeit ausbauen.", "neue Projekte bei bestehenden Kunden gewinnen.", "Kunden technisch und kaufmännisch zu elektronischen Bauelementen beraten.", "Angebote erstellen und aktiv nachverfolgen.", "eng mit Vertriebsinnendienst, Einkauf und Logistik an unserem Hauptstandort zusammenarbeiten.", "nach der Einarbeitung schrittweise die Verantwortung für Dein Gebiet übernehmen."] }
+      ]
+    },
+    {
+      "slug": "mitarbeiterin-vertriebsinnendienst-mwd",
+      "titel": "MitarbeiterIn Vertriebsinnendienst (m|w|d)",
+      "einleitung": "Seit über 40 Jahren dreht sich bei uns alles um Menschen. Wir glauben, dass der Aufbau einer gemeinsamen Vertrauens- und Wissensgrundlage dazu beiträgt, das Beste aus uns allen herauszuholen. Als Spezialist unserer Branche ist uns klar, dass nicht jeder alles können muss. Aber wir wissen: als Team können wir alles erreichen.",
+      "listen": [
+        { "titel": "Du bist…", "punkte": ["kaufmännisch fundiert und lösungsorientiert.", "gut organisiert und stark im Team.", "verhandlungsstark und hast Spaß im Umgang mit Kunden."] },
+        { "titel": "Du hast…", "punkte": ["gute Deutschkenntnisse und kannst Dich auch in Englisch ausdrücken.", "einige Jahre Berufserfahrung im Vertriebsinnendienst.", "eine ausgeprägte Kommunikationsfähigkeit und Verhandlungsgeschick.", "sehr gute Kenntnisse in Microsoft Office, Excel und Outlook."] },
+        { "titel": "Du suchst…", "punkte": ["nach dem Freiraum, Dein Wissen anzuwenden und Neues zu lernen", "nach einem Team, das Dich fördert, fordert und unterstützt.", "ein vertrauensvolles Arbeitsverhältnis und Kommunikation auf Augenhöhe.", "ein unbefristetes Arbeitsverhältnis."] },
+        { "titel": "Du wirst…", "punkte": ["selbstständig unsere langjährigen Kunden betreuen.", "eigenständig Bedürfnisse von Bestandskunden identifizieren und Lösungen im Team entwickeln.", "unsere DNA im Kundenkontakt jederzeit vorleben.", "aktiv Angebote verfolgen und kundenspezifischen Service bieten.", "administrative Tätigkeiten im Sinne des Kunden erledigen.", "an Projekten zusammen mit dem Team arbeiten – konkret mit Vertrieb, Technik und Einkauf."] }
+      ]
+    }
+  ]
+}

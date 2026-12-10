@@ -1,0 +1,22 @@
+{
+  "titel": "Legal notice",
+  "beschreibung": "Legal notice of Beckmann Elektronik GmbH, Dieselstraße 7, 85232 Bergkirchen, Germany.",
+  "abschnitte": [
+    {
+      "typ": "rechtstext",
+      "ueberschrift": "Legal notice",
+      "absaetze": [
+        "Information pursuant to § 5 DDG and § 18 MStV (German law)",
+        "Beckmann Elektronik GmbH\nDieselstraße 7\n85232 Bergkirchen\nGermany",
+        "## Represented by:",
+        "Michael Beckmann",
+        "## Contact",
+        "Phone: +49 (0) 8131 / 3118 – 0\nFax: +49 (0) 8131 / 3118 – 19\nEmail: info@beckmann-elektronik.de\nWeb: www.beckmann-elektronik.de",
+        "## Register entry",
+        "Entry in the commercial register\nRegister number: HRB 140697\nRegister court: Amtsgericht München (Munich Local Court)",
+        "## VAT ID",
+        "VAT identification number pursuant to § 27a of the German VAT Act:\nDE 813330112"
+      ]
+    }
+  ]
+}

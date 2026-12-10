@@ -1,0 +1,22 @@
+{
+  "titel": "Produkte",
+  "beschreibung": "Passive Bauelemente bei Beckmann Elektronik: Kondensatoren, Drosseln, Ferrite, Varistoren, Sensoren. Artikel suchen und Preis und Verfügbarkeit anfragen.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Produkte",
+      "text": "Passive Elektronik in einem aktiven Zeitalter; die Brücke zwischen der Zukunft und heute."
+    },
+    {
+      "typ": "katalog",
+      "ueberschrift": "Artikel suchen",
+      "text": "Suchen Sie nach Artikelnummer, Hersteller oder Beschreibung. Preise und Verfügbarkeit erhalten Sie auf Anfrage.",
+      "datei": "content/katalog.json",
+      "button_anfrage": "Kontakt für Preis und Verfügbarkeit"
+    },
+    {
+      "typ": "produktwissen",
+      "ueberschrift": "Produktgruppen"
+    }
+  ]
+}

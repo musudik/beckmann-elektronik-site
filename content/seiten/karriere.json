@@ -1,0 +1,13 @@
+{
+  "titel": "Karriere",
+  "beschreibung": "Karriere bei Beckmann Elektronik: offene Stellen im Vertrieb und Innendienst in Bergkirchen und Baden-Württemberg. Jetzt bewerben.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Karriere @ Beckmann",
+      "text": "Werde jetzt Teil unseres Teams",
+      "button": { "label": "Mehr über uns", "link": "#/ueber-uns" }
+    },
+    { "typ": "jobs", "ueberschrift": "Aktuelle Stellenangebote" }
+  ]
+}

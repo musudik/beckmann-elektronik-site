@@ -1,0 +1,15 @@
+{
+  "titel": "FAQ",
+  "beschreibung": "Frequently asked questions about passive components: capacitors, inductive components, protection components and sensors – explained by Beckmann Elektronik.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Frequently Asked Questions",
+      "text": ""
+    },
+    {
+      "typ": "produktwissen",
+      "ueberschrift": ""
+    }
+  ]
+}

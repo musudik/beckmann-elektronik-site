@@ -1,0 +1,136 @@
+{
+  "titel": "About us",
+  "beschreibung": "About Beckmann Elektronik: distributor of passive components in Bergkirchen near Munich since 1979. History, values and team.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Beckmann's story",
+      "text": "Michael Beckmann works continuously to align the company, founded in 1979, with the customer every day in order to offer real added value."
+    },
+    {
+      "typ": "text",
+      "absaetze": [
+        "In Michael's eyes, the ideal company serves the customer's needs as they arise. It is able to adapt and change constantly, because the industry itself is constantly changing. It strives to keep improving and to expand its knowledge – and the knowledge of its customers. That way, the company can keep developing new solutions and drive the industry forward.",
+        "Beckmann Elektronik as we know it today was born from these values. To this day, we strive to keep ourselves and our customers at the forefront of the industry, to develop new solutions for unique problems and to shape the future together."
+      ],
+      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/Beck-History-1024x731.png",
+      "bild_alt": "Beckmann history"
+    },
+    {
+      "typ": "text",
+      "ueberschrift": "Our service? A state of fluidity.",
+      "absaetze": [
+        "The electronic components market is a dynamic environment in which development cycles keep getting shorter, product innovations happen regularly and new individual customer requirements and logistics concepts appear every day.",
+        "To keep pace with these ever-changing tides, we have to become fluid ourselves. Beckmann is involved in every process along the way to secure access to the market as well as to meet the changing needs of the industry and of each of our customers. By adapting to change as it happens, we help move the industry forward.",
+        "- 42+ years of experience",
+        "- Information on lead-time trends",
+        "- Direct contact with the manufacturer",
+        "- Supplying a wide range of industries"
+      ],
+      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/6-scaled.jpg",
+      "bild_alt": "Beckmann Elektronik",
+      "button": {
+        "label": "Contact",
+        "link": "#/kontakt"
+      }
+    },
+    {
+      "typ": "fakten",
+      "ueberschrift": "Company overview",
+      "eintraege": [
+        {
+          "titel": "Founded in 1979",
+          "text": "Beckmann Elektronik was founded in 1979, and we keep evolving to this day."
+        },
+        {
+          "titel": "16+ franchised manufacturers",
+          "text": "Our franchised manufacturers are among the world market leaders in their field. They are our reliable partners."
+        },
+        {
+          "titel": "Logistics specialist",
+          "text": "Our adaptive logistics respond to the individual requirements of our business partners (Kanban, EDI, consignment stock, unique code labels per packaging unit, collective invoices/deliveries, ...)"
+        },
+        {
+          "titel": "30+ employees",
+          "text": "Our staff are specialists in their field who keep training and expanding their knowledge."
+        },
+        {
+          "titel": "42+ years of technical expertise",
+          "text": "We stand for decades of in-depth experience with products and their applications."
+        },
+        {
+          "titel": "20+ industries served",
+          "text": "We continuously serve customers from a wide range of industries. Innovating new solutions for their unique needs strengthens our knowledge – so we are now stronger than ever."
+        }
+      ]
+    },
+    {
+      "typ": "zeitleiste",
+      "ueberschrift": "Beckmann Elektronik",
+      "_hinweis": "Auf der alten Website standen hier nur Platzhaltertexte (Lorem ipsum). Bitte echte Texte in 'text' eintragen; leere Texte werden nicht angezeigt.",
+      "eintraege": [
+        {
+          "jahr": "1979",
+          "titel": "Start",
+          "text": ""
+        },
+        {
+          "jahr": "1992",
+          "titel": "Rebirth",
+          "text": ""
+        },
+        {
+          "jahr": "1999",
+          "titel": "First deliveries",
+          "text": ""
+        },
+        {
+          "jahr": "2002",
+          "titel": "Production",
+          "text": ""
+        },
+        {
+          "jahr": "2005",
+          "titel": "Suppliers",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "typ": "personen",
+      "ueberschrift": "Team Beckmann Elektronik",
+      "eintraege": [
+        {
+          "name": "Michael Beckmann",
+          "rolle": "Managing Director",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04169-683x1024-1.jpg",
+          "video": "https://www.youtube.com/watch?v=eaOtndqEP5c"
+        },
+        {
+          "name": "Martin Wagner",
+          "rolle": "Head of Technical Sales & authorised signatory",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04503-683x1024-1.jpg",
+          "video": "https://www.youtube.com/watch?v=437nM4N0m40"
+        },
+        {
+          "name": "Matthias Kleinheinz",
+          "rolle": "Head of Purchasing",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/S-681x1024-1.jpg",
+          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoMatthiasKlenheinz.mp4"
+        },
+        {
+          "name": "Dimitri Bleile",
+          "rolle": "Area Sales Manager",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg",
+          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoDimitriBleile.mp4"
+        },
+        {
+          "name": "Inside sales team",
+          "rolle": "",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2020/02/VideoInsideSales.jpg",
+          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoInsideSales1.mp4"
+        }
+      ]
+    }
+  ]
+}

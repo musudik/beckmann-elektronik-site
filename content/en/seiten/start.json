@@ -1,0 +1,473 @@
+{
+  "titel": "Beckmann Elektronik – specialist in passive components",
+  "beschreibung": "Beckmann Elektronik, Bergkirchen (Germany): specialist distributor of passive components – capacitors, inductive components, protection components and sensors, with engineering advice.",
+  "abschnitte": [
+    {
+      "typ": "hero",
+      "ueberschrift": "Listen. Think. Think ahead.",
+      "unterzeile": "Specialist for passive components",
+      "text": "Behind every component there are people who want to understand your application. Trust is our most important asset.",
+      "suche": {
+        "label": "Search part number",
+        "platzhalter": "e.g. B32922C3104M",
+        "button": "Search",
+        "ziel": "#/produkte"
+      },
+      "buttons": [
+        {
+          "label": "View products",
+          "link": "#/produkte"
+        },
+        {
+          "label": "Contact",
+          "link": "#/kontakt"
+        }
+      ],
+      "video": "https://beckmann-elektronik.de/wp-content/uploads/2023/09/SaveTube.io-Beckmann-Home-Final-ohne-Thomas-Baisch-und-Dave-06-09-2023.mp4",
+      "kennzahlen": [
+        {
+          "wert": "49,800+",
+          "label": "Items in catalogue"
+        },
+        {
+          "wert": "15",
+          "label": "Suppliers"
+        },
+        {
+          "wert": "25",
+          "label": "Product groups"
+        },
+        {
+          "wert": "24 h",
+          "label": "Response to enquiries"
+        }
+      ],
+      "hinweis_werte": "Example values for illustration",
+      "szenen": [
+        {
+          "typ": "kraftwerk",
+          "titel": "Power station",
+          "zoom": [
+            600,
+            120
+          ],
+          "ueberschrift": "Everything starts at the power station",
+          "text": "The generator produces electricity at 21,000 volts. A generator transformer steps the voltage up to 380,000 volts so that as little as possible is lost over long distances.",
+          "bauteile": [
+            "Transformers",
+            "Power capacitors"
+          ],
+          "werte": [
+            {
+              "label": "Voltage",
+              "von": 21000,
+              "bis": 380000,
+              "einheit": "V"
+            },
+            {
+              "label": "Frequency",
+              "von": 50,
+              "bis": 50,
+              "einheit": "Hz"
+            },
+            {
+              "label": "Fed in",
+              "von": 100,
+              "bis": 100,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "umspannung",
+          "titel": "Grid",
+          "zoom": [
+            560,
+            262
+          ],
+          "ueberschrift": "Three transformers, three stages",
+          "text": "Substations lower the voltage step by step: 380 kV to 110 kV, then to 20 kV, and the local substation turns it into 230 V. Each stage costs a little energy as heat.",
+          "bauteile": [
+            "Transformers",
+            "Arresters",
+            "Varistors"
+          ],
+          "werte": [
+            {
+              "label": "Voltage",
+              "von": 380000,
+              "bis": 230,
+              "stufen": [
+                380000,
+                110000,
+                20000,
+                230
+              ],
+              "einheit": "V"
+            },
+            {
+              "label": "Loss",
+              "von": 0,
+              "bis": 5,
+              "einheit": "W",
+              "nachkomma": 1
+            },
+            {
+              "label": "Arrives",
+              "von": 100,
+              "bis": 95,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "haus",
+          "titel": "House",
+          "zoom": [
+            449,
+            241
+          ],
+          "ueberschrift": "Through meter and fuses into the house",
+          "text": "At the house connection, power passes the meter and the fuses into the wiring. One click on the light switch and the lamp lights up. 230 V are ready at the socket.",
+          "bauteile": [
+            "Suppression capacitors (X and Y)",
+            "Varistors",
+            "PTC thermistors"
+          ],
+          "werte": [
+            {
+              "label": "Voltage",
+              "von": 230,
+              "bis": 230,
+              "einheit": "V"
+            },
+            {
+              "label": "Current",
+              "von": 0,
+              "bis": 0.41,
+              "einheit": "A",
+              "nachkomma": 2
+            },
+            {
+              "label": "At the socket",
+              "von": 95,
+              "bis": 94.5,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "geraet",
+          "titel": "Device",
+          "zoom": [
+            311,
+            150
+          ],
+          "ueberschrift": "TV and radio switch on",
+          "text": "The TV draws about 88 W, the radio 6.5 W. But screen, chips and speakers don't need 230 V AC, they need small, clean DC voltages. What happens inside?",
+          "bauteile": [
+            "Common mode chokes",
+            "Suppression capacitors (X and Y)"
+          ],
+          "werte": [
+            {
+              "label": "TV",
+              "von": 0,
+              "bis": 88,
+              "einheit": "W"
+            },
+            {
+              "label": "Radio",
+              "von": 0,
+              "bis": 6.5,
+              "einheit": "W",
+              "nachkomma": 1
+            },
+            {
+              "label": "Total",
+              "von": 0,
+              "bis": 94.5,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "platine",
+          "titel": "Board",
+          "zoom": [
+            336,
+            130
+          ],
+          "ueberschrift": "On the power supply board",
+          "text": "Fuse and varistor protect, the rectifier makes DC, the electrolytic capacitor smooths it. Transistor, transformer and choke convert to 12 V, the chip distributes the energy. Heat is produced along the way.",
+          "bauteile": [
+            "Varistors",
+            "Aluminium electrolytic capacitors",
+            "Transformers",
+            "Inductors / chokes & coils"
+          ],
+          "werte": [
+            {
+              "label": "Efficiency",
+              "von": 0,
+              "bis": 88,
+              "einheit": "%"
+            },
+            {
+              "label": "Heat",
+              "von": 0,
+              "bis": 11.3,
+              "einheit": "W",
+              "nachkomma": 1
+            },
+            {
+              "label": "Used in the device",
+              "von": 94.5,
+              "bis": 83.2,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        }
+      ],
+      "leistung_label": "Power on its way"
+    },
+    {
+      "typ": "logoband",
+      "kicker": "Our franchise partners",
+      "link": {
+        "label": "All manufacturers",
+        "link": "#/hersteller"
+      },
+      "pause": "Pause",
+      "weiter": "Play",
+      "_hinweis": "Die Logos kommen automatisch aus content/seiten/hersteller.json (Feld logo)."
+    },
+    {
+      "typ": "mehrwert",
+      "kicker": "Your added value",
+      "ueberschrift": "More than delivering components",
+      "karten": [
+        {
+          "illustration": "markt",
+          "titel": "Market insights",
+          "punkte": [
+            "Spot fast movers",
+            "Low-risk product alternatives",
+            "New technologies on the radar early"
+          ],
+          "link": {
+            "label": "To the products",
+            "link": "#/produkte"
+          }
+        },
+        {
+          "illustration": "engineering",
+          "titel": "Engineering expertise",
+          "punkte": [
+            "Advice tailored to your needs",
+            "Development of new solutions",
+            "Samples and lifetime calculation",
+            "Proactive review of cost-effective alternatives"
+          ],
+          "link": {
+            "label": "To the solutions",
+            "link": "#/loesungen"
+          }
+        },
+        {
+          "illustration": "logistik",
+          "titel": "Smooth supply",
+          "punkte": [
+            "Direct from the manufacturer",
+            "100 % traceability per packaging unit",
+            "First-class PCN management",
+            "Customer-specific barcodes"
+          ],
+          "link": {
+            "label": "To logistics",
+            "link": "#/loesungen"
+          }
+        },
+        {
+          "illustration": "hersteller",
+          "titel": "Leading manufacturers",
+          "punkte": [
+            "Long-standing, trusted partnerships",
+            "In-depth product knowledge",
+            "Custom designs, even for seemingly impossible requirements"
+          ],
+          "link": {
+            "label": "To the manufacturers",
+            "link": "#/hersteller"
+          }
+        }
+      ]
+    },
+    {
+      "typ": "kategorien",
+      "kicker": "Product portfolio",
+      "ueberschrift": "Electronic components – your specialist for passive electronic components",
+      "einleitung": "We actively supply our suppliers with trust and invest a lot of time in building knowledge for the benefit of our customers.",
+      "absaetze": [
+        "Our business partners include some of the world's leading companies in the development and manufacture of passive electronic components. We consider it a privilege to be their long-term business partner and to be entrusted with the distribution of their products.",
+        "While our specialty is passive components, our main supply is trust.",
+        "We build a knowledge base you can rely on to bring your application to life.",
+        "We work together with each of our customers to build similar lasting relationships, and it all starts here."
+      ],
+      "gruppen": [
+        {
+          "titel": "Capacitors",
+          "bild": "assets/bilder/bauteile-elko.jpg",
+          "eintraege": [
+            "Aluminium electrolytic capacitors",
+            "Ceramic capacitors",
+            "DC link capacitors",
+            "Double-layer capacitors",
+            "Suppression capacitors (X and Y)",
+            "Film capacitors",
+            "Metallised paper capacitors",
+            "Polymer capacitors",
+            "Polymer hybrid capacitors",
+            "Power capacitors",
+            "Tantalum capacitors"
+          ]
+        },
+        {
+          "titel": "Inductive components & ferrites",
+          "bild": "assets/bilder/bauteile-induktiv.jpg",
+          "eintraege": [
+            "Common mode chokes",
+            "Data line chokes",
+            "Ferrite chip beads",
+            "Ferrites & accessories",
+            "Inductors / chokes & coils",
+            "PFC chokes",
+            "Transformers",
+            "Charging coils"
+          ]
+        },
+        {
+          "titel": "Protection components & sensors",
+          "bild": "assets/bilder/bauteile-schutz.jpg",
+          "eintraege": [
+            "NTC thermistors",
+            "PTC thermistors",
+            "Arresters",
+            "Temperature sensors",
+            "TVS diodes",
+            "Varistors"
+          ]
+        }
+      ],
+      "button": {
+        "label": "View products",
+        "link": "#/produkte"
+      },
+      "mehr_label": "More about our partnerships"
+    },
+    {
+      "typ": "kompetenzen",
+      "bild": "assets/bilder/ueber-uns.jpg",
+      "bild_alt": "Michael Beckmann, Managing Director",
+      "box": {
+        "titel": "About us",
+        "text": "We push the boundaries: Beckmann Distribution offers a seamless component supply.",
+        "link": "#/ueber-uns"
+      },
+      "kicker": "Our competences",
+      "ueberschrift": "What we have achieved",
+      "text": "Organic growth is key for us – we never let ourselves be fooled by quantity. Engineering experience combined with the strength of a specialist in passive component distribution is our foundation.",
+      "zahlen": [
+        {
+          "wert": "600+",
+          "label": "Years of combined experience with passive components"
+        },
+        {
+          "wert": "30+",
+          "label": "Employees at your service"
+        }
+      ],
+      "button": {
+        "label": "More details",
+        "link": "#/ueber-uns"
+      }
+    },
+    {
+      "typ": "arbeitsweise",
+      "kicker": "How we work",
+      "seitenlabel": "Beckmann Elektronik",
+      "button": {
+        "label": "Talk to us",
+        "link": "#/kontakt"
+      },
+      "eintraege": [
+        {
+          "kurz": "People first",
+          "titel": "It's all about people",
+          "text": "Every company revolves around people. We believe that building a shared foundation of trust and knowledge helps bring out the best in all of us. We identify strengths and possible knowledge gaps for each of our customers – and help to pinpoint and meet their needs."
+        },
+        {
+          "kurz": "Supply chain and more",
+          "titel": "Supply chain and more",
+          "text": "For many, the supply chain is simply the steps required before your product can reach a customer. At Beckmann it is more. Just as we interact with our customers, the ideal supply chain is intuitive for the customer and meets their needs as soon as they arise."
+        },
+        {
+          "kurz": "Uniting know-how",
+          "titel": "Using know-how to your advantage",
+          "text": "The best solutions need experts from every field working together. At Beckmann, every specialist helps brainstorm our decisions. From purchasing to engineering and every step in between, our combined know-how helps develop these solutions and present them to the customer."
+        },
+        {
+          "kurz": "Part of your company",
+          "titel": "Being part of your company",
+          "text": "By presenting ideas and solutions and thinking together with our customer, we finalise the decision with the deep understanding that we at Beckmann are an integral part of our customer's supply chain and therefore of their market success."
+        },
+        {
+          "kurz": "Continuously for you",
+          "titel": "Continuously serving our customers",
+          "text": "Our service at Beckmann is a never-ending process. Our close relationships with our customers and our in-depth knowledge of their projects help us adapt to new variables as they arise. We engage proactively, get in touch with our customers and work with them to find the best response to every situation."
+        },
+        {
+          "kurz": "Value at every step",
+          "titel": "Value at every step",
+          "text": "We strive to add value to every interaction we have with our customers. To broaden their own understanding, we offer in-house workshops for customer engineers that tackle their challenges and give them practical knowledge of the available solutions. Our close relationship with manufacturers allows us to develop solutions even for the most specific applications. Together we can find unique, cost-effective solutions tailored to your specific needs."
+        }
+      ]
+    },
+    {
+      "typ": "blog-vorschau",
+      "ueberschrift": "Publications",
+      "anzahl": 3,
+      "link_label": "All articles",
+      "_hinweis": "Articles exist in German only; titel_uebersetzt shows English titles on this page.",
+      "titel_uebersetzt": {
+        "was-bietet-die-elektrotechnik-jungen-nachwuchskraeften": "What does electrical engineering offer young talent?",
+        "polymer-hybrid-kondensatoren-hxf-von-nippon-chemi-con-ncc-das-beste-aus-zwei-kondensator-welten": "HXF polymer hybrid capacitors from Nippon Chemi-Con – the best of two capacitor worlds",
+        "lieferketten-fuer-elektronische-komponenten-stabilisieren": "Stabilising supply chains for electronic components"
+      }
+    },
+    {
+      "typ": "ansprechpartner",
+      "kicker": "Your direct line to us",
+      "name": "Christian Schönwald",
+      "funktion": "Area Sales Manager Northern Germany",
+      "bild": "assets/bilder/christian-schoenwald.jpg",
+      "telefon": "+49 (0) 8131 3118-43",
+      "email": "christian.schoenwald@beckmann-elektronik.de",
+      "hintergrund": "assets/bilder/bauteile-folie.jpg",
+      "button": {
+        "label": "Write a message",
+        "link": "#/kontakt"
+      }
+    }
+  ]
+}

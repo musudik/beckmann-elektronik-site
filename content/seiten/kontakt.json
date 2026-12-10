@@ -1,0 +1,46 @@
+{
+  "titel": "Kontakt",
+  "beschreibung": "Kontakt zu Beckmann Elektronik in Bergkirchen: Ansprechpartner im Vertrieb, Telefon +49 8131 3118-0, Anfrageformular für Preis, Verfügbarkeit und Beratung.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Beckmann Kontakte",
+      "text": "Service muss Ihrem Nutzen dienen. Vom Muster bis zur Serie begleiten wir Sie durch alle Phasen der Entwicklung. Ob per Telefon, Video-Call oder vor Ort."
+    },
+    {
+      "typ": "personen",
+      "ueberschrift": "Vertrieb",
+      "text": "Nehmen Sie Kontakt mit unseren regionalen Vertriebsleitern auf",
+      "eintraege": [
+        {
+          "region": "Baden-Württemberg",
+          "name": "Michael Beckmann",
+          "rolle": "Geschäftsführer",
+          "telefon": "+49 (0) 8131 3118-15",
+          "email": "mbeckmann@beckmann-elektronik.de",
+          "bild": "assets/bilder/ueber-uns.jpg"
+        },
+        {
+          "region": "Bayern",
+          "name": "Dimitri Bleile",
+          "rolle": "Gebietsleiter",
+          "telefon": "+49 (0) 8131 3118-31",
+          "email": "dimitri.bleile@beckmann-elektronik.de",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg"
+        },
+        {
+          "region": "Norddeutschland",
+          "name": "Christian Schönwald",
+          "rolle": "Gebietsleiter",
+          "telefon": "+49 (0) 8131 3118-43",
+          "email": "christian.schoenwald@beckmann-elektronik.de",
+          "bild": "assets/bilder/christian-schoenwald.jpg"
+        }
+      ]
+    },
+    {
+      "typ": "kontakt-formular",
+      "ueberschrift": "Kontakt"
+    }
+  ]
+}

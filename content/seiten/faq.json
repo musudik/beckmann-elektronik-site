@@ -1,0 +1,8 @@
+{
+  "titel": "FAQ",
+  "beschreibung": "Häufige Fragen zu passiven Bauelementen: Kondensatoren, induktive Bauteile, Schutzbauteile und Sensoren – erklärt von Beckmann Elektronik.",
+  "abschnitte": [
+    { "typ": "seitenkopf", "ueberschrift": "Frequently Asked Questions", "text": "" },
+    { "typ": "produktwissen", "ueberschrift": "" }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "titel": "Contact",
+  "beschreibung": "Contact Beckmann Elektronik in Bergkirchen, Germany: sales contacts, phone +49 8131 3118-0, enquiry form for price, availability and advice.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Beckmann contacts",
+      "text": "Service has to serve your benefit. From sample to series, we accompany you through every phase of development – by phone, video call or on site."
+    },
+    {
+      "typ": "personen",
+      "ueberschrift": "Sales",
+      "text": "Get in touch with our regional sales managers",
+      "eintraege": [
+        {
+          "region": "Baden-Württemberg",
+          "name": "Michael Beckmann",
+          "rolle": "Managing Director",
+          "telefon": "+49 (0) 8131 3118-15",
+          "email": "mbeckmann@beckmann-elektronik.de",
+          "bild": "assets/bilder/ueber-uns.jpg"
+        },
+        {
+          "region": "Bavaria",
+          "name": "Dimitri Bleile",
+          "rolle": "Area Sales Manager",
+          "telefon": "+49 (0) 8131 3118-31",
+          "email": "dimitri.bleile@beckmann-elektronik.de",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg"
+        },
+        {
+          "region": "Northern Germany",
+          "name": "Christian Schönwald",
+          "rolle": "Area Sales Manager",
+          "telefon": "+49 (0) 8131 3118-43",
+          "email": "christian.schoenwald@beckmann-elektronik.de",
+          "bild": "assets/bilder/christian-schoenwald.jpg"
+        }
+      ]
+    },
+    {
+      "typ": "kontakt-formular",
+      "ueberschrift": "Contact"
+    }
+  ]
+}

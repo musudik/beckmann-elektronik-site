@@ -1,0 +1,31 @@
+{
+  "titel": "Accessibility",
+  "beschreibung": "Accessibility statement for the website of Beckmann Elektronik GmbH.",
+  "abschnitte": [
+    {
+      "typ": "rechtstext",
+      "ueberschrift": "Accessibility statement",
+      "_hinweis": "This statement describes the old WordPress site (OneTap toolbar, reCAPTCHA). Please review and adapt it after the move.",
+      "absaetze": [
+        "Beckmann Elektronik GmbH endeavours to make its website accessible in accordance with the national legislation implementing Directive (EU) 2016/2102 of the European Parliament and of the Council. This accessibility statement applies to the website beckmann-elektronik.de.",
+        "## Compliance status",
+        "Owing to the exceptions listed below, this website is largely compliant with the accessibility guidelines (WCAG 2.1 AA and the harmonised European standard EN 301 549). All editorial and technical content, including all visual contrasts, menu structures and the underlying HTML code structure, has been fully optimised and meets the legal requirements.",
+        "## Non-accessible content",
+        "The content listed below is not accessible, as an exception, for the following reasons:",
+        "Third-party content and security services:",
+        "- Embedded security and validation services (such as Turnstile or Google reCAPTCHA) and the placeholders for external media (e.g. Vimeo/YouTube) are outside our direct technical control. These elements are provided by the respective third parties and may, in individual cases, present barriers for keyboard-only navigation or for screen readers.",
+        "## Additional support",
+        "To support people with visual, cognitive or motor impairments, we have also integrated an accessibility toolbar (OneTap). It allows additional individual adjustments to contrast and font sizes as well as the activation of special profiles (e.g. epilepsy protection or ADHD optimisation).",
+        "## Preparation of this accessibility statement",
+        "This statement was updated on 16 September 2026. The assessment of accessibility is based on a self-assessment carried out on our own behalf with the help of automated testing tools (such as the WAVE Web Accessibility Evaluation Tool).",
+        "## Feedback and contact details",
+        "If, despite our extensive improvements, you notice any shortcomings or barriers on our website, you can let us know at any time.",
+        "Contact for accessibility enquiries:\nBeckmann Elektronik GmbH, Dieselstraße 7, 85232 Bergkirchen, Germany\nE-mail: info@beckmann-elektronik.de\nPhone: +49 (0) 8131 3118-0",
+        "## Enforcement procedure (arbitration board)",
+        "If you do not receive a response to your enquiry via the contact above, or if you consider the response to be insufficient, you can contact the responsible enforcement and arbitration body.",
+        "In Bavaria, this is the Bavarian State Office for Digitisation, Broadband and Surveying (Landesamt für Digitalisierung, Breitband und Vermessung):",
+        "Landesamt für Digitalisierung, Breitband und Vermessung\nIT-Dienstleistungszentrum des Freistaats Bayern\nDurchsetzungs- und Schlichtungsstelle für barrierefreie Informationstechnik\nSt.-Martin-Straße 47\n81541 München\nE-mail: bitv@bayern.de\nWebsite: www.ldbv.bayern.de/digitalisierung/bitv.html"
+      ]
+    }
+  ]
+}

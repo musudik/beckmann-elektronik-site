@@ -1,0 +1,204 @@
+{
+  "_hinweis": "Product descriptions (English). Shown on the Products page AND on the FAQ page. Each line in \"absaetze\" is a paragraph.",
+  "eintraege": [
+    {
+      "titel": "Aluminium electrolytic capacitors",
+      "gruppe": "Capacitors",
+      "absaetze": [
+        "The aluminium electrolytic capacitor (e-cap) is one of the most commonly used capacitor types in electronic circuits. Especially for filtering and smoothing rectified AC voltages, or for buffering and temporarily storing electrical charges, they are often a key element in DC links, inverters, power supplies and at the inputs and outputs of circuits. In combination with other components, they are also frequently used to build filter circuits or crossovers in audio applications.",
+        "Compared with other capacitor technologies, the aluminium electrolytic capacitor has a very good capacitance-to-volume ratio. It is therefore used when high capacitance is required in small dimensions. Ongoing miniaturisation shows two main trends in this area too:",
+        "- Higher load capacity (ripple currents, temperature etc.) in the same case sizes",
+        "- Comparable performance in ever smaller case sizes",
+        "Choosing the right component therefore saves space on the PCB and thus costs. The increasingly common wish to reduce the number of components places ever higher demands on the performance of such capacitors. With our broad portfolio of world market leaders, as well as specialised companies with decades of experience in the development, manufacture and application of electrolytic capacitors, we can not only offer you the latest e-cap technologies from a wide range of catalogue types, but also create individual solutions tailored to the specific requirements of your application. Not least, with our many years of experience and expertise we can train and advise your staff on complex questions, for example lifetime estimation, and so contribute to the reliability and performance of your products.",
+        "Beckmann covers the entire product range in this area and offers all aluminium e-cap designs: SMD, screw terminal, axial and snap-in. Beckmann Elektronik knows the strengths of the world's leading manufacturers precisely and helps choose the best component for the customer, taking into account technical suitability and cost-effectiveness as well as short- and long-term availability. For special requirements regarding vibration resistance, design or service life, Beckmann Elektronik can provide technically skilled, well-founded advice based on forty years of market and manufacturer experience."
+      ]
+    },
+    {
+      "titel": "Ceramic capacitors",
+      "gruppe": "Capacitors",
+      "absaetze": [
+        "Ceramic capacitors, both as MLCCs (multi-layer ceramic capacitors) and in leaded form, offer high dielectric strength in very small case sizes and with ever larger capacitances. Whether in e-mobility or in smartphones, ceramic capacitors in their countless versions have been used in more and more applications and in rapidly growing quantities since their development. The drivers are ever higher available capacitances and ever smaller case sizes. With our manufacturers we also offer larger case sizes, which continue to play an important role especially in industrial applications with their requirements for higher voltages and capacitances, as well as for clearance and creepage distances, for example."
+      ]
+    },
+    {
+      "titel": "Charging coils",
+      "gruppe": "Inductive components & ferrites",
+      "absaetze": [
+        "In charging coils, one coil uses its magnetic field to induce a voltage across the air gap into another directly adjacent coil, which enables contactless energy transfer. The charging coil thus works like a transformer with an air core. From smartphones to electric cars: the principle of contactless charging is finding its way into everyday life more and more often.",
+        "Together with the customer, Beckmann discusses the right product and, if required, also offers customer-specific solutions."
+      ]
+    },
+    {
+      "titel": "Current-compensated chokes",
+      "gruppe": "Inductive components & ferrites",
+      "absaetze": [
+        "Current-compensated chokes filter interference signals out of circuits. They are often used in supply networks that are not free of interference, or in motors. Interference voltages, which arise for example when inductances in the windings of electric motors are switched, are effectively reduced with the help of current-compensated chokes, which are essential for complying with EMC directives and not disturbing the supply network.",
+        "Decades of experience have shown that in EMC not all influencing factors can be calculated exactly. Experience is especially needed here to find suitable components for effective interference suppression.",
+        "Beckmann Elektronik offers customer-specific versions that are adapted to the interference signals occurring in your applications."
+      ]
+    },
+    {
+      "titel": "Data line chokes",
+      "gruppe": "Inductive components & ferrites",
+      "absaetze": [
+        "Data line chokes ensure interference-free signal transmission in communication and bus systems. In the age of Industry 4.0, machines, servers and computers communicate with each other, and will do so more and more in future. Where individual machines in the production process used to work independently of each other, today entire machine parks function as one networked unit. Interference-free signal transmission with the help of data line chokes is therefore essential. Various designs, for example SMD, are possible at Beckmann."
+      ]
+    },
+    {
+      "titel": "DC link capacitors",
+      "gruppe": "Capacitors",
+      "absaetze": [
+        "DC link capacitors are designed specifically for the requirements of DC links and are mainly used in switched-mode power supplies, frequency converters and related control applications. Applications range from the control of electric motors and drives to renewable energies and generators. DC link applications can be implemented with either film or aluminium electrolytic capacitors, depending on the requirements for capacitance, voltage and service life. As a franchised distributor of the market and technology leaders, Beckmann offers access to both versions."
+      ]
+    },
+    {
+      "titel": "Double-layer capacitors",
+      "gruppe": "Capacitors",
+      "absaetze": [
+        "Double-layer capacitors offer very high volumetric capacitance and very high power density. They are suitable for applications that need a large amount of electrical energy for a short time. Compared with batteries, they can deliver significantly more energy for short periods and have a power density that is higher by several factors. They can also be charged faster than batteries. Beckmann Elektronik offers both single cells and complete modules. Double-layer capacitors have many applications: recovering braking energy (recuperation) and buffering or covering power peaks in renewable energies (solar energy) are among them. Double-layer capacitors are also used to cover peak loads and to stabilise power supplies (UPS). Beckmann Elektronik has one of the leading manufacturers of double-layer capacitors under contract."
+      ]
+    },
+    {
+      "titel": "Ferrite chip beads",
+      "gruppe": "Inductive components & ferrites",
+      "absaetze": [
+        "Chip ferrite beads, from the group of so-called ferrite beads, are used in many modern circuits as one of many different ways of suppressing interference signals. Which interference suppression technology is used also depends strongly on the frequency of the interference. Chip ferrites can be used to particular advantage to suppress higher frequencies in the MHz range. Thanks to their small SMD design, they take up little space on PCBs compared with other technologies.",
+        "Chip ferrite beads have a wide field of application; they are often used in communication technology or in control circuits, for example for motors. With chip ferrite beads, Beckmann Elektronik rounds off its portfolio for interference suppression and EMC filters."
+      ]
+    },
+    {
+      "titel": "Ferrites & accessories",
+      "gruppe": "Inductive components & ferrites",
+      "absaetze": [
+        "Ferrites are often used as core material for inductive components such as transformers, sensors and inductors/chokes.",
+        "Apart from the windings, it is above all the core shape and the ferrite material used that have a decisive influence on their properties. Depending on the function the inductive components are to fulfil, toroidal cores, D-cores, E-cores and many more are common. Beckmann gives you access to a large portfolio of core shapes and ferrite materials, and not least to the necessary accessories such as bobbins and clips, all from a single source. Customer-specific ferrites round off the Beckmann portfolio. They are often needed because of application requirements that are not covered by catalogue types (temperature requirements, inductance, currents, mechanical dimensions)."
+      ]
+    },
+    {
+      "titel": "Film capacitors",
+      "gruppe": "Capacitors",
+      "absaetze": [
+        "Film capacitors offer a theoretically unlimited service life. Their advantage lies in their higher capacitance compared with ceramic capacitors and their higher dielectric strength and longer service life compared with aluminium electrolytic capacitors. Film capacitors not only combine the advantages of ceramic capacitors and aluminium e-caps, but also have comparatively more stable temperature, voltage and frequency behaviour. Beckmann Elektronik covers all film capacitor technologies with various manufacturers. Less common SMD and special versions to your requirements are also possible."
+      ]
+    },
+    {
+      "titel": "Fuses",
+      "gruppe": "Protection components & sensors",
+      "absaetze": [
+        "If excessive currents occur in a circuit or device due to a fault, fuses are often a proven means of preventing damage to assemblies or averting danger to people.",
+        "In addition to fuses that have to be replaced after they have tripped, Beckmann also gives you access to resettable (PTC) fuses."
+      ]
+    },
+    {
+      "titel": "Inductors/chokes & coils",
+      "gruppe": "Inductive components & ferrites",
+      "absaetze": [
+        "Inductors, in practice often also called chokes or coils, are found in almost every electronic circuit. They are used, for example, to filter signals or for magnetic energy storage. A very common application is the filtering of interference signals. In filter circuits, inductors are used in different combinations, e.g. with capacitors, depending on which frequency range is to be filtered.",
+        "Beckmann Elektronik, as a specialist distributor, can help when designing circuits or when problems arise. In dialogue with the customer, we clarify the requirements and degrees of freedom in order to identify the best product for the customer. In addition to inductors and capacitors, chip ferrites can also be used for interference filtering. Chip ferrites show their strengths at higher frequency ranges than a combination of inductor and capacitor. After the dialogue with the customer, Beckmann Elektronik checks with its manufacturers how customer-specific solutions can be implemented in an economically and technically sensible way.",
+        "The core material has a decisive influence on the properties of an inductor, especially its frequency, temperature and saturation behaviour. Beckmann Elektronik offers the common ferrite materials as well as chokes with metal powder cores. Customer-specific versions are important in many applications. Thanks to reliable relationships with leading manufacturers, Beckmann Elektronik can contribute many years of experience and engineering expertise, especially for inductors and transformers."
+      ]
+    },
+    {
+      "titel": "Metallised paper capacitors",
+      "gruppe": "Capacitors",
+      "absaetze": [
+        "Metallised paper capacitors are a special type of film capacitor and are used mainly as suppression capacitors. Metallised paper capacitors are particularly robust and, like all film capacitors, have self-healing properties. The advantage of metallised paper capacitors lies in their robustness with regard to active and passive flammability, their comparatively good sealing against moisture and their excellent regeneration behaviour. There are only a few manufacturers left worldwide of this capacitor technology, which is available from Beckmann Elektronik."
+      ]
+    },
+    {
+      "titel": "NTC thermistors",
+      "gruppe": "Protection components & sensors",
+      "absaetze": [
+        "NTC thermistors are used in a wide range of applications. They can be used to measure and monitor temperatures, but also to protect a circuit against excessive currents. A classic application for overcurrent protection is the inrush current limiter.",
+        "NTCs are matched to the application. Regardless of the application, Beckmann can provide the right NTCs for every requirement."
+      ]
+    },
+    {
+      "titel": "PFC chokes",
+      "gruppe": "Inductive components & ferrites",
+      "absaetze": [
+        "PFC chokes (PFC = power factor correction) are usually used to balance uneven current consumption from the supply network and to limit mains harmonics from non-linear loads. Beckmann Elektronik offers experience with different core shapes, core materials and customer-specific versions.",
+        "In the field of PFC chokes, requirements are often placed on the component that cannot be met by common catalogue products. On request, Beckmann works with you and our manufacturers to create individual versions that specifically influence the desired properties."
+      ]
+    },
+    {
+      "titel": "Polymer electrolytic capacitors",
+      "gruppe": "Capacitors",
+      "absaetze": [
+        "Polymer capacitors belong to the group of aluminium electrolytic capacitors, but have ESR values many times lower than classic aluminium e-caps. Instead of a liquid electrolyte, polymer capacitors use the solid polymer compound that gives them their name. Compared with aluminium e-caps, polymer capacitors have a considerably longer service life, high current carrying capacity and better low-temperature behaviour. In many applications they are also used, for example, in place of tantalum electrolytic capacitors."
+      ]
+    },
+    {
+      "titel": "Power capacitors",
+      "gruppe": "Capacitors",
+      "absaetze": [
+        "Power capacitors are real workhorses. They are used at very high energies (voltages and/or currents). They are mostly based on film technology and are filled with oil, resin or gas, for example. Dry versions are also available. Power capacitors are used, among other things, in medium- and high-voltage technology, power plants and renewable energies such as wind and solar power, as well as in drive technology (rail). Beckmann Elektronik is one of the few distributors to offer this capacitor technology. Beckmann also offers low-inductance and encapsulated versions for harsh environmental conditions."
+      ]
+    },
+    {
+      "titel": "PTC thermistors",
+      "gruppe": "Protection components & sensors",
+      "absaetze": [
+        "PTC thermistors have applications comparable to NTC thermistors. The temperature behaviour of the PTC is the opposite of the NTC: at low temperatures PTCs have a low resistance and at high temperatures a high resistance. Like NTC thermistors, they are used for temperature measurement, temperature protection and overcurrent protection. PTCs are also frequently used as heating elements in modern electronics.",
+        "Beckmann gives you access to a broad portfolio of NTCs and PTCs. In addition to different coatings such as glass or epoxy resin, we can also put together customer-specific and pre-assembled versions on request."
+      ]
+    },
+    {
+      "titel": "Suppression capacitors (X / Y)",
+      "gruppe": "Capacitors",
+      "absaetze": [
+        "Suppression capacitors (X/Y) are an important means of reducing or suppressing high-frequency interference signals between the mains supply and connected devices, and of obtaining UL and/or TÜV/VDE approval for such devices.",
+        "X and Y capacitors are available both in film technology and as ceramic capacitors. If saving space on the PCB is an important requirement, ceramic capacitors can be used to advantage. Weighing up the required capacitance against the space saving is decisive here. If a higher capacitance is needed, however, film capacitors are the means of choice. Beckmann Elektronik offers both technologies. A conversation about the requirements of your application and the desired results helps to find the right solution."
+      ]
+    },
+    {
+      "titel": "Surge arresters",
+      "gruppe": "Protection components & sensors",
+      "absaetze": [
+        "Surge arresters are established components in the field of overvoltage protection. They are used in similar applications to varistors and are often used in combination with them. In special versions they are also used, for example, to ignite gases (e.g. in cookers).",
+        "Beckmann has the technical and logistical expertise for all variants, from SMD and leaded, with 2 or 3 terminals, through to the fail-safe version with additional thermal protection. This allows us to meet a wide range of customer requirements precisely. At Beckmann, flexibility for development therefore comes not only from close customer support but also from the availability of all common variants."
+      ]
+    },
+    {
+      "titel": "Tantalum capacitors",
+      "gruppe": "Capacitors",
+      "absaetze": [
+        "Tantalum capacitors have low ohmic resistance values and high current carrying capacity. They are among the established capacitor technologies and have proven themselves in many applications. Thanks to technological advances, however, polymer capacitors are an interesting alternative in some cases, as they do not depend on tantalum raw material and tantalum capacitors are flammable under certain circumstances."
+      ]
+    },
+    {
+      "titel": "Temperature sensors",
+      "gruppe": "Protection components & sensors",
+      "absaetze": [
+        "Temperature sensors come in a wide variety of technological and mechanical designs, e.g. with NTC or PTC thermistors as sensor elements, as SMD chips for mounting on PCBs or as complex sensor elements with encapsulated housings and connecting wires. They are used, for example, in ovens, refrigerators/freezers or engine compartments and are exposed to very different ambient and environmental conditions. It may be necessary to protect the sensor elements from media such as oil or water while still achieving good thermal coupling. For this, the temperature sensor can be given a glass coating, a metal capsule or an epoxy potting, for example.",
+        "Beckmann brings decades of experience with a wide range of requirements regarding construction, application and environmental conditions and advises you on the right version for your application."
+      ]
+    },
+    {
+      "titel": "Transformers",
+      "gruppe": "Inductive components & ferrites",
+      "absaetze": [
+        "A transformer usually serves to convert voltages from one supply level to one or more desired levels. Transformers can also be used to isolate circuits. As a core element in voltage/power supplies, transformers are used in a wide variety of designs and in a wide variety of DC and AC circuit topologies.",
+        "The applications of our portfolio range from the voltage and power supply of buildings, plants, machines and devices to chargers for battery-powered devices such as smartphones and laptops, and charging stations for e-mobility (electric vehicles, motorcycles, e-bikes…). Not least, transformers are also used in the smallest versions on PCBs where, for example, different voltage levels are required on one and the same board.",
+        "For the pure, unconverted transmission of voltage, energy or signals, the term 'transmitter' (German: Übertrager) is often used synonymously. The special feature is that the primary and secondary windings usually have the same number of turns.",
+        "Every application has its own special requirements. Beckmann Elektronik offers you a broad spectrum of standard solutions, but also customer-specific versions tailored specifically to your individual requirements."
+      ]
+    },
+    {
+      "titel": "TVS diodes",
+      "gruppe": "Protection components & sensors",
+      "absaetze": [
+        "Compared with varistors, TVS diodes (transient voltage suppressor diodes) have a much narrower/steeper switching range. Because of these properties, TVS diodes are a frequently used and interesting alternative or addition to varistors and gas discharge tubes for overvoltage protection applications. Beckmann Elektronik offers the entire range of designs and thus everything from a single source.",
+        "Flexibility is an advantage, especially for development. Regardless of the design or structure (varistor, gas discharge tube/TVS diode or a combination of technologies), Beckmann therefore supplies all common technologies and combinations."
+      ]
+    },
+    {
+      "titel": "Varistors",
+      "gruppe": "Protection components & sensors",
+      "absaetze": [
+        "Varistors are among the most common products in overvoltage protection technology and are safety-critical components. They are available over a very large voltage range. Depending on the application, different properties of the varistor are the focus. While particularly small case sizes are important in one application, varistors in other areas, such as railway technology, must have a very high load capacity. Beckmann Elektronik covers all industries with the possible designs (SMD, leaded disc varistors, block varistors or tab versions). Specific versions with screw eyelets or separately insulated with heat-shrink tubing are no challenge.",
+        "A flexible supplier with a large selection of products is an advantage in this area, especially for development. At Beckmann Elektronik, overvoltage protection can be implemented regardless of the design or structure (varistor, gas discharge tube/TVS diode or a combination of technologies), because Beckmann supplies all common technologies and combinations."
+      ]
+    }
+  ]
+}

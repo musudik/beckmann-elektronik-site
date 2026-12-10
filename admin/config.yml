@@ -1,0 +1,73 @@
+# Sveltia CMS – Starter-Konfiguration (Karriere DE/EN und Blog)
+backend:
+  name: github
+  repo: beckmann-elektronik/website   # später: Repository in der Beckmann-Organisation
+  branch: main
+media_folder: assets/bilder
+public_folder: /assets/bilder
+locale: de
+
+collections:
+  - name: karriere
+    label: Karriere
+    files:
+      - name: jobs_de
+        label: Stellenanzeigen (Deutsch)
+        file: content/jobs.json
+        format: json
+        fields: &jobfelder
+          - { name: _hinweis, label: Hinweis, widget: hidden, required: false }
+          - name: gemeinsam
+            label: Für alle Stellen
+            widget: object
+            fields:
+              - { name: wir_bieten_titel, label: Überschrift "Wir bieten" }
+              - { name: wir_bieten, label: Wir bieten, widget: list, field: { name: punkt, label: Punkt } }
+              - { name: bewerben_text, label: Bewerbungstext, widget: text }
+              - { name: bewerben_kontakt, label: Bewerbungskontakt }
+          - name: eintraege
+            label: Stellen
+            label_singular: Stelle
+            widget: list
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: titel, label: Titel }
+              - { name: slug, label: URL-Teil (nur a-z, 0-9, -), hint: "Ergibt /job/<URL-Teil>/ (englisch: /en/job/<URL-Teil>/). Nach Veröffentlichung nicht mehr ändern." , pattern: ['^[a-z0-9-]+$', 'Nur Kleinbuchstaben, Ziffern und Bindestriche'] }
+              - { name: uebersetzung_von, label: "Nur englisch: URL-Teil der deutschen Stelle", required: false, hint: "Verbindet die englische mit der deutschen Fassung (Sprachumschalter, hreflang)." }
+              - { name: einleitung, label: Einleitung, widget: text }
+              - name: listen
+                label: Aufzählungen
+                widget: list
+                summary: "{{fields.titel}}"
+                fields:
+                  - { name: titel, label: Überschrift }
+                  - { name: punkte, label: Punkte, widget: list, field: { name: punkt, label: Punkt } }
+      - name: jobs_en
+        label: Job ads (English)
+        file: content/en/jobs.json
+        format: json
+        fields: *jobfelder
+
+  - name: blog
+    label: Blog
+    files:
+      - name: blog_de
+        label: Blogbeiträge (Deutsch)
+        file: content/blog.json
+        format: json
+        fields:
+          - { name: _hinweis, label: Hinweis, widget: hidden, required: false }
+          - name: eintraege
+            label: Beiträge
+            label_singular: Beitrag
+            widget: list
+            summary: "{{fields.datum}} – {{fields.titel}}"
+            fields:
+              - { name: titel, label: Titel }
+              - { name: slug, label: URL-Teil, hint: "Ergibt /<URL-Teil>/ (englisch: /en/<URL-Teil>/). Nach Veröffentlichung nicht mehr ändern.", pattern: ['^[a-z0-9-]+$', 'Nur Kleinbuchstaben, Ziffern und Bindestriche'] }
+              - { name: uebersetzung_von, label: "Nur englisch: URL-Teil des deutschen Beitrags", required: false, hint: "Verbindet die englische mit der deutschen Fassung (Sprachumschalter, hreflang)." }
+              - { name: datum, label: Datum, widget: datetime, time_format: false, format: YYYY-MM-DD }
+              - { name: kategorie, label: Kategorie }
+              - { name: bild, label: Bild, widget: image, required: false }
+              - { name: illustration, label: Illustration, required: false }
+              - { name: inhalt, label: Absätze ("## " am Anfang = Zwischenüberschrift), widget: list, field: { name: absatz, label: Absatz, widget: text } }

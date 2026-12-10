@@ -1,0 +1,70 @@
+{
+  "titel": "Über uns",
+  "beschreibung": "Über Beckmann Elektronik: seit 1979 Distributor für passive Bauelemente in Bergkirchen bei München. Geschichte, Werte und Team.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Beckmanns Geschichte",
+      "text": "Michael Beckmann arbeitet kontinuierlich daran, das 1979 gegründete Unternehmen jeden Tag auf den Kunden auszurichten, um einen echten Mehrwert zu bieten."
+    },
+    {
+      "typ": "text",
+      "absaetze": [
+        "In Michaels Augen sollte das ideale Unternehmen die Bedürfnisse des Kunden so bedienen, wie sie entstehen. Es sollte in der Lage sein, sich ständig anzupassen und zu verändern, da die Branche selbst einem ständigen Wandel unterworfen ist. Es sollte bestrebt sein, sich ständig zu verbessern und sein Wissen zu erweitern – sowie das Wissen seiner Kunden zu erweitern. Auf diese Weise kann das Unternehmen ständig neue Lösungen entwickeln und die Branche vorantreiben.",
+        "Aus diesen Werten heraus wurde Beckmann Elektronik, wie wir es heute kennen, geboren. Bis heute sind wir bestrebt, uns und unsere Kunden an der Spitze der Branche zu halten, neue Lösungen für einzigartige Probleme zu entwickeln und gemeinsam die Zukunft zu gestalten."
+      ],
+      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/Beck-History-1024x731.png",
+      "bild_alt": "Beckmann Geschichte"
+    },
+    {
+      "typ": "text",
+      "ueberschrift": "Unser Service? Ein Zustand der Fluidität.",
+      "absaetze": [
+        "Der Markt für elektronische Bauelemente ist ein dynamisches Umfeld, in dem die Entwicklungszyklen immer kürzer werden, Produktinnovationen regelmäßig stattfinden und täglich neue individuelle Kundenanforderungen und Logistikkonzepte auftauchen.",
+        "Um mit diesen ständig wechselnden Gezeiten Schritt zu halten, müssen wir selbst fluide werden. Beckmann ist in jeden Prozess entlang des Weges involviert, um sowohl den Zugang zum Markt als auch die sich ändernden Bedürfnisse der Branche und unserer individuellen Kunden zu gewährleisten. Indem wir uns an Veränderungen anpassen, sobald sie entstehen, helfen wir, die Industrie voranzubringen.",
+        "- 42+ Jahre Erfahrung",
+        "- Informationen zu Lieferzeitentrends",
+        "- Direkter Kontakt zum Hersteller",
+        "- Versorgung verschiedenster Industrien"
+      ],
+      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/6-scaled.jpg",
+      "bild_alt": "Beckmann Elektronik",
+      "button": { "label": "Kontakt", "link": "#/kontakt" }
+    },
+    {
+      "typ": "fakten",
+      "ueberschrift": "Unternehmensübersicht",
+      "eintraege": [
+        { "titel": "1979 gegründet", "text": "Beckmann Elektronik wurde 1979 gegründet, und wir entwickeln uns bis heute weiter." },
+        { "titel": "+16 Vertragshersteller", "text": "Unsere Vertragshersteller gehören zu den Weltmarktführern in ihrem Bereich. Sie sind unsere zuverlässigen Partner." },
+        { "titel": "Logistikspezialist", "text": "Unsere adaptive Logistik reagiert auf die individuellen Anforderungen unserer Geschäftspartner (Kanban, EDI, Konsignationslager, VPE-Unikats-Codelabel, Sammelrechnungen/Lieferungen,...)" },
+        { "titel": "30+ Mitarbeiter", "text": "Unser Personal besteht aus Spezialisten auf ihrem Gebiet, die sich ständig weiterbilden und ihr Wissen erweitern." },
+        { "titel": "42+ Jahre technische Expertise", "text": "Wir stehen für jahrzehntelange und tiefgreifende Erfahrung mit Produkten und deren Anwendungen." },
+        { "titel": "20+ Betreute Industrien", "text": "Wir bedienen kontinuierlich Kunden aus einer Vielzahl von Branchen. Die Innovation neuer Lösungen für ihre einzigartigen Bedürfnisse hilft, unser Wissen zu stärken - sodass wir jetzt stärker sind als je zuvor." }
+      ]
+    },
+    {
+      "typ": "zeitleiste",
+      "ueberschrift": "Beckmann Elektronik",
+      "_hinweis": "Auf der alten Website standen hier nur Platzhaltertexte (Lorem ipsum). Bitte echte Texte in 'text' eintragen; leere Texte werden nicht angezeigt.",
+      "eintraege": [
+        { "jahr": "1979", "titel": "Start", "text": "" },
+        { "jahr": "1992", "titel": "Rebirth", "text": "" },
+        { "jahr": "1999", "titel": "First deliveries", "text": "" },
+        { "jahr": "2002", "titel": "Production", "text": "" },
+        { "jahr": "2005", "titel": "Suppliers", "text": "" }
+      ]
+    },
+    {
+      "typ": "personen",
+      "ueberschrift": "Team Beckmann Elektronik",
+      "eintraege": [
+        { "name": "Michael Beckmann", "rolle": "Geschäftsführer", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04169-683x1024-1.jpg", "video": "https://www.youtube.com/watch?v=eaOtndqEP5c" },
+        { "name": "Martin Wagner", "rolle": "Leiter Technischer Vertrieb & Prokurist", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04503-683x1024-1.jpg", "video": "https://www.youtube.com/watch?v=437nM4N0m40" },
+        { "name": "Matthias Kleinheinz", "rolle": "Leiter Einkauf", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/S-681x1024-1.jpg", "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoMatthiasKlenheinz.mp4" },
+        { "name": "Dimitri Bleile", "rolle": "Gebietsleiter", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg", "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoDimitriBleile.mp4" },
+        { "name": "Vertriebsinnendienst", "rolle": "", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2020/02/VideoInsideSales.jpg", "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoInsideSales1.mp4" }
+      ]
+    }
+  ]
+}

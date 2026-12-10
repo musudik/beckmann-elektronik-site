@@ -1,0 +1,291 @@
+{
+  "titel": "Suppliers",
+  "beschreibung": "Suppliers at Beckmann Elektronik: WIMA, TDK, Nippon Chemi-Con, Exxelia, Frolyt and other leading brands of passive components – authorised distributor in Germany.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Suppliers",
+      "text": "We treat our suppliers the same way we treat our customers. We work with them in partnership to achieve the greatest possible benefit for every party. These long-lasting relationships give us a deep understanding of the product portfolio, which benefits our customers and manufacturers alike. And they allow us to accelerate and lead innovation."
+    },
+    {
+      "typ": "hersteller",
+      "ueberschrift": "Representative",
+      "text": "Contact us for more information. Every supplier offers high-quality products; it all depends on your needs. Let us define the perfect solution together with you, with Beckmann's own service DNA.",
+      "eintraege": [
+        {
+          "name": "Frolyt",
+          "slug": "frolyt",
+          "uebersetzung_von": "frolyt",
+          "logo": "assets/hersteller/frolyt.png",
+          "schwerpunkt": "Specialist for aluminium electrolytic capacitors",
+          "punkte": [
+            "Unique designs: strengths in SMD and radial aluminium electrolytic capacitors",
+            "Short lead times, customer-specific versions (also thanks to in-house machine building)",
+            "High quality"
+          ],
+          "industrie": "All",
+          "applikation": "Railway technology, AdBlue pumps, transmission control units",
+          "text": [
+            "In 1947 “Elektroindustriewerk Freiberg” began manufacturing paper-capacitors. In 1992, that company would become “FROLYT Kondensatoren und Bauelemente GmbH”. Through a management buy-out, essential parts of the company were purchased from the Treuhandanstalt and business operations were started with three business areas: aluminum electrolytic capacitors, special machine construction, assembly of power supplies for mobile and fixed networks.",
+            "In the over 70-year history of the company, FROLYT has established a firm place in the market for the development and production of aluminum electrolytic capacitors, often prevailing over renowned international competitors. Electrolytic capacitors are developed and manufactured at FROLYT for reliable and safety-relevant automotive and medical technology applications. The German company’s strengths are to supply innovative application areas with new and further developments in a cooperative and cost-effective way, and to serve them as quickly as possible. The highest manufacturing quality, an excellent customer service and constant innovation of all products are substantial enterprise goals. The cooperation between FROLYT and Beckmann could lead to several innovative special solutions, allowing us to fulfill seemingly unsolvable requirements for our customers."
+          ]
+        },
+        {
+          "name": "GCI",
+          "slug": "gci",
+          "uebersetzung_von": "gci",
+          "logo": "assets/hersteller/gci.png",
+          "schwerpunkt": "Specialist for inductive components & transformers",
+          "punkte": [
+            "Customer-specific versions",
+            "Strong at turning customer requirements into products"
+          ],
+          "industrie": "Industry",
+          "applikation": "Pond pumps, EV charging stations, power supplies for automotive production",
+          "text": [
+            "Founded in 1986, General Components Industry Corp. (GCI) has been one of the leading manufacturers of high quality magnetic components such as transformers, coils, inverters, converters, AC/AC adapters, electronic transformers, and LED drivers. Headquartered in Taiwan, GCI has two manufacturing facilities in China; one in Zhuhai and one in Suzhou. Over the years, GCI has built strong and long-term relationships with its customers based on its excellent know-how, quick response, high efficiency, good performance and uncompromising service. GCI is certified with ISO-9001, ISO-14000, UL, BABT and is RoHS compliant."
+          ]
+        },
+        {
+          "name": "Holy Stone",
+          "slug": "holy-stone",
+          "uebersetzung_von": "holy-stone",
+          "logo": "assets/hersteller/holystone.png",
+          "schwerpunkt": "Specialist for ceramic capacitors",
+          "punkte": [
+            "Larger case sizes, high capacitance (as alternatives to low-capacitance aluminium electrolytics) for industrial segments and high-CV products",
+            "Automotive-qualified ceramic capacitors",
+            "Suppression capacitors"
+          ],
+          "industrie": "Industry, automotive",
+          "applikation": "All, inside & outside vehicles, building technology",
+          "text": [
+            "Holy Stone Enterprise Limited began producing multilayer ceramic capacitors (MLCCs) in 1994 using technology and working with a Japanese partner. Today, Holy Stone is recognized as one of the industry leaders in application-specific ceramic capacitors. Holy Stone has a manufacturing capacity of over 2 billion MLCC per month and maintains various certifications, including ISO9001, ISO14001, IATF16949, and QC080000."
+          ]
+        },
+        {
+          "name": "Johanson Dielectrics",
+          "slug": "johanson-dielectrics",
+          "uebersetzung_von": "johanson-dielectrics",
+          "logo": "assets/hersteller/johanson-dielectrics.png",
+          "schwerpunkt": "Specialist for ceramic capacitors",
+          "punkte": [
+            "Larger case sizes, high voltages and high capacitance (as alternatives to low-capacitance aluminium electrolytics) for industrial segments",
+            "High CV"
+          ],
+          "industrie": "Industry, building technology",
+          "applikation": "EMI filtering",
+          "text": [
+            "Johanson Dielectrics, Inc. is producer specialized on ceramic chip capacitors and serves the market for over 30 years now. Their steady expansion, focus on product development, and continuous adaption to changing customer needs ensures that they are always up to the market’s requirements.",
+            "The product range includes standard and high-voltage SMD ceramic capacitors as well as customer-specific high-voltage types and high-capacitance types. But also innovative special solutions such as X2Y ceramic capacitors are part of the company portfolio. Together with Johanson Dielectrics, we are able to offer our customers solutions that go beyond the basic program to include special ceramic capacitors (especially high-voltage)."
+          ]
+        },
+        {
+          "name": "Johanson Technology",
+          "slug": "johanson-technology",
+          "uebersetzung_von": "johanson-technology",
+          "logo": "assets/hersteller/johanson-technology.png",
+          "schwerpunkt": "Ceramic capacitors and ceramic components for high-frequency applications",
+          "punkte": [
+            "High-frequency components"
+          ],
+          "industrie": "Industry, household, multimedia (smart devices)",
+          "applikation": "Wireless communication (Wi-Fi, Bluetooth, cellular, ISM bands), Industry 4.0 / smart industry / home applications",
+          "text": [
+            "Based in Camarillo, California, Johanson Technology Incorporated has been designing and manufacturing high-quality ceramic chip capacitors for over 30 years, and has over 25 years of experience specializing in the design and manufacture of high quality RF & Microwave ceramic chip capacitors, inductors and integrated passives. The company’s success is based on continuous progress, innovation and constant adaptation to changing customer needs. The product range includes standard and high-voltage SMD ceramic capacitors, as well as customized high-voltage and high-capacitance types. Innovative special solutions such as X2Y ceramic capacitors are also part of the company’s portfolio. Together with Johanson Dielectrics, we can offer our customers solutions that go beyond the basic program to include special ceramic capacitors (especially high-voltage)."
+          ]
+        },
+        {
+          "name": "TDK",
+          "slug": "tdk-corporation",
+          "uebersetzung_von": "tdk-corporation",
+          "logo": "assets/hersteller/tdk.png",
+          "schwerpunkt": "Specialist for passive electronic components",
+          "punkte": [
+            "Comprehensive range of passive components",
+            "The complete spectrum within each product group",
+            "One of the market leaders in its product groups",
+            "Wide choice"
+          ],
+          "industrie": "All",
+          "applikation": "All",
+          "text": [
+            "TDK Corporation is a world leader in electronic solutions. TDK’s comprehensive, innovation-driven portfolio features passive components such as ceramic, aluminum electrolytic and film capacitors, as well as magnetics, high-frequency, and piezo and protection devices. TDK markets those products under the product brands TDK, InvenSense, Micronas, Tronics and TDK-Lambda. TDK was founded in 1935 to commercialize ferrite, a magnetic material. The innovation of TDK’s founder created great value to the world that had not existed before. He believed in the potential of ferrite and built a venture business with origins at the Tokyo Institute of Technology even though the new material’s wide-ranging uses were yet to be discovered. In fiscal 2020, TDK posted total sales of USD 12.5 billion and employed about 107,000 people worldwide."
+          ]
+        },
+        {
+          "name": "Microtech",
+          "slug": "microtech",
+          "uebersetzung_von": "microtech",
+          "logo": "assets/hersteller/microtech.png",
+          "schwerpunkt": "Precision resistors",
+          "punkte": [
+            "Very low temperature drift & manufacturing tolerances",
+            "Matched resistors",
+            "Made in Germany"
+          ],
+          "industrie": "Measurement technology, medical technology",
+          "applikation": "Sensors, measuring instruments, X-ray / CT / MRI scanners",
+          "text": [
+            "As a medium-sized German family business with lean structures, MICROTECH develops and produces high-quality SMD chip resistors, networks and temperature sensors quickly and reliably. Making high-quality standard and high precision components available to customers with short delivery times is one of the company’s primary goals. We can offer or develop innovative solutions with MICROTECH, especially for individual, technologically demanding requests from our customers in medical and measurement technology."
+          ]
+        },
+        {
+          "name": "NIC Components",
+          "slug": "nic-components",
+          "uebersetzung_von": "nic-components",
+          "logo": "assets/hersteller/nic-components.png",
+          "schwerpunkt": "Broad range of passive products",
+          "punkte": [
+            "Technically very strong in aluminium electrolytic capacitors & inductors"
+          ],
+          "industrie": "Industry, automation, automotive",
+          "applikation": "All",
+          "text": [
+            "Established in 1982, NIC Components Corp. in partnership with Nippon Industries Co. Ltd. has manufactured and designed passive components for over 37 years. By integrating design, raw materials and manufacturing expertise, NIC has established itself as a leader in passive component technology.",
+            "NIC is not just a supplier of standard components – NIC designs and delivers custom, specialized, high-quality products to meet the demands of today’s emerging and forward-looking technology.",
+            "NIC Components offers aluminum-electrolytic capacitors, ceramic capacitors, double layer capacitors, film capacitors, tantalum electrolytic capacitors, magnetics, circuit protection components and resistors. We provide component solutions to build products with more features in smaller and more cost-effective formats."
+          ]
+        },
+        {
+          "name": "Joyin",
+          "slug": "joyin",
+          "uebersetzung_von": "joyin",
+          "logo": "assets/hersteller/joyin.png",
+          "schwerpunkt": "Varistors",
+          "punkte": [
+            "A good alternative to other well-known manufacturers",
+            "White-label producer for well-known brands"
+          ],
+          "industrie": "Industry, building technology, multimedia",
+          "applikation": "Any mains supply",
+          "text": [
+            "JOYIN Company LTD, headquartered in YangMei, Taiwan, develops and manufactures ceramic-based protection elements such as thermistors and varistors. After the foundation of the company in 1984, JOYIN started to develop, manufacture and sell machines for the production of ceramics for electronic applications. Together with Philips Corp. they worked on a project to produce ceramic disk capacitors with medium and small voltages. After also completing the technical development of components for the production of ceramic protection elements, JOYIN itself has been manufacturing the corresponding products since 1993. Meanwhile, JOYIN produces on an area of 40,000 square meters and employs over 1,100 people. For JOYIN’s product quality, “Quality comes the best, Customer comes the first.” Every employee at Joyin knows that only the reliable quality of products is an advantage for customers."
+          ]
+        },
+        {
+          "name": "Nippon Chemi-Con",
+          "slug": "nippon-chemi-con",
+          "uebersetzung_von": "nippon-chemi-con",
+          "logo": "assets/hersteller/nippon-chemi-con.png",
+          "schwerpunkt": "One of the world market leaders for aluminium electrolytic capacitors",
+          "punkte": [
+            "Technology leader and driver (especially for polymer & hybrid polymer capacitors), setting market standards",
+            "High-quality, long-life products",
+            "All designs (radial, SMD, snap-in, screw terminal)"
+          ],
+          "industrie": "Industry with high demands on reliability, robustness and lifetime / automotive, renewable energy / white goods",
+          "applikation": "All",
+          "text": [
+            "Since its foundation in 1931, Nippon Chemi-Con has become one of the world’s largest and most successful manufacturers of aluminum electrolytic capacitors. Conductive polymer and hybrid capacitors, double layer capacitors, ceramic chip capacitors, film capacitors and varistors complete the product range. With its continuous innovations and early adaptations to changes in the global environment, the company has promoted and decisively influenced many developments in the electronic industry. It is the company’s philosophy to always think ahead and to develop new products in time to meet the dynamically changing market. Thus, we have a partner in Nippon Chemi-Con that supports our own orientation. In this cooperation, we can meet even the most demanding requirements of our customers with joint innovative strength, quality and desired reliability. Beckmann offers aluminum electrolytic capacitors (radial, snap-in, screw terminal) conductive polymer, hybrid electrolytic capacitors, double layer capacitors, ceramic chip capacitors, film capacitors, and varistors."
+          ]
+        },
+        {
+          "name": "Samwha",
+          "slug": "samwha",
+          "uebersetzung_von": "samwha",
+          "logo": "assets/hersteller/samwha.png",
+          "schwerpunkt": "Ceramic and aluminium electrolytic capacitors",
+          "punkte": [
+            "Very good value for money"
+          ],
+          "industrie": "Industry",
+          "applikation": "All",
+          "text": [
+            "Starting in 1956 as Ohan Industry, the company changed its name to Samwha Electric in 1960. During the last half century, Samwha Capacitor Group has been performing its role as the “Seed Company” for the development of the Korean electronics industry and has become a global leading company by establishing on-site production and sales subsidiaries in 11 sites in eight countries. Samwha Capacitor mainly offers multi-layer ceramic capacitors and disc capacitors, inductors, performance capacitors and varistors. Samwah Electric offers aluminum-electrolytic and double-layer capacitors and Samwah Electronics produces ferrites.",
+            "Today Samwha is a world leader in the industry with deep knowledge and long-term experience in developing and manufacturing of highly innovative products in ceramic capacitors, electrolytic capacitors, electric double layer capacitors, inductors, varistors, ferrites and many more. With their “Passion for Challenges” and focus on developing specialized technology and eco-friendly business, they adapt to changes in the global market."
+          ]
+        },
+        {
+          "name": "EXXELIA (formerly Sic Safco)",
+          "slug": "exxelia",
+          "uebersetzung_von": "exxelia-formerly-sic-safco",
+          "logo": "assets/hersteller/exxelia.png",
+          "schwerpunkt": "Aluminium electrolytic capacitors",
+          "punkte": [
+            "High ratings (temperature, voltage, current)"
+          ],
+          "industrie": "Industry, aerospace, defence technology (defensive)",
+          "applikation": "Mechanical engineering, drive technology (electric motors)",
+          "text": [
+            "Exxelia is a manufacturer of complex passive components and precision subsystems focused on highly demanding end markets, applications and functions. Exxelia’s product portfolio includes a wide range of capacitors, inductors, transformers, resistors, filters, position sensors, slip rings and high-precision mechanical parts serving many leading industries including aerospace, defense, medical, rail, energy and telecommunications.",
+            "With extensive engineering capabilities and a robust development process, Exxelia is known for its ability to quickly evaluate application-specific technical challenges and provide cost-effective and efficient solutions. For requirements that catalog products can not meet, we offer custom configurations: enhanced performance, custom geometries, robust packaging.",
+            "The Exxelia Group was created in 2009 from the merger of five long-established companies with complementary activities and know-how (Eurofarad, Firadec, Sic Safco, Microspire and Astema). Since then, Exxelia has continued to grow and strengthen its international presence through strategic acquisitions in the United States, Vietnam, Morocco and France.",
+            "Its products range from capacitors to magnetics and resistors."
+          ]
+        },
+        {
+          "name": "Sungho Electronics Corporation",
+          "slug": "sungho-electronics-corporation-2",
+          "uebersetzung_von": "sungho-electronics-corporation",
+          "logo": "assets/hersteller/sungho.png",
+          "schwerpunkt": "",
+          "punkte": [
+            "DC link capacitors",
+            "EMI suppression capacitors in classes X1, X2, Y1 and Y2",
+            "Power capacitors",
+            "General-purpose capacitors in MKT and MKP versions"
+          ],
+          "industrie": "E-mobility, renewable energy, power electronics",
+          "applikation": "Drive technology (electric motors), EMI filtering, any power supply, mechanical engineering",
+          "text": [
+            "Sungho Electronics Corporation was founded in May 1973 and has been listed on the Korean stock exchange KOSDAQ since 2001. The company is one of the leading manufacturers of film capacitors and continues to grow steadily; by 2030, Sungho aims to be among the world’s top 5 film capacitor manufacturers.",
+            "In addition to its headquarters in Seoul, South Korea, Sungho Electronics operates production facilities in Weihai and Zhuhai, China, as well as in Hanoi, Vietnam. A key competitive advantage lies in vertical integration: Sungho produces metallized film and plastic casings—in part in-house—thereby ensuring quality, delivery reliability, and development speed throughout the entire value chain.",
+            "The product portfolio encompasses a wide range of film capacitors for demanding applications in power electronics, electric mobility, renewable energy, 5G infrastructure, and industrial power supplies:",
+            "- DC-link capacitors",
+            "- Electromagnetic interference (EMI) suppression capacitors in suppression classes X1, X2, Y1, and Y2",
+            "- Power capacitors",
+            "- General-purpose capacitors in MKT and MKP designs",
+            "Sungho Electronics maintains quality and hazardous substance management systems compliant with ISO 9001, ISO 14001, IATF 16949, and QC 080000; its manufacturing processes are also audited according to VDA 6.3. The film capacitors are qualified according to AEC-Q200 and are manufactured in accordance with AEC-Q001, AEC-Q002, and JESD 50.",
+            "With many years of manufacturing expertise, in-house material development, and a quality management system tailored to automotive and industrial requirements, Sungho Electronics is a reliable partner for high-quality film capacitors."
+          ]
+        },
+        {
+          "name": "Thinking",
+          "slug": "thinking",
+          "uebersetzung_von": "thinking",
+          "logo": "assets/hersteller/tks.png",
+          "schwerpunkt": "Hidden champion & world market leader in circuit protection, protection components & temperature sensors",
+          "punkte": [
+            "UL (Underwriters Laboratories) certified",
+            "Fast execution of customer-specific projects",
+            "Common technologies for different protection applications"
+          ],
+          "industrie": "Industry",
+          "applikation": "All",
+          "text": [
+            "Founded in 1979 and headquartered in Kaohsiung (Taiwan), Thinking Electronic Industrial Co., Ltd. (TKS) has established itself as one of the most renowned manufacturers in passive electronic protection elements worldwide. The function of these components ranges from protection and monitoring of electronic circuits against overvoltage, thermal overload to protection against current overload. Thinking’s (TKS) product range includes: NTC thermistors, PTC thermistors, polymer PTC’s (PPTC), varistors, TVS diodes, gas-filled surge arresters and temperature sensors of all types.",
+            "Another outstanding feature is Thinking’s (TKS) enormous flexibility in responding to special product requirements and being able to offer solutions from its portfolio within the shortest possible time."
+          ]
+        },
+        {
+          "name": "WIMA",
+          "slug": "wima",
+          "uebersetzung_von": "wima",
+          "logo": "assets/hersteller/wima.png",
+          "schwerpunkt": "Quality manufacturer of film capacitors",
+          "punkte": [
+            "Broad product range",
+            "SMD capacitors, small case sizes, also for power electronics",
+            "Made in Germany"
+          ],
+          "industrie": "All",
+          "applikation": "DC link circuits, frequency inverters",
+          "text": [
+            "Since its founding in 1948, WIMA has established itself as one of the leading manufacturers of film capacitors. Continuous technical progress and a qualified growth strategy have made WIMA the world leader in the field of high quality capacitors. WIMA specializes in three business areas: Plastic film capacitors, Radio interference suppression capacitors (paper and plastic dielectric) and SuperCaps (double layer capacitors modules). WIMA’s strengths lie in the development and manufacture of catalogue and specialized products, which require experience and excellent know-how. As a result, solutions can be offered for all customer requirements. Focusing strongly on innovation, WIMA continues to set groundbreaking trends in capacitor technology.",
+            "WIMA is a family-owned company based in Germany and has four locations: sales and headquarter are in Mannheim, while the production facilities are in Aurich. WIMA has its engineering center in Berlin and Unna.",
+            "In particular, renowned companies known for high quality standards from the automotive industry, consumer and industrial electronics, and lighting industry form large parts of our customer base. We supply them with the entire product range of this traditional German company and also develop individual solutions for you together with WIMA."
+          ]
+        }
+      ],
+      "button": {
+        "label": "Contact",
+        "link": "#/kontakt"
+      }
+    },
+    {
+      "typ": "baustein",
+      "name": "meilensteine"
+    }
+  ]
+}

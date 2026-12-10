@@ -1,0 +1,22 @@
+{
+  "titel": "Impressum",
+  "beschreibung": "Impressum der Beckmann Elektronik GmbH, Dieselstraße 7, 85232 Bergkirchen.",
+  "abschnitte": [
+    {
+      "typ": "rechtstext",
+      "ueberschrift": "Impressum",
+      "absaetze": [
+        "Angaben gemäß § 5 DDG und § 18 MStV",
+        "Beckmann Elektronik GmbH\nDieselstraße 7\nD-85232 Bergkirchen",
+        "## Vertreten durch:",
+        "Michael Beckmann",
+        "## Kontakt",
+        "Telefon: +49 (0) 8131 / 3118 – 0\nTelefax: + 49 (0) 8131 / 3118 – 19\nE-mail: info@beckmann-elektronik.de\nInternet: www.beckmann-elektronik.de",
+        "## Registereintrag",
+        "Eintragung im Handelsregister\nRegisternummer: HRB 140697\nRegistergericht: Amtsgericht München",
+        "## Umsatzsteuer-ID",
+        "Umsatzsteuer-Identifikationsnummer gemäß §27 a Umsatzsteuergesetz:\nDE 813330112"
+      ]
+    }
+  ]
+}

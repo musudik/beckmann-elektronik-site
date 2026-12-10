@@ -1,0 +1,22 @@
+{
+  "titel": "Products",
+  "beschreibung": "Passive components from Beckmann Elektronik: capacitors, chokes, ferrites, varistors and sensors. Search part numbers and ask for price and availability.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Products",
+      "text": "Passive electronics in an active age; the bridge between the future and today."
+    },
+    {
+      "typ": "katalog",
+      "ueberschrift": "Search parts",
+      "text": "Search by part number, manufacturer or description. Prices and availability on request.",
+      "datei": "content/katalog.json",
+      "button_anfrage": "Ask for price and availability"
+    },
+    {
+      "typ": "produktwissen",
+      "ueberschrift": "Product groups"
+    }
+  ]
+}

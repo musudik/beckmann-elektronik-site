@@ -1,0 +1,276 @@
+{
+  "titel": "Hersteller",
+  "beschreibung": "Die Hersteller von Beckmann Elektronik: WIMA, TDK, Nippon Chemi-Con, Exxelia, Frolyt und weitere führende Marken für passive Bauelemente – autorisierter Distributor.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Hersteller",
+      "text": "Wir behandeln unsere Lieferanten auf die gleiche Weise wie unsere Kunden. Wir arbeiten mit ihnen partnerschaftlich zusammen, um für jede Partei den größtmöglichen Nutzen zu erzielen. Diese langanhaltenden Beziehungen verschaffen uns ein tiefgreifendes Verständnis des Produktportfolios, was unseren Kunden und Herstellern zugute kommt. Und sie ermöglichen es uns, die Innovation zu beschleunigen und anzuführen."
+    },
+    {
+      "typ": "hersteller",
+      "ueberschrift": "Repräsentant",
+      "text": "Kontaktieren Sie uns für weitere Informationen. Jeder Hersteller bietet qualitativ hochwertige Produkte an. Es kommt auf Ihren Bedarf an. Lassen Sie uns gemeinsam mit Ihnen die perfekte Lösung mit der Beckmann spezifischen Service-DNA definieren.",
+      "eintraege": [
+        {
+          "name": "Frolyt",
+          "slug": "frolyt",
+          "logo": "assets/hersteller/frolyt.png",
+          "schwerpunkt": "Spezialist für Aluminium-Elektrolyt-Kondensatoren",
+          "punkte": [
+            "Einzigartige Bauweisen: Stärken im SMD- und Radial-Bereich bei Alu-Elko´s",
+            "Kurze Lieferzeiten, kundenspezifische Ausführungen (auch durch eigenen Maschinenbau)",
+            "Hohe Qualität"
+          ],
+          "industrie": "Alle",
+          "applikation": "Bahntechnik, AdBlue Pumpen, Getriebesteuerungen",
+          "text": [
+            "1947 begann das „Elektroindustriewerk Freiberg“ mit der Herstellung von Papierkondensatoren. Im Jahr 1992 wurde daraus die „FROLYT Kondensatoren und Bauelemente GmbH“. Durch ein Management-Buy-Out wurden wesentliche Teile des Unternehmens von der Treuhandanstalt erworben und der Geschäftsbetrieb mit drei Geschäftsfeldern aufgenommen: Aluminium-Elektrolyt-Kondensatoren, Sondermaschinenbau, Montage von Stromversorgungen für Mobilfunk und Festnetz.",
+            "In der über 70-jährigen Firmengeschichte hat sich FROLYT bei der Entwicklung und Produktion von Aluminium-Elektrolytkondensatoren einen festen Platz im Markt erarbeitet und sich dabei oft gegen namhafte internationale Wettbewerber durchgesetzt. Elektrolytkondensatoren werden bei FROLYT für zuverlässige und sicherheitsrelevante Anwendungen in der Automobil- und Medizintechnik entwickelt und gefertigt. Innovative Anwendungsbereiche kooperativ und kostengünstig mit Neu- und Weiterentwicklungen zu versorgen und diese schnellstmöglich zu bedienen, ist die Stärke des deutschen Unternehmens. Höchste Fertigungsqualität, ein exzellenter Kundenservice und ständige Innovation aller Produkte sind wesentliche Unternehmensziele. Durch die Zusammenarbeit zwischen FROLYT und Beckmann konnten schon einige innovative Sonderlösungen entstehen, die es uns ermöglichen, scheinbar unlösbare Anforderungen unserer Kunden zu erfüllen."
+          ]
+        },
+        {
+          "name": "GCI",
+          "slug": "gci",
+          "logo": "assets/hersteller/gci.png",
+          "schwerpunkt": "Spezialist für induktive Bauelemente & Transformatoren",
+          "punkte": [
+            "Kundenspezifische Ausführungen",
+            "Hohe Umsetzungskompetenz von Kundenanforderungen"
+          ],
+          "industrie": "Industrie",
+          "applikation": "Teichpumpen, Ladestationen für E-Autos, Stromversorgung für Automobilfertigung",
+          "text": [
+            "Das 1986 gegründete Unternehmen General Components Industry Corp. (GCI) ist einer der führenden Hersteller von hochwertigen magnetischen Komponenten wie Transformatoren, Spulen, Wechselrichtern, Konvertern, AC/AC-Adaptern, elektronischen Transformatoren und LED-Treibern. GCI hat seinen Hauptsitz in Taiwan und verfügt über zwei Produktionsstätten in China, eine in Zhuhai und eine in Suzhou. Im Laufe der Jahre hat GCI starke und langfristige Beziehungen zu seinen Kunden aufgebaut, die auf dem ausgezeichneten Know-how, der schnellen Reaktion, der hohen Effizienz, der guten Leistung und dem kompromisslosen Service basieren. GCI ist zertifiziert mit ISO-9001, ISO-14000, UL, BABT und stellt RoHS-konforme Produkte her."
+          ]
+        },
+        {
+          "name": "Holy Stone",
+          "slug": "holy-stone",
+          "logo": "assets/hersteller/holystone.png",
+          "schwerpunkt": "Spezialist für Keramikkondensatoren",
+          "punkte": [
+            "Größere Bauformen, hohe Kapazitäten (als Alternativen zu niederkapazitiven Alu-Elko’s) für Industrie-Segmente und High-CV-Produkte",
+            "Automotive-zertifizierte Keramikkondensatoren",
+            "Entstörkondensatoren"
+          ],
+          "industrie": "Industrie, Automotive",
+          "applikation": "Alle, Innerhalb & außerhalb von Automobilen, Haustechnik",
+          "text": [
+            "Holy Stone Enterprise Limited begann 1994 mit der Produktion von keramischen Vielschichtkondensatoren (MLCCs) unter Verwendung der Technologie und in Zusammenarbeit mit einem japanischen Partner. Heute ist Holy Stone als einer der Branchenführer für anwendungsspezifische Keramikkondensatoren anerkannt. Holy Stone hat eine Fertigungskapazität von über 2 Milliarden MLCCs pro Monat und besitzt verschiedene Zertifizierungen, darunter ISO9001, ISO14001, IATF16949 und QC080000."
+          ]
+        },
+        {
+          "name": "Johanson Dielectrics",
+          "slug": "johanson-dielectrics",
+          "logo": "assets/hersteller/johanson-dielectrics.png",
+          "schwerpunkt": "Spezialist für Keramikkondensatoren",
+          "punkte": [
+            "Größere Bauformen, hohe Spannungen und hohe Kapazitäten (als Alternativen zu niederkapazitiven Alu-Elko’s) für Industrie-Segmente",
+            "High CV"
+          ],
+          "industrie": "Industrie, Haustechnik",
+          "applikation": "EMI-Filterung",
+          "text": [
+            "Johanson Dielectrics, Inc. ist ein auf Keramik-Kondensatoren spezialisierter Hersteller, der seit über 30 Jahren auf dem Markt tätig ist. Durch stetige Expansion, Konzentration auf die Produktentwicklung und kontinuierliche Anpassung an sich ändernde Kundenbedürfnisse wird sichergestellt, dass die Anforderungen des Marktes stets erfüllt werden.",
+            "Die Produktpalette umfasst Standard- und Hochspannungs-SMD-Keramikkondensatoren sowie kundenspezifische Hochspannungstypen und Hochkapazitäts-Typen. Aber auch innovative Sonderlösungen wie X2Y-Keramikkondensatoren gehören zum Portfolio des Unternehmens. Gemeinsam mit Johanson Dielectrics sind wir in der Lage, unseren Kunden Lösungen anzubieten, die über das Basisprogramm hinausgehen und spezielle Keramikkondensatoren (insbesondere im Hochspannungsbereich) beinhalten."
+          ]
+        },
+        {
+          "name": "Johanson Technology",
+          "slug": "johanson-technology",
+          "logo": "assets/hersteller/johanson-technology.png",
+          "schwerpunkt": "Keramikkondensatoren und Keramik-Bauteile für Hochfrequenz-Anwendungen",
+          "punkte": [
+            "Hochfrequenz-Bauteile"
+          ],
+          "industrie": "Industrie, Haushalt, Multimedia (smarte Geräte)",
+          "applikation": "Drahtlose Kommunikation (WLAN, Bluetooth, Mobilfunk, ISM-Bänder), Industrie 4.0 / Smarte Industrie / Heimanwendungen",
+          "text": [
+            "Johanson Technology Incorporated mit Sitz in Camarillo, Kalifornien, entwickelt und fertigt seit über 30 Jahren hochwertige keramische Chip-Kondensatoren. Johanson Technology Incorporated ist seit mehr als 25 Jahren auf die Entwicklung und Herstellung von hochwertigen HF- und Mikrowellen-Keramik-Chip-Kondensatoren, Induktivitäten und integrierten Passivteilen spezialisiert. Der Erfolg des Unternehmens basiert auf kontinuierlichem Fortschritt, Innovation und ständiger Anpassung an sich ändernde Kundenbedürfnisse. Die Produktpalette umfasst Standard- und Hochvolt-SMD-Keramikkondensatoren sowie kundenspezifische Hochvolt- und Hochkapazitäts-Typen. Innovative Sonderlösungen wie X2Y-Keramikkondensatoren gehören ebenfalls zum Portfolio des Unternehmens. Gemeinsam mit Johanson Dielectrics können wir unseren Kunden Lösungen anbieten, die über das Basisprogramm hinausgehen und spezielle Keramikkondensatoren (insbesondere Hochvolt) beinhalten."
+          ]
+        },
+        {
+          "name": "TDK",
+          "slug": "tdk-corporation",
+          "logo": "assets/hersteller/tdk.png",
+          "schwerpunkt": "Spezialist für passive elektronische Bauelemente",
+          "punkte": [
+            "umfassende Palette an passiven Bauteilen",
+            "innerhalb der Produktgruppe das komplette Spektrum",
+            "einer der Marktführer innerhalb seiner Produktgruppen",
+            "Vielfältige Auswahl"
+          ],
+          "industrie": "Alle",
+          "applikation": "Alle",
+          "text": [
+            "TDK Corporation ist ein weltweit führender Anbieter von elektronischen Lösungen. Das umfassende, innovationsgetriebene Portfolio von TDK umfasst passive Bauelemente wie Keramik-, Aluminium-Elektrolyt- und Folienkondensatoren sowie Magnetics, Hochfrequenz-, Piezo- und Schutzbauelemente. TDK vertreibt diese Produkte unter den Marken TDK, InvenSense, Micronas, Tronics und TDK-Lambda. TDK wurde 1935 gegründet, um Ferrit zu kommerzialisieren, ein magnetisches Material, das einen großen Wert für die Welt schuf. Der Gründer von TDK glaubte an das Potenzial von Ferrit und baute ein Unternehmen auf, das seinen Ursprung am Tokyo Institute of Technology hatte, obwohl die weitreichenden Einsatzmöglichkeiten des neuen Materials noch nicht entdeckt waren. Im Geschäftsjahr 2020 erzielte TDK einen Gesamtumsatz von 12,5 Milliarden US-Dollar und beschäftigte weltweit rund 107.000 Mitarbeiter."
+          ]
+        },
+        {
+          "name": "Microtech",
+          "slug": "microtech",
+          "logo": "assets/hersteller/microtech.png",
+          "schwerpunkt": "Präzisionswiderstände",
+          "punkte": [
+            "Sehr kleine Temperaturschwankungen & Fertigungstoleranzen",
+            "Gematchte Widerstände",
+            "Made in Germany"
+          ],
+          "industrie": "Messtechnik, Medizintechnik",
+          "applikation": "Sensorik, Messgeräte, Röntgengeräte / Computertomographen / Magnetresonanztomographen",
+          "text": [
+            "Als mittelständisches deutsches Familienunternehmen mit schlanken Strukturen entwickelt und produziert Microtech hochwertige SMD-Chipwiderstände, Netzwerke und Temperatursensoren schnell und zuverlässig. Den Kunden hochwertige Standard- und Hochpräzisionsbauteile mit kurzen Lieferzeiten zur Verfügung zu stellen, ist eines der primären Ziele des Unternehmens. Insbesondere für individuelle, technologisch anspruchsvolle Kundenwünsche aus der Medizin- und Messtechnik können wir mit Microtech innovative Lösungen anbieten oder entwickeln."
+          ]
+        },
+        {
+          "name": "NIC Components",
+          "slug": "nic-components",
+          "logo": "assets/hersteller/nic-components.png",
+          "schwerpunkt": "Breites Produktspektrum im passiv-Bereich",
+          "punkte": [
+            "Technisch sehr stark bei Aluminium-Elektrolyt-Kondensatoren & Induktivitäten"
+          ],
+          "industrie": "Industrie, Automatisierungstechnik, Automotive",
+          "applikation": "Alle",
+          "text": [
+            "Die 1982 gegründete NIC Components Corp entwickelt und stellt in Partnerschaft mit Nippon Industries Co. Ltd. seit über 37 Jahren passive Komponenten her. Durch die Integration von Design, Rohstoffen und Fertigungs-Know-how hat sich NIC als führend in der Technologie für passive Komponenten etabliert.",
+            "NIC ist nicht nur ein Lieferant von Standardkomponenten – NIC entwirft und liefert kundenspezifische, spezialisierte, hochwertige Produkte, die den Anforderungen der heutigen, aufstrebenden und zukunftsweisenden Technologie entsprechen.",
+            "NIC Components bietet Aluminium-Elektrolytkondensatoren, Keramikkondensatoren, Doppelschichtkondensatoren, Folienkondensatoren, Tantal-Elektrolytkondensatoren, Magnetics, Schaltungsschutzkomponenten und Widerstände. Wir bieten Komponentenlösungen, um Produkte mit mehr Funktionen in kleineren und kostengünstigeren Formaten zu bauen."
+          ]
+        },
+        {
+          "name": "Joyin",
+          "slug": "joyin",
+          "logo": "assets/hersteller/joyin.png",
+          "schwerpunkt": "Varistoren",
+          "punkte": [
+            "Gute Alternative zu anderen namenhaften Herstellern",
+            "Whitelabel-Produzent für namhafte Marken"
+          ],
+          "industrie": "Industrie, Haustechnik, Multimedia",
+          "applikation": "jegliche Netzversorgung",
+          "text": [
+            "Die JOYIN Company LTD mit Hauptsitz in YangMei, Taiwan, entwickelt und fertigt Schutzelemente auf Keramikbasis wie Thermistoren und Varistoren. Nach der Gründung im Jahr 1984 begann JOYIN mit der Entwicklung, Herstellung und dem Vertrieb von Maschinen zur Produktion von Keramik für elektronische Anwendungen. Gemeinsam mit der Philips Corp. wurde an einem Projekt zur Herstellung von keramischen Scheibenkondensatoren mit mittleren und kleinen Spannungen gearbeitet. Nachdem auch die technische Entwicklung von Komponenten zur Herstellung von keramischen Schutzelementen abgeschlossen war, fertigt JOYIN seit 1993 selbst die entsprechenden Produkte. Mittlerweile produziert JOYIN auf einer Fläche von 40.000 Quadratmetern und beschäftigt über 1.100 Mitarbeiter. Für JOYIN gilt: „Die Qualität steht an erster Stelle, der Kunde an erster Stelle.“ Jeder Mitarbeiter bei JOYIN weiß, dass nur die zuverlässige Qualität der Produkte ein Vorteil für den Kunden ist."
+          ]
+        },
+        {
+          "name": "Nippon Chemi-Con",
+          "slug": "nippon-chemi-con",
+          "logo": "assets/hersteller/nippon-chemi-con.png",
+          "schwerpunkt": "Einer der Weltmarktführer für Aluminium-Elektrolyt-Kondensatoren",
+          "punkte": [
+            "Technisch führend, Technologietreiber (speziell bei Polymer & Hybrid-Polymer-Kondensatoren), setzen Marktstandards",
+            "Hochwertige, langlebige Produkte",
+            "Sämtliche Bauformen (Radial, SMD, Snap-Ins, Schraub-Elkos)"
+          ],
+          "industrie": "Industrie mit hohen Anforderungen an Zuverlässigkeit, Belastbarkeit, Lebensdauer / Automotive, Erneuerbare Energien / weiße Ware",
+          "applikation": "Alle",
+          "text": [
+            "Seit der Gründung im Jahr 1931 hat sich Nippon Chemi-Con zu einem der weltweit größten und erfolgreichsten Hersteller von Aluminium-Elektrolyt-Kondensatoren entwickelt. Polymer- und Hybridkondensatoren, Doppelschichtkondensatoren, Keramik-Kondensatoren, Folienkondensatoren und Varistoren ergänzen die Produktpalette. Mit seinen kontinuierlichen Innovationen und der frühzeitigen Anpassung an Veränderungen im globalen Umfeld hat das Unternehmen viele Entwicklungen in der Elektronikindustrie vorangetrieben und entscheidend beeinflusst. Es ist die Philosophie des Unternehmens, immer vorauszudenken und rechtzeitig neue Produkte zu entwickeln, um dem sich dynamisch verändernden Markt gerecht zu werden. So haben wir in Nippon Chemi-Con einen Partner, der unsere eigene Ausrichtung unterstützt. In dieser Kooperation können wir mit gemeinsamer Innovationskraft, Qualität und gewünschter Zuverlässigkeit auch die anspruchsvollsten Anforderungen unserer Kunden erfüllen. Beckmann bietet Aluminium-Elektrolyt-Kondensatoren (radial, Snap-In, Schraubanschluss), Leitpolymer-, Hybrid-Elektrolyt-Kondensatoren, Doppelschicht-Kondensatoren, Keramik-Chip-Kondensatoren, Folien-Kondensatoren und Varistoren."
+          ]
+        },
+        {
+          "name": "Samwha",
+          "slug": "samwha",
+          "logo": "assets/hersteller/samwha.png",
+          "schwerpunkt": "Keramik- und Aluminium-Elektrolyt-Kondensatoren",
+          "punkte": [
+            "Sehr gutes Preis/Leistungs-Verhältnis"
+          ],
+          "industrie": "Industrie",
+          "applikation": "Alle",
+          "text": [
+            "Das Unternehmen begann 1956 als Ohan Industry und änderte 1960 seinen Namen in Samwha Electric. Während des letzten halben Jahrhunderts hat die Samwha Capacitor Group ihre Rolle als „Seed Company“ für die Entwicklung der koreanischen Elektronikindustrie wahrgenommen und ist durch die Gründung von Produktions- und Vertriebsniederlassungen vor Ort an 11 Standorten in acht Ländern zu einem weltweit führenden Unternehmen geworden. Samwha Capacitor bietet hauptsächlich Keramik-Vielschichtkondensatoren und Scheibenkondensatoren, Induktivitäten, Leistungskondensatoren und Varistoren an. Samwah Electric bietet Aluminium-Elektrolyt- und Doppelschichtkondensatoren an und Samwah Electronics produziert Ferrite.",
+            "Heute ist Samwha ein weltweit führendes Unternehmen in der Branche mit tiefem Wissen und langjähriger Erfahrung in der Entwicklung und Herstellung von hochinnovativen Produkten in den Bereichen Keramikkondensatoren, Elektrolytkondensatoren, Doppelschichtkondensatoren, Induktivitäten, Varistoren, Ferrite und vielen mehr. Mit ihrer „Passion for Challenges“ und dem Fokus auf die Entwicklung spezialisierter Technologien passen sie sich den Veränderungen auf dem globalen Markt an."
+          ]
+        },
+        {
+          "name": "EXXELIA (ehemals Sic Safco)",
+          "slug": "exxelia-formerly-sic-safco",
+          "logo": "assets/hersteller/exxelia.png",
+          "schwerpunkt": "Aluminium-Elektrolyt-Kondensatoren",
+          "punkte": [
+            "Hohe Belastbarkeiten (Temperatur, Spannung, Strom)"
+          ],
+          "industrie": "Industrie, Luft- & Raumfahrt, Verteidigungstechnik (defensiv)",
+          "applikation": "Maschinenbau, Antriebstechnik (Elektromotoren)",
+          "text": [
+            "Exxelia ist ein Hersteller von komplexen passiven Komponenten und Präzisions-Subsystemen, der sich auf sehr anspruchsvolle Endmärkte, Anwendungen und Funktionen konzentriert. Das Produktportfolio von Exxelia umfasst eine breite Palette von Kondensatoren, Induktivitäten, Transformatoren, Widerständen, Filtern, Positionssensoren, Schleifringen und hochpräzisen mechanischen Teilen für viele führende Branchen wie Luft- und Raumfahrt, Verteidigung, Medizin, Bahn, Energie und Telekommunikation.",
+            "Mit umfangreichen Engineering-Fähigkeiten und einem robusten Entwicklungsprozess ist Exxelia bekannt für seine Fähigkeit, anwendungsspezifische technische Herausforderungen schnell zu bewerten und kostengünstige und effiziente Lösungen anzubieten. Für Anforderungen, die Katalogprodukte nicht erfüllen können, bieten wir kundenspezifische Konfigurationen: verbesserte Leistung, kundenspezifische Geometrien, robuste Verpackung.",
+            "Die Exxelia-Gruppe entstand 2009 aus dem Zusammenschluss von fünf alteingesessenen Unternehmen mit komplementären Aktivitäten und Know-how (Eurofarad, Firadec, Sic Safco, Microspire und Astema). Seitdem ist Exxelia weiter gewachsen und hat seine internationale Präsenz durch strategische Akquisitionen in den Vereinigten Staaten, Vietnam, Marokko und Frankreich gestärkt.",
+            "Die Produktpalette reicht von Kondensatoren über Magnete bis hin zu Widerständen."
+          ]
+        },
+        {
+          "name": "Sungho Electronics Corporation",
+          "slug": "sungho-electronics-corporation",
+          "logo": "assets/hersteller/sungho.png",
+          "schwerpunkt": "",
+          "punkte": [
+            "DC-Link-Kondensatoren",
+            "Funk-Entstörkondensatoren (EMI) in den Entstörklassen X1, X2, Y1 und Y2",
+            "Leistungskondensatoren",
+            "General-Purpose-Kondensatoren in MKT- und MKP-Ausführung"
+          ],
+          "industrie": "Elektromobilität, erneuerbare Energien, Leistungselektronik",
+          "applikation": "Antriebstechnik (Elektromotoren), EMI-Filterung, jegliche Spannungs-/Stromversorgung, Maschinenbau",
+          "text": [
+            "Sungho Electronics Corporation wurde im Mai 1973 gegründet und ist seit 2001 an der koreanischen Börse KOSDAQ notiert. Das Unternehmen zählt zu den führenden Herstellern von Folienkondensatoren und entwickelt sich durch starkes Wachstum kontinuierlich weiter; bis 2030 strebt Sungho eine Position unter den weltweit TOP 5 führenden Folienkondensator-Herstellern an.",
+            "Neben dem Hauptsitz in Seoul, Südkorea, betreibt Sungho Electronics Produktionsstandorte in Weihai und Zhuhai in China sowie in Hanoi, Vietnam. Ein wesentlicher Wettbewerbsvorteil liegt in der vertikalen Integration: Sungho produziert metallisiertes Filmmaterial und Kunststoffgehäuse teilweise eigenständig und sichert damit Qualität, Lieferfähigkeit und Entwicklungsgeschwindigkeit entlang der gesamten Wertschöpfungskette.",
+            "Das Produktportfolio umfasst ein breites Spektrum an Folienkondensatoren für anspruchsvolle Anwendungen in der Leistungselektronik, Elektromobilität, erneuerbaren Energien, 5G-Infrastruktur sowie in industriellen Netzteilen:",
+            "- DC-Link-Kondensatoren",
+            "- Funk-Entstörkondensatoren (EMI) in den Entstörklassen X1, X2, Y1 und Y2",
+            "- Leistungskondensatoren",
+            "- General-Purpose-Kondensatoren in MKT- und MKP-Ausführung",
+            "Sungho Electronics verfügt über Qualitäts- und Gefahrstoffmanagementsysteme nach ISO 9001, ISO 14001, IATF 16949 und QC 080000; die Fertigungsprozesse werden zudem nach VDA 6.3 auditiert. Die Folienkondensatoren sind nach AEC-Q200 qualifiziert und werden unter Anwendung von AEC-Q001, AEC-Q002 und JESD 50 gefertigt.",
+            "Mit langjähriger Fertigungskompetenz, eigener Materialentwicklung und einem an automotive- sowie industrielle Anforderungen angepasste Qualitätsmanagement ist Sungho Electronics ein zuverlässiger Partner für hochwertige Folienkondensatoren."
+          ]
+        },
+        {
+          "name": "Thinking",
+          "slug": "thinking",
+          "logo": "assets/hersteller/tks.png",
+          "schwerpunkt": "Hidden Champion & Weltmarktführer im Bereich Schaltungsschutz, Schutzbauelemente & Temperatursensoren",
+          "punkte": [
+            "UL (Underwriter’s Laboratories) Zertifiziert",
+            "Schnelle Umsetzung kundenspezifischer Projekte",
+            "Gängige Technologien für unterschiedliche Schutzanwendungen"
+          ],
+          "industrie": "Industrie",
+          "applikation": "Alle",
+          "text": [
+            "Das 1979 gegründete Unternehmen Thinking Electronic Industrial Co., Ltd. mit Hauptsitz in Kaohsiung (Taiwan) hat sich als einer der renommiertesten Hersteller von passiven elektronischen Schutzelementen weltweit etabliert. Die Funktion dieser Bauteile reicht vom Schutz und der Überwachung elektronischer Schaltungen gegen Überspannung, thermische Überlastung bis hin zum Schutz gegen Stromüberlastung. Die Produktpalette von Thinking (TKS) umfasst: NTC-Thermistoren, PTC-Thermistoren, Polymer-PTCs (PPTC), Varistoren, TVS-Dioden, gasgefüllte Überspannungsableiter und Temperatursensoren aller Art.",
+            "Ein weiteres herausragendes Merkmal ist die enorme Flexibilität von Thinking (TKS), auf spezielle Produktanforderungen zu reagieren und innerhalb kürzester Zeit Lösungen aus dem Portfolio anbieten zu können."
+          ]
+        },
+        {
+          "name": "WIMA",
+          "slug": "wima",
+          "logo": "assets/hersteller/wima.png",
+          "schwerpunkt": "Qualitätshersteller von Folienkondensatoren",
+          "punkte": [
+            "Breites Produktspektrum",
+            "SMD-Kondensatoren, kleine Bauformen, auch für Leistungselektronik",
+            "Made in Germany"
+          ],
+          "industrie": "Alle",
+          "applikation": "DC-Link (Zwischenkreise), Frequenzumrichter",
+          "text": [
+            "Seit der Gründung im Jahr 1948 hat sich WIMA als einer der führenden Hersteller von Folienkondensatoren etabliert. Kontinuierlicher technischer Fortschritt und eine qualifizierte Wachstumsstrategie haben WIMA zum Weltmarktführer auf dem Gebiet der hochwertigen Kondensatoren gemacht. WIMA hat sich auf drei Geschäftsfelder spezialisiert: Kunststoff-Folienkondensatoren, Funk-Entstörkondensatoren (Papier- und Kunststoff-Dielektrikum) und SuperCaps (Doppelschicht-Kondensator-Module). Die Stärken von WIMA liegen in der Entwicklung und Fertigung von Katalog- und Spezialprodukten, die Erfahrung und exzellentes Know-how erfordern. Dadurch können Lösungen für alle Kundenanforderungen angeboten werden. Stark auf Innovation ausgerichtet, setzt WIMA immer wieder wegweisende Trends in der Kondensatortechnologie.",
+            "WIMA ist ein Familienunternehmen mit Sitz in Deutschland und hat vier Standorte: Vertrieb und Zentrale befinden sich in Mannheim, die Produktion ist in Aurich angesiedelt. WIMA hat sein Engineering Center in Berlin und Unna.",
+            "Insbesondere namhafte Unternehmen, die für hohe Qualitätsstandards bekannt sind, aus der Automobilindustrie, der Konsum- und Industrieelektronik und der Beleuchtungsindustrie bilden einen großen Teil unseres Kundenstamms. Wir beliefern sie mit der gesamten Produktpalette des deutschen Traditionsunternehmens und entwickeln gemeinsam mit WIMA auch individuelle Lösungen für Sie."
+          ]
+        }
+      ],
+      "button": {
+        "label": "Kontakt",
+        "link": "#/kontakt"
+      }
+    },
+    {
+      "typ": "baustein",
+      "name": "meilensteine"
+    }
+  ]
+}

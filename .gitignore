@@ -1,0 +1,39 @@
+# Abhängigkeiten (npm install legt sie neu an)
+node_modules/
+
+# Build-Ausgabe (npm run build / npm start erzeugt sie neu)
+_site/
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Zugangsdaten und lokale Einstellungen – nie einchecken
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python (tools/katalog_export.py)
+__pycache__/
+*.pyc
+.venv/
+
+# Große Zwischendateien vom Produktexport (katalog.json selbst wird eingecheckt)
+tools/*.csv
+tools/export*/
+
+# Editoren
+.vscode/
+.idea/
+*.swp
+*~
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini

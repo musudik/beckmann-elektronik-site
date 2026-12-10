@@ -1,0 +1,35 @@
+{
+  "_hinweis": "Bausteine sind Abschnitte, die auf mehreren Seiten gleich vorkommen. Hier einmal ändern = überall geändert.",
+  "meilensteine": {
+    "typ": "zahlen",
+    "kicker": "Our competences",
+    "ueberschrift": "Milestones",
+    "unterzeile": "What we have achieved",
+    "absaetze": [
+      "We are proud of what we have achieved over time, because it shows us that we have met the expectations of our customers and manufacturers. Organic growth is key for us and we never let ourselves be fooled by quantity. Our unique selling point is our DNA, which is geared to delivering the specific value and benefit that each of our customers defines in conversation with us.",
+      "Engineering experience combined with the strength of a specialist in passive component distribution is our solid foundation for further growth."
+    ],
+    "eintraege": [
+      {
+        "wert": "55+",
+        "label": "Product categories of passive components offered"
+      },
+      {
+        "wert": "600+",
+        "label": "Years of combined experience with passive components"
+      },
+      {
+        "wert": "30+",
+        "label": "Employees at your service"
+      },
+      {
+        "wert": "16+",
+        "label": "Franchise partners"
+      }
+    ],
+    "button": {
+      "label": "More details",
+      "link": "#/ueber-uns"
+    }
+  }
+}

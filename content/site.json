@@ -1,0 +1,277 @@
+{
+  "firma": {
+    "name": "Beckmann Elektronik",
+    "rechtsform": "Beckmann Elektronik GmbH",
+    "slogan": "Während unsere Spezialität passive Komponenten sind, ist unser wichtigstes Gut Vertrauen.",
+    "logo": "assets/logo.svg",
+    "strasse": "Dieselstraße 7",
+    "plz_ort": "85232 Bergkirchen",
+    "telefon": "+49 (0) 8131 3118-0",
+    "fax": "+49 (0) 8131 3118-19",
+    "email": "info@beckmann-elektronik.de",
+    "karriere_email": "karriere@beckmann-elektronik.de",
+    "karte_link": "https://maps.google.com/maps?q=Dieselstraße%207%2085232%20Bergkirchen%20Germany"
+  },
+  "sprache": {
+    "code": "de",
+    "_hinweis": "Englische Texte stehen in content/en/. Seiten ohne englische Datei werden auf Deutsch angezeigt."
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "link": "#/"
+    },
+    {
+      "label": "Hersteller",
+      "link": "#/hersteller"
+    },
+    {
+      "label": "Produkte",
+      "link": "#/produkte"
+    },
+    {
+      "label": "Lösungen",
+      "link": "#/loesungen"
+    },
+    {
+      "label": "Über uns",
+      "link": "#/ueber-uns"
+    },
+    {
+      "label": "Blog",
+      "link": "#/blog"
+    },
+    {
+      "label": "Kontakt",
+      "link": "#/kontakt"
+    },
+    {
+      "label": "Karriere",
+      "link": "#/karriere",
+      "hervorgehoben": true
+    }
+  ],
+  "footer": {
+    "spalte_links": [
+      {
+        "label": "Startseite",
+        "link": "#/"
+      },
+      {
+        "label": "Produkte",
+        "link": "#/produkte"
+      },
+      {
+        "label": "Hersteller",
+        "link": "#/hersteller"
+      },
+      {
+        "label": "Marktübersichten",
+        "link": "#/blog"
+      },
+      {
+        "label": "Über uns",
+        "link": "#/ueber-uns"
+      },
+      {
+        "label": "Blog",
+        "link": "#/blog"
+      },
+      {
+        "label": "Karriere",
+        "link": "#/karriere"
+      },
+      {
+        "label": "Kontakt",
+        "link": "#/kontakt"
+      }
+    ],
+    "spalte_rechtliches": [
+      {
+        "label": "FAQ",
+        "link": "#/faq"
+      },
+      {
+        "label": "Datenschutzerklärung",
+        "link": "#/datenschutz"
+      },
+      {
+        "label": "Impressum",
+        "link": "#/impressum"
+      },
+      {
+        "label": "AGB",
+        "link": "#/agb"
+      },
+      {
+        "label": "Rechtliche Hinweise",
+        "link": "#/rechtliche-hinweise"
+      },
+      {
+        "label": "Barrierefreiheit",
+        "link": "#/barrierefreiheit"
+      }
+    ],
+    "kontakt_titel": "Kontakt",
+    "downloads": [
+      {
+        "label": "ISO-Zertifikat (PDF)",
+        "link": "assets/dokumente/iso-zertifikat.pdf"
+      },
+      {
+        "label": "Line Card (PDF)",
+        "link": "assets/dokumente/linecard-de.pdf"
+      }
+    ],
+    "copyright": "Copyright © {jahr} · Beckmann Elektronik GmbH",
+    "seiten_titel": "Seiten",
+    "rechtliches_titel": "Rechtliches"
+  },
+  "newsletter": {
+    "titel": "Newsletter",
+    "text": "Abonnieren Sie unsere Newsletter und bleiben Sie auf dem Laufenden.",
+    "feld_label": "E-Mail-Adresse",
+    "einwilligung": "Ich habe die Datenschutzerklärung gelesen und akzeptiere diese.*",
+    "button": "Anmelden",
+    "action": "https://t9fab643f.emailsys1a.net/42/8072/dfe406442e/subscribe/form.html"
+  },
+  "formulare": {
+    "endpoint": "",
+    "hinweis_endpoint": "Hier die Adresse des Formular-Dienstes eintragen (z. B. https://formspree.io/f/xxxx). Leer = Vorschau-Modus, es wird nichts gesendet.",
+    "anfrage": {
+      "titel": "Kontaktieren Sie uns:",
+      "felder": [
+        {
+          "name": "company",
+          "label": "Unternehmen",
+          "pflicht": true
+        },
+        {
+          "name": "salutation",
+          "label": "Anrede",
+          "typ": "auswahl",
+          "optionen": [
+            "",
+            "Frau",
+            "Herr",
+            "Divers"
+          ]
+        },
+        {
+          "name": "firstname",
+          "label": "Vorname"
+        },
+        {
+          "name": "surname",
+          "label": "Nachname"
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "typ": "email",
+          "pflicht": true
+        },
+        {
+          "name": "phone",
+          "label": "Telefon",
+          "typ": "tel"
+        },
+        {
+          "name": "street",
+          "label": "Straße"
+        },
+        {
+          "name": "postcode",
+          "label": "Postleitzahl"
+        },
+        {
+          "name": "place",
+          "label": "Ort"
+        },
+        {
+          "name": "yourquestion",
+          "label": "Ihre Anfrage",
+          "typ": "text",
+          "pflicht": true
+        }
+      ],
+      "einwilligung": "Ich habe die Datenschutzerklärung zur Kenntnis genommen. Ich stimme zu, dass meine Daten und Angaben zur Beantwortung meiner Anfrage elektronisch erhoben und gespeichert werden dürfen.",
+      "button": "Anfrage senden",
+      "danke": "Vielen Dank! Wir werden in der Regel innerhalb von 24 Stunden antworten.",
+      "fehler": "Das hat leider nicht geklappt. Bitte rufen Sie uns an oder schreiben Sie an info@beckmann-elektronik.de."
+    }
+  },
+  "url_muster": { "blog": "/{slug}/", "job": "/job/{slug}/", "produkt": "/produkt/{slug}/", "hersteller": "/supplier/{slug}/" },
+  "seiten": [
+    {
+      "pfad": "/",
+      "url": "/",
+      "datei": "content/seiten/start.json"
+    },
+    {
+      "pfad": "/hersteller",
+      "url": "/suppliers/",
+      "datei": "content/seiten/hersteller.json"
+    },
+    {
+      "pfad": "/produkte",
+      "url": "/our-products/",
+      "datei": "content/seiten/produkte.json"
+    },
+    {
+      "pfad": "/loesungen",
+      "url": "/services/",
+      "datei": "content/seiten/loesungen.json"
+    },
+    {
+      "pfad": "/ueber-uns",
+      "url": "/about/",
+      "datei": "content/seiten/ueber-uns.json"
+    },
+    {
+      "pfad": "/blog",
+      "url": "/publications/",
+      "datei": "content/seiten/blog.json"
+    },
+    {
+      "pfad": "/kontakt",
+      "url": "/contacts/",
+      "datei": "content/seiten/kontakt.json"
+    },
+    {
+      "pfad": "/karriere",
+      "url": "/karriere/",
+      "datei": "content/seiten/karriere.json"
+    },
+    {
+      "pfad": "/faq",
+      "url": "/frequently-asked-questions/",
+      "datei": "content/seiten/faq.json"
+    },
+    {
+      "pfad": "/impressum",
+      "url": "/impressum/",
+      "datei": "content/seiten/impressum.json"
+    },
+    {
+      "pfad": "/datenschutz",
+      "url": "/privacy-policy/",
+      "datei": "content/seiten/datenschutz.json"
+    },
+    {
+      "pfad": "/agb",
+      "url": "/agb/",
+      "datei": "content/seiten/agb.json"
+    },
+    {
+      "pfad": "/rechtliche-hinweise",
+      "url": "/rechtliche-hinweise/",
+      "datei": "content/seiten/rechtliche-hinweise.json"
+    },
+    {
+      "pfad": "/barrierefreiheit",
+      "url": "/barrierefreiheit/",
+      "datei": "content/seiten/barrierefreiheit.json"
+    }
+  ]
+}

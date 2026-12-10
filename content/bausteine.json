@@ -1,0 +1,20 @@
+{
+  "_hinweis": "Bausteine sind Abschnitte, die auf mehreren Seiten gleich vorkommen. Hier einmal ändern = überall geändert.",
+  "meilensteine": {
+    "typ": "zahlen",
+    "kicker": "Unsere Kompetenzen",
+    "ueberschrift": "Meilensteine",
+    "unterzeile": "Was wir erreicht haben",
+    "absaetze": [
+      "Wir sind stolz auf das, was wir im Laufe der Zeit erreicht haben, denn es zeigt uns, dass wir die Erwartungen unserer Kunden und Hersteller erfüllt haben. Organisches Wachstum ist für uns der Schlüssel und wir lassen uns niemals von Quantität täuschen. Unser Alleinstellungsmerkmal ist unsere DNA, die darauf ausgerichtet ist, den spezifischen Wert und Nutzen zu bedienen, den jeder unserer Kunden im Gespräch mit uns definiert.",
+      "Ingenieurs-Erfahrung kombiniert mit der Leistung eines Spezialisten für die Distribution passiver Bauteile ist unser solides Fundament für weiteres Wachstum."
+    ],
+    "eintraege": [
+      { "wert": "55+", "label": "Angebotene Produktkategorien passiver Komponenten" },
+      { "wert": "600+", "label": "Jahre an kombinierter Erfahrung mit passiven Komponenten" },
+      { "wert": "30+", "label": "Mitarbeiter zu ihren Diensten" },
+      { "wert": "16+", "label": "Franchise-Partner" }
+    ],
+    "button": { "label": "Mehr Details", "link": "#/ueber-uns" }
+  }
+}

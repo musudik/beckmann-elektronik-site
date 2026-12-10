@@ -1,0 +1,14 @@
+{
+  "titel": "Blog",
+  "beschreibung": "Beckmann Elektronik blog: articles on passive components, supply chains, market trends and young talent in electrical engineering.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Blog publications",
+      "text": "Always in dialogue with our customers."
+    },
+    {
+      "typ": "blog-liste"
+    }
+  ]
+}

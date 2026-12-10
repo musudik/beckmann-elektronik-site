@@ -1,0 +1,467 @@
+{
+  "titel": "Beckmann Elektronik – Spezialist für passive Bauelemente",
+  "beschreibung": "Beckmann Elektronik in Bergkirchen: Spezialist für passive Bauelemente. Kondensatoren, induktive Bauteile, Schutzbauteile und Sensoren führender Hersteller – mit Beratung.",
+  "abschnitte": [
+    {
+      "typ": "hero",
+      "ueberschrift": "Zuhören. Nachdenken. Mitdenken.",
+      "unterzeile": "Spezialist für passive Bauelemente",
+      "text": "Hinter jedem Bauteil stehen bei uns Menschen, die Ihre Anwendung verstehen wollen. Unser wichtigstes Gut ist Vertrauen.",
+      "suche": {
+        "label": "Artikelnummer suchen",
+        "platzhalter": "z. B. B32922C3104M",
+        "button": "Suchen",
+        "ziel": "#/produkte"
+      },
+      "buttons": [
+        {
+          "label": "Produkte ansehen",
+          "link": "#/produkte"
+        },
+        {
+          "label": "Kontakt",
+          "link": "#/kontakt"
+        }
+      ],
+      "video": "https://beckmann-elektronik.de/wp-content/uploads/2023/09/SaveTube.io-Beckmann-Home-Final-ohne-Thomas-Baisch-und-Dave-06-09-2023.mp4",
+      "kennzahlen": [
+        {
+          "wert": "49.800+",
+          "label": "Artikel im Katalog"
+        },
+        {
+          "wert": "15",
+          "label": "Hersteller"
+        },
+        {
+          "wert": "25",
+          "label": "Produktgruppen"
+        },
+        {
+          "wert": "24 h",
+          "label": "Antwort auf Anfragen"
+        }
+      ],
+      "hinweis_werte": "Beispielwerte zur Veranschaulichung",
+      "szenen": [
+        {
+          "typ": "kraftwerk",
+          "titel": "Kraftwerk",
+          "zoom": [
+            600,
+            120
+          ],
+          "ueberschrift": "Alles beginnt im Kraftwerk",
+          "text": "Der Generator erzeugt Strom mit 21.000 Volt. Ein Maschinentransformator hebt die Spannung auf 380.000 Volt an, damit über weite Strecken möglichst wenig verloren geht.",
+          "bauteile": [
+            "Transformatoren / Übertrager",
+            "Leistungskondensatoren"
+          ],
+          "werte": [
+            {
+              "label": "Spannung",
+              "von": 21000,
+              "bis": 380000,
+              "einheit": "V"
+            },
+            {
+              "label": "Frequenz",
+              "von": 50,
+              "bis": 50,
+              "einheit": "Hz"
+            },
+            {
+              "label": "Eingespeist",
+              "von": 100,
+              "bis": 100,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "umspannung",
+          "titel": "Netz",
+          "zoom": [
+            560,
+            262
+          ],
+          "ueberschrift": "Drei Transformatoren, drei Stufen",
+          "text": "Umspannwerke senken die Spannung Schritt für Schritt: 380 kV auf 110 kV, dann auf 20 kV, und die Ortsnetzstation im Viertel macht daraus 230 V. Jede Stufe kostet ein wenig Energie als Wärme.",
+          "bauteile": [
+            "Transformatoren / Übertrager",
+            "Ableiter",
+            "Varistoren"
+          ],
+          "werte": [
+            {
+              "label": "Spannung",
+              "von": 380000,
+              "bis": 230,
+              "stufen": [
+                380000,
+                110000,
+                20000,
+                230
+              ],
+              "einheit": "V"
+            },
+            {
+              "label": "Verlust",
+              "von": 0,
+              "bis": 5,
+              "einheit": "W",
+              "nachkomma": 1
+            },
+            {
+              "label": "Kommt an",
+              "von": 100,
+              "bis": 95,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "haus",
+          "titel": "Haus",
+          "zoom": [
+            449,
+            241
+          ],
+          "ueberschrift": "Über Zähler und Sicherungen ins Haus",
+          "text": "Am Hausanschluss geht es durch den Zähler und die Sicherungen in die Leitungen. Ein Klick am Lichtschalter, und die Lampe leuchtet. An der Steckdose stehen 230 V bereit.",
+          "bauteile": [
+            "Entstör-Kondensatoren (X und Y)",
+            "Varistoren",
+            "PTC-Thermistoren"
+          ],
+          "werte": [
+            {
+              "label": "Spannung",
+              "von": 230,
+              "bis": 230,
+              "einheit": "V"
+            },
+            {
+              "label": "Strom",
+              "von": 0,
+              "bis": 0.41,
+              "einheit": "A",
+              "nachkomma": 2
+            },
+            {
+              "label": "An der Steckdose",
+              "von": 95,
+              "bis": 94.5,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "geraet",
+          "titel": "Gerät",
+          "zoom": [
+            311,
+            150
+          ],
+          "ueberschrift": "Fernseher und Radio gehen an",
+          "text": "Der Fernseher nimmt rund 88 W auf, das Radio 6,5 W. Doch Bildschirm, Chips und Lautsprecher brauchen keine 230 V Wechselspannung, sondern kleine, saubere Gleichspannungen. Was passiert im Inneren?",
+          "bauteile": [
+            "Stromkompensierte Drosseln",
+            "Entstör-Kondensatoren (X und Y)"
+          ],
+          "werte": [
+            {
+              "label": "Fernseher",
+              "von": 0,
+              "bis": 88,
+              "einheit": "W"
+            },
+            {
+              "label": "Radio",
+              "von": 0,
+              "bis": 6.5,
+              "einheit": "W",
+              "nachkomma": 1
+            },
+            {
+              "label": "Gesamt",
+              "von": 0,
+              "bis": 94.5,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "platine",
+          "titel": "Platine",
+          "zoom": [
+            336,
+            130
+          ],
+          "ueberschrift": "Im Netzteil auf der Platine",
+          "text": "Sicherung und Varistor schützen, der Gleichrichter macht Gleichstrom, der Elko glättet. Transistor, Trafo und Drossel wandeln auf 12 V, der Chip verteilt die Energie. Dabei entsteht Wärme.",
+          "bauteile": [
+            "Varistoren",
+            "Aluminium-Elektrolyt-Kondensatoren",
+            "Transformatoren / Übertrager",
+            "Induktivitäten / Drosseln & Spulen"
+          ],
+          "werte": [
+            {
+              "label": "Wirkungsgrad",
+              "von": 0,
+              "bis": 88,
+              "einheit": "%"
+            },
+            {
+              "label": "Wärme",
+              "von": 0,
+              "bis": 11.3,
+              "einheit": "W",
+              "nachkomma": 1
+            },
+            {
+              "label": "Im Gerät genutzt",
+              "von": 94.5,
+              "bis": 83.2,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        }
+      ],
+      "leistung_label": "Leistung unterwegs"
+    },
+    {
+      "typ": "logoband",
+      "kicker": "Unsere Franchise-Partner",
+      "link": {
+        "label": "Alle Hersteller",
+        "link": "#/hersteller"
+      },
+      "pause": "Pause",
+      "weiter": "Weiter",
+      "_hinweis": "Die Logos kommen automatisch aus content/seiten/hersteller.json (Feld logo)."
+    },
+    {
+      "typ": "mehrwert",
+      "kicker": "Ihr Mehrwert",
+      "ueberschrift": "Mehr als Bauteile liefern",
+      "karten": [
+        {
+          "illustration": "markt",
+          "titel": "Markteinblicke",
+          "punkte": [
+            "Schnelldreher erkennen",
+            "Risikoarme Produktalternativen",
+            "Neue Technologien früh im Blick"
+          ],
+          "link": {
+            "label": "Zu den Produkten",
+            "link": "#/produkte"
+          }
+        },
+        {
+          "illustration": "engineering",
+          "titel": "Engineering-Expertise",
+          "punkte": [
+            "Beratung passend zu Ihrem Bedarf",
+            "Entwicklung neuer Lösungen",
+            "Muster und Lebensdauerberechnung",
+            "Proaktive Prüfung kostengünstiger Alternativen"
+          ],
+          "link": {
+            "label": "Zu den Lösungen",
+            "link": "#/loesungen"
+          }
+        },
+        {
+          "illustration": "logistik",
+          "titel": "Reibungslose Versorgung",
+          "punkte": [
+            "Direkt vom Hersteller",
+            "100 % Rückverfolgbarkeit pro Verpackungseinheit",
+            "Erstklassiges PCN-Management",
+            "Kundenspezifische Barcodes"
+          ],
+          "link": {
+            "label": "Zur Logistik",
+            "link": "#/loesungen"
+          }
+        },
+        {
+          "illustration": "hersteller",
+          "titel": "Führende Hersteller",
+          "punkte": [
+            "Langjährige, vertrauensvolle Partnerschaften",
+            "Tiefes Produktwissen",
+            "Individuelle Designs auch für scheinbar unmögliche Anforderungen"
+          ],
+          "link": {
+            "label": "Zu den Herstellern",
+            "link": "#/hersteller"
+          }
+        }
+      ]
+    },
+    {
+      "typ": "kategorien",
+      "kicker": "Produktportfolio",
+      "ueberschrift": "Elektronische Bauteile – Ihr Spezialist für passive elektronische Komponenten",
+      "einleitung": "Wir versorgen unsere Lieferanten aktiv mit Vertrauen und investieren viel Zeit in den Aufbau von Wissen zum Nutzen unserer Kunden.",
+      "absaetze": [
+        "Zu unseren Geschäftspartnern zählen einige der weltweit führenden Unternehmen in der Entwicklung und Herstellung von passiven elektronischen Bauelementen. Wir betrachten es als ein Privileg, ihr langfristiger Geschäftspartner zu sein und mit dem Vertrieb ihrer Produkte betraut zu werden.",
+        "Während unsere Spezialität passive Komponenten sind, ist unser wichtigstes Gut Vertrauen.",
+        "Wir bauen eine Wissensbasis auf, auf die Sie sich verlassen können, um Ihre Anwendung zum Leben zu erwecken.",
+        "Wir arbeiten gemeinsam mit jedem unserer Kunden, um ähnliche dauerhafte Beziehungen aufzubauen, und all das beginnt hier."
+      ],
+      "gruppen": [
+        {
+          "titel": "Kondensatoren",
+          "bild": "assets/bilder/bauteile-elko.jpg",
+          "eintraege": [
+            "Aluminium-Elektrolyt-Kondensatoren",
+            "Keramik-Kondensatoren",
+            "DC-Link-Kondensatoren",
+            "Doppelschicht-Kondensatoren",
+            "Entstör-Kondensatoren (X und Y)",
+            "Folien-Kondensatoren",
+            "Metall-Papier-Kondensatoren",
+            "Polymer-Kondensatoren",
+            "Polymer-Hybrid-Kondensatoren",
+            "Leistungskondensatoren",
+            "Tantal-Kondensatoren"
+          ]
+        },
+        {
+          "titel": "Induktive Bauelemente & Ferrite",
+          "bild": "assets/bilder/bauteile-induktiv.jpg",
+          "eintraege": [
+            "Stromkompensierte Drosseln",
+            "Datenleitungsdrosseln",
+            "Ferrite Chip Beads",
+            "Ferrite & Zubehör",
+            "Induktivitäten / Drosseln & Spulen",
+            "PFC-Drosseln",
+            "Transformatoren / Übertrager",
+            "Ladespulen"
+          ]
+        },
+        {
+          "titel": "Schutzbauelemente & Sensoren",
+          "bild": "assets/bilder/bauteile-schutz.jpg",
+          "eintraege": [
+            "NTC-Thermistoren",
+            "PTC-Thermistoren",
+            "Ableiter",
+            "Temperatursensoren",
+            "TVS-Dioden",
+            "Varistoren"
+          ]
+        }
+      ],
+      "button": {
+        "label": "Produkte ansehen",
+        "link": "#/produkte"
+      },
+      "mehr_label": "Mehr über unsere Partnerschaften"
+    },
+    {
+      "typ": "kompetenzen",
+      "bild": "assets/bilder/ueber-uns.jpg",
+      "bild_alt": "Michael Beckmann, Geschäftsführer",
+      "box": {
+        "titel": "Über uns",
+        "text": "Wir verschieben die Grenzen: Beckmann Distribution bietet eine nahtlose Komponentenversorgung.",
+        "link": "#/ueber-uns"
+      },
+      "kicker": "Unsere Kompetenzen",
+      "ueberschrift": "Was wir erreicht haben",
+      "text": "Organisches Wachstum ist für uns der Schlüssel – wir lassen uns niemals von Quantität täuschen. Ingenieurs-Erfahrung kombiniert mit der Leistung eines Spezialisten für die Distribution passiver Bauteile ist unser Fundament.",
+      "zahlen": [
+        {
+          "wert": "600+",
+          "label": "Jahre kombinierte Erfahrung mit passiven Komponenten"
+        },
+        {
+          "wert": "30+",
+          "label": "Mitarbeitende zu Ihren Diensten"
+        }
+      ],
+      "button": {
+        "label": "Mehr Details",
+        "link": "#/ueber-uns"
+      }
+    },
+    {
+      "typ": "arbeitsweise",
+      "kicker": "So arbeiten wir",
+      "seitenlabel": "Beckmann Elektronik",
+      "button": {
+        "label": "Sprechen Sie mit uns",
+        "link": "#/kontakt"
+      },
+      "eintraege": [
+        {
+          "kurz": "Menschen zuerst",
+          "titel": "Es dreht sich alles um Menschen",
+          "text": "Jedes Unternehmen dreht sich um den Menschen. Wir glauben, dass der Aufbau einer gemeinsamen Vertrauens- und Wissensgrundlage dazu beiträgt, das Beste aus uns allen herauszuholen. Wir identifizieren Stärken und mögliche Wissenslücken für jeden unserer Kunden – und helfen, ihre Bedürfnisse genau zu identifizieren und zu erfüllen."
+        },
+        {
+          "kurz": "Lieferkette und mehr",
+          "titel": "Lieferkette und mehr",
+          "text": "Für viele besteht die Lieferkette lediglich aus Schritten, die erforderlich sind, bevor Ihr Produkt mit einem Kunden interagieren kann. Bei Beckmann ist es mehr. Ähnlich wie wir mit unseren Kunden interagieren, ist die ideale Lieferkette für den Kunden intuitiv und erfüllt seine Bedürfnisse, sobald sie entstehen."
+        },
+        {
+          "kurz": "Know-how vereinen",
+          "titel": "Know-how zu Ihrem Vorteil nutzen",
+          "text": "Die optimalen Lösungen erfordern die Zusammenarbeit von Experten aus allen Bereichen. Bei Beckmann hilft jeder Spezialist beim Brainstorming unserer Entscheidungen. Vom Einkauf bis zu den Ingenieuren und jedem Schritt dazwischen hilft unser vereintes Know-how, diese Lösungen zu entwickeln und dem Kunden zu präsentieren."
+        },
+        {
+          "kurz": "Teil Ihres Unternehmens",
+          "titel": "Teil Ihres Unternehmens sein",
+          "text": "Indem wir Gedanken und Lösungen präsentieren und gemeinsam mit unserem Kunden denken, finalisieren wir die Entscheidung und gehen mit dem tiefen Verständnis ein, dass wir bei Beckmann ein integrativer Teil unserer Kundenlieferkette und damit des Markterfolgs sind."
+        },
+        {
+          "kurz": "Kontinuierlich für Sie",
+          "titel": "Kontinuierlich im Dienste unserer Kunden",
+          "text": "Unser Service bei Beckmann ist ein nie endender Prozess. Unsere engen Beziehungen zu unseren Kunden und unser fundiertes Wissen über deren Projekt helfen uns, uns an neue Variablen anzupassen, wenn sie auftauchen. Wir engagieren uns proaktiv und werden mit unseren Kunden in Kontakt treten und mit ihnen zusammenarbeiten, um die beste Reaktion auf jede Situation zu ermitteln."
+        },
+        {
+          "kurz": "Wert bei jedem Schritt",
+          "titel": "Wert bei jedem Schritt",
+          "text": "Wir bemühen uns, jeder Interaktion, die wir mit unseren Kunden haben, einen Mehrwert zu verleihen. Um ihr eigenes Verständnis zu erweitern, bieten wir Inhouse-Workshops für Kundeningenieure an, um sich ihrer Herausforderung zu stellen und ihnen das praktische Wissen über die verfügbaren Lösungen zu vermitteln. Unsere enge Beziehung zu Herstellern ermöglicht es uns, Lösungen selbst für die spezifischsten Anwendungen zu entwickeln. Gemeinsam können wir einzigartige, kostengünstige Lösungen finden, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind."
+        }
+      ]
+    },
+    {
+      "typ": "blog-vorschau",
+      "ueberschrift": "Publikationen",
+      "anzahl": 3,
+      "link_label": "Alle Artikel"
+    },
+    {
+      "typ": "ansprechpartner",
+      "kicker": "Ihr direkter Draht zu uns",
+      "name": "Christian Schönwald",
+      "funktion": "Gebietsleiter Norddeutschland",
+      "bild": "assets/bilder/christian-schoenwald.jpg",
+      "telefon": "+49 (0) 8131 3118-43",
+      "email": "christian.schoenwald@beckmann-elektronik.de",
+      "hintergrund": "assets/bilder/bauteile-folie.jpg",
+      "button": {
+        "label": "Nachricht schreiben",
+        "link": "#/kontakt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+alt;neu;hinweis
+/?lang=en;/en/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/suppliers/?lang=en;/en/suppliers/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/about/?lang=en;/en/about/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/contacts/?lang=en;/en/contacts/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/our-products/?lang=en;/en/our-products/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/services/?lang=en;/en/services/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/publications/?lang=en;/en/publications/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/faq/?lang=en;/en/faq/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/privacy-policy/?lang=en;/en/privacy-policy/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/impressum/?lang=en;/en/impressum/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/terms-and-conditions/?lang=en;/en/terms-and-conditions/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/legal-notice/?lang=en;/en/legal-notice/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/accessibility/?lang=en;/en/accessibility/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/careers/?lang=en;/en/careers/;"englische Seite; allgemeine Regel ?lang=en -> /en/<pfad>"
+/what-does-electrical-engineering-offer-young-junior-staff/?lang=en;/en/what-does-electrical-engineering-offer-young-junior-staff/;englischer Blogbeitrag
+/polymer-hybrid-capacitors-hxf-from-nippon-chemi-con-ncc-the-best-of-two-capacitors-worlds/?lang=en;/en/polymer-hybrid-capacitors-hxf-from-nippon-chemi-con-ncc-the-best-of-two-capacitors-worlds/;englischer Blogbeitrag
+/does-e-technology-have-an-image-problem-2/?lang=en;/en/does-e-technology-have-an-image-problem-2/;englischer Blogbeitrag
+/tina-gros-is-a-passionate-hr-expert-who-helps-people-and-companies-to-develop-their-potential-and-use-it-profitably-and-sensibly-by-providing-the-right-framework-and-impetus/?lang=en;/en/tina-gros-is-a-passionate-hr-expert-who-helps-people-and-companies-to-develop-their-potential-and-use-it-profitably-and-sensibly-by-providing-the-right-framework-and-impetus/;englischer Blogbeitrag
+/does-e-technology-have-an-image-problem/?lang=en;/en/does-e-technology-have-an-image-problem/;englischer Blogbeitrag
+/job/sales-representative-baden-wuerttemberg-mfd/?lang=en;/en/job/sales-representative-baden-wuerttemberg-mfd/;englische Stelle
+/job/internal-sales-representative-mfd/?lang=en;/en/job/internal-sales-representative-mfd/;englische Stelle
+/produkt/<slug>/?lang=en;/en/produkt/<slug>/;"alle Produkte; allgemeine Regel"
+/%d1%81areer/;/karriere/;kyrillisches „с“ in der alten Adresse
+/frequently-asked-questions%e2%80%8b%e2%80%8b/;/frequently-asked-questions/;alte Menü-Adresse mit unsichtbaren Zeichen
+/produkt/<slug>-2/;/produkt/<slug>/;Dubletten im Shop, Liste in content/katalog.json → alte_slugs
+/time-to-harness-the-power-of-the-sun/;;OFFEN: Blogbeitrag 2021 fehlt in content/blog.json (übernehmen oder auf /publications/)
+/interconnected-world-brakes-electronic-component-supply-chain-and-repairs-will-take-time/;;OFFEN: Blogbeitrag 2021 fehlt in content/blog.json
+/supplier/<slug>/?lang=en;/en/supplier/<slug>/;"englische Herstellerseiten, allgemeine Regel ?lang=en; Ausnahmen siehe nächste Zeilen"
+/supplier/exxelia/?lang=en;/en/supplier/exxelia/;"EN-slug weicht vom deutschen ab (DE: exxelia-formerly-sic-safco)"
+/supplier/sungho-electronics-corporation-2/?lang=en;/en/supplier/sungho-electronics-corporation-2/;"EN-slug mit -2 aus WordPress übernommen"
+/team/<slug>/;;OFFEN: Team-Seiten (7 DE, 8 EN) → /contacts/ ?
+/category/<slug>/;;OFFEN: Blog-Kategorien → /publications/ ?
+/author/jerome/;;OFFEN: → /publications/ ?
+/catalog-products/;;OFFEN: → /our-products/ ?
+/shop-2/ /einkaufswagen/ /zur-kasse/ /mein-account/ (EN: /shop/ /cart/ /checkout/ /my-account/);;OFFEN: Shop-Seiten → /our-products/
+/rueckerstattung_rueckgaben/;;OFFEN: Rückgabe-Richtlinie, kein Inhalt auf der neuen Seite
+16 Bautagebuch-Beiträge von 2008 (/kw-10-2008/, /spatenstich-kw-08-08/ …);;OFFEN: übernehmen, auf /about/ umleiten oder 410

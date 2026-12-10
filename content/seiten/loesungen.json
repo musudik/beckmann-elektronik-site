@@ -1,0 +1,41 @@
+{
+  "titel": "Lösungen",
+  "beschreibung": "Lösungen von Beckmann Elektronik: Markteinblicke, Engineering-Kompetenz, nahtlose Versorgung und führende Lieferanten – vom Muster bis zur Serie.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Die Reise eines jeden Kunden. Beckmann:",
+      "text": "Markteinblicke · Engineering-Kompetenz · Nahtlose Versorgung · Führende Lieferanten"
+    },
+    {
+      "typ": "bild-text",
+      "eintraege": [
+        { "titel": "Markteinblicke", "text": "42 Jahre Erfahrung helfen uns, die Märkte zu verstehen und zu Ihrem Vorteil durch diese zu navigieren.", "punkte": ["Identifizierung von High-Runnern", "Produktalternativen mit geringem Risiko", "Vorausschau auf neue Technologien"], "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/1-1024x731.jpg" },
+        { "titel": "Engineering-Kompetenz", "text": "Anwendungsorientiert arbeitend liefern wir:", "punkte": ["Beratung für Ihren Bedarf", "Ableitung neuer Lösungen", "Muster", "Lebensdauerberechnung", "Proaktive Prüfung kostengünstiger Alternativen"], "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/2-1024x731.jpg" },
+        { "titel": "Nahtlose Versorgung", "text": "Ihre Bedürfnisse zu verstehen, das richtige Produkt zur richtigen Zeit am richtigen Ort zu haben, hat für uns höchste Priorität.", "punkte": ["Ware direkt vom Hersteller", "100 % Rückverfolgbarkeit pro Verpackungseinheit", "Erstklassiges PCN-Management", "Kundenspezifische Barcodes"], "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/3-1-1024x731.jpg" },
+        { "titel": "Führende Lieferanten", "text": "Durch vertrauensvolle, langjährige Partnerschaften mit unseren Lieferanten verfügen wir über tiefgreifendes Wissen, wodurch wir Sonderanfertigungen realisieren können, die auch scheinbar unmögliche Anwendungsanforderungen für unsere Kunden erfüllen.", "punkte": [], "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/leadingsuppliers-1024x731.png" }
+      ]
+    },
+    {
+      "typ": "karten",
+      "kicker": "Unsere Services",
+      "eintraege": [
+        { "titel": "Beratung", "absaetze": ["Service muss Ihrem Nutzen dienen. Vom Muster bis zur Serie begleiten wir Sie durch alle Phasen der Entwicklung. Ob per Telefon, Video-Telefonie, oder vor Ort. Profitieren Sie von unserem Know-how durch speziell entwickelte Inhouse-Workshops."] },
+        { "titel": "Entwicklung", "absaetze": ["Beckmann ist persönlich. Ein Ansprechpartner für Ihre Bedürfnisse. Immer. Wir haben Teilenummern im Kopf, aber wir konzentrieren uns auf Ihre Anforderungen. Lassen Sie uns wissen, wo der Schuh drückt – wir finden das passende Bauteil."] },
+        { "titel": "Nahtlose Lieferkette", "absaetze": ["Ein Anruf bei Beckmann setzt vieles in Bewegung, und das Ergebnis ist eine zuverlässige Lieferkette.", "Logistik ist nicht alles, aber essentiell: 100%ige Rückverfolgbarkeit durch VPE-Kennzeichnung, Kanban. Konsignationslager, Sicherheitsbestand, EDI und vieles mehr – maßgeschneidert für Sie."] },
+        { "titel": "Proaktives Monitoring", "absaetze": ["Mitdenken: wir sind der verlängerte Arm ihres ERP-Systems.", "Wir überwachen die Marktlage und das Abruf-Verhalten, damit bei überschüssiger Ware oder unerwartet hohem Bedarf proaktiv und vorausschauend reagiert werden kann."] }
+      ]
+    },
+    {
+      "typ": "karten",
+      "kicker": "Unsere Kompetenzen",
+      "eintraege": [
+        { "titel": "Tiefe und breite Marktkenntnisse", "absaetze": ["Wir sind stolz auf unsere Leistungen, denn sie zeigen uns, dass wir die Erwartungen unserer Kunden und Hersteller erfüllt haben. Organisches Wachstum ist für uns der Schlüssel, und wir haben uns nie von Quantität täuschen lassen. Unser USP ist unsere DNA: die spezifischen Bedürfnisse unserer Kunden bedienen und ihnen bei ihren Projekten helfen.", "Ingenieurs-Erfahrung kombiniert mit der Leistung und dem Wissen eines passiven Distributors ist die solide Basis, auf der wir unser weiteres Wachstum aufbauen."], "punkte": ["42+ Jahre Erfahrung", "Direkter Kontakt zum Hersteller", "Informationen über Lieferzeitentrends", "Belieferung einer Vielzahl von Industrien"] },
+        { "titel": "Technische Kompetenz", "absaetze": ["Wir arbeiten anwendungsbezogen. Komponenten haben einen Zweck, sie haben ein Bedürfnis. Wir verbinden beides."], "punkte": ["Erarbeitung neuer Lösungen", "Applikationsberatung", "Proaktive Prüfung auf kostengünstige Alternativen", "Lebensdauerberechnung von Aluminium-Elektrolyt-Kondensatoren"] },
+        { "titel": "Nahtlose Versorgungsketten", "absaetze": ["Maßgeschneiderte Versorgungsketten. Für Produkte am richtigen Ort, zur richtigen Zeit."], "punkte": ["Feste Ansprechpartner", "Waren ausschließlich direkt vom Hersteller", "100%ige Nachverfolgbarkeit der Ware", "Erstklassiges PCN-Management"] }
+      ],
+      "button": { "label": "Kontakt", "link": "#/kontakt" }
+    },
+    { "typ": "blog-vorschau", "ueberschrift": "Publikationen", "anzahl": 5 }
+  ]
+}

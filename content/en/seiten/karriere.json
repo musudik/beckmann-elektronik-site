@@ -1,0 +1,19 @@
+{
+  "titel": "Careers",
+  "beschreibung": "Careers at Beckmann Elektronik: open positions in sales and inside sales in Bergkirchen and Baden-Württemberg, Germany. Apply now.",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Careers @ Beckmann",
+      "text": "Join our team now",
+      "button": {
+        "label": "More about us",
+        "link": "#/ueber-uns"
+      }
+    },
+    {
+      "typ": "jobs",
+      "ueberschrift": "Current vacancies"
+    }
+  ]
+}
