@@ -32,6 +32,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
   .replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>').replace(/\n/g, '<br>');
 let LANG = 'de';
+/* Vorschau-Build (Cloudflare Pages / Netlify oder VORSCHAU=1): Google soll die Testadresse nicht aufnehmen */
+export const VORSCHAU = process.env.VORSCHAU === '1' || process.env.CF_PAGES === '1' || process.env.NETLIFY === 'true';
 const T = {
   de: { kategorien: 'Kategorien', alle_artikel: 'Alle Artikel', menue: 'Menü', mehr_lesen: 'Mehr lesen', suchen: 'Suchen', sprache: 'Sprache', schritt_vor: 'Nächster Schritt', schritt_zurueck: 'Vorheriger Schritt',
     alle: 'Alle', industrie: 'Industrie', applikation: 'Applikation', beratung: 'Beratung anfragen', alle_hersteller: 'Alle Hersteller', alle_gruppen: 'Alle Gruppen',
@@ -485,7 +487,7 @@ export function renderPage(p) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 ${p.beschreibung ? `<meta name="description" content="${esc(p.beschreibung)}">` : ''}
-${p.art === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
+${p.art === '404' || VORSCHAU ? '<meta name="robots" content="noindex, nofollow">' : ''}${p.art === '404' ? '' : `<link rel="canonical" href="${esc(canonical)}">`}
 ${alts}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(name)}">
