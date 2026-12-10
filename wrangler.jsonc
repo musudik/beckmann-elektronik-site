@@ -1,0 +1,13 @@
+// Cloudflare Workers (Vorschau): liefert den Ordner _site als statische Seite aus.
+// Die Live-Seite läuft später auf Hetzner; diese Datei betrifft nur die Vorschau.
+{
+  "name": "beckmann-elektronik-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./_site",
+    // eigene 404-Seite statt leerer Antwort
+    "not_found_handling": "404-page",
+    // /supplier/wima -> /supplier/wima/ (wie auf der alten Seite)
+    "html_handling": "auto-trailing-slash"
+  }
+}

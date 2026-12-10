@@ -32,8 +32,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
   .replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>').replace(/\n/g, '<br>');
 let LANG = 'de';
-/* Vorschau-Build (Cloudflare Pages / Netlify oder VORSCHAU=1): Google soll die Testadresse nicht aufnehmen */
-export const VORSCHAU = process.env.VORSCHAU === '1' || process.env.CF_PAGES === '1' || process.env.NETLIFY === 'true';
+/* Vorschau-Build (Cloudflare Workers/Pages, Netlify oder VORSCHAU=1): Google soll die Testadresse nicht aufnehmen */
+export const VORSCHAU = process.env.VORSCHAU === '1' || process.env.CF_PAGES === '1' || process.env.NETLIFY === 'true' || process.env.WORKERS_CI === '1';
 const T = {
   de: { kategorien: 'Kategorien', alle_artikel: 'Alle Artikel', menue: 'Menü', mehr_lesen: 'Mehr lesen', suchen: 'Suchen', sprache: 'Sprache', schritt_vor: 'Nächster Schritt', schritt_zurueck: 'Vorheriger Schritt',
     alle: 'Alle', industrie: 'Industrie', applikation: 'Applikation', beratung: 'Beratung anfragen', alle_hersteller: 'Alle Hersteller', alle_gruppen: 'Alle Gruppen',
