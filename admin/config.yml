@@ -1,7 +1,7 @@
 # Sveltia CMS – Starter-Konfiguration (Karriere DE/EN und Blog)
 backend:
   name: github
-  repo: beckmann-elektronik/website   # später: Repository in der Beckmann-Organisation
+  repo: musudik/beckmann-elektronik-site   # nach Übergabe an den Kunden hier den neuen Ort eintragen
   branch: main
 media_folder: assets/bilder
 public_folder: /assets/bilder
