@@ -1,79 +1,204 @@
 {
   "_hinweis": "Produktbeschreibungen. Werden auf der Seite Produkte UND auf der FAQ-Seite angezeigt. Jede Zeile in 'absaetze' ist ein Absatz.",
   "eintraege": [
-    { "titel": "Ableiter", "gruppe": "Schutzbauteile & Sensoren", "absaetze": [
-      "Ableiter sind etablierte Komponenten im Bereich des Überspannungsschutzes. Sie werden in ähnlichen Anwendungen eingesetzt wie Varistoren und werden nicht selten auch in Kombination mit ihnen verwendet. In speziellen Ausführungen werden sie zum Beispiel auch zum Zünden von Gasen verwendet (z.B. Herde).",
-      "Beckmann besitzt die technische und logistische Kompetenz für alle Varianten, von SMD, bedrahtet, mit 2 oder 3 Anschlüssen bis hin zur Fail-Safe Ausführung mit zusätzlichem thermischem Schutz. Das ermöglicht es uns, unterschiedlichste Kundenanforderungen passgenau zu lösen. Die Flexibilität für die Entwicklung entsteht daher bei Beckmann neben der engen Kundenbetreuung durch die Verfügbarkeit aller gängigen Varianten." ] },
-    { "titel": "Aluminium-Elektrolyt-Kondensatoren", "gruppe": "Kondensatoren", "absaetze": [
-      "Der Aluminium Elektrolyt-Kondensator (Elko) zählt zu den mit am häufigsten in elektronischen Schaltungen verwendeten Kondensatortypen. Speziell zur Siebung und Glättung von gleichgerichteten Wechselspannungen oder zur Pufferung und Zwischenspeicherung von elektrischen Ladungen stellen sie häufig ein Schlüsselelement in Gleichspannungszwischenkreisen, Invertern, Spannungsversorgungen sowie an Ein- & Ausgängen von Schaltungen dar. Auch in Kombination mit anderen Bauelementen werden sie häufig zum Aufbau von Filterschaltungen oder Frequenzweichen im Audio-Bereich verwendet.",
-      "Im Vergleich zu anderen Kondensatortechnologien hat der Aluminium Elektrolyt-Kondensator ein sehr gutes Kapazitäts-/Volumenverhältnis. Er wird also eingesetzt, wenn hohe Kapazitäten bei gleichzeitig geringen Abmessungen gefragt sind. Die fortschreitende Miniaturisierung zeigt auch in diesem Bereich vor allem zwei Trends:",
-      "- Höhere Belastbarkeit (ripple-Ströme, Temperatur etc.) bei gleichbleibenden Bauformen",
-      "- vergleichbare Leistungsfähigkeit in immer kleineren Bauformen",
-      "Dadurch lässt sich mit der Wahl des richtigen Bauteils Platz auf der Platine und damit Kosten sparen. Der heutzutage immer häufigere Wunsch nach Bauteilreduzierung stellt immer höhere Ansprüche an die Leistungsfähigkeit solcher Kondensatoren. Mit unserem breiten Portfolio an Weltmarktführern aber auch spezialisierten Unternehmen mit jahrzehntelanger Erfahrung in der Entwicklung, Fertigung und Applikation von Elektrolytkondensatoren können wir Ihnen nicht nur die neuesten Elko-Technologien aus einem breiten Fundus von Katalogtypen anbieten, sondern ihnen auch individuelle, auf die speziellen Anforderungen ihrer Applikation zugeschnittene, Lösungen erstellen. Nicht zuletzt können wir durch unsere langjährige Erfahrung und unser Fachwissen ihre Mitarbeiter auch in komplexen Fragestellungen, beispielsweise zur Lebensdauerabschätzung, schulen und beraten und damit einen Beitrag zur Zuverlässigkeit und Leistungsfähigkeit ihrer Produkte leisten.",
-      "Beckmann deckt in diesem Bereich das gesamte Produktspektrum ab und bietet alle Bauweisen des Alu-Elkos an: SMD, Schraub-Elkos, Axial und Snap-In. Beckmann Elektronik kennt die Stärken der weltweit führenden Hersteller genau und hilft bei der Wahl des für den Kunden optimalen Bauteils: sowohl unter Berücksichtigung von technischer Eignung und Wirtschaftlichkeit als auch hinsichtlich der kurz- und langfristigen Verfügbarkeit. Bei besonderen Anforderungen an die Vibrationsfestigkeit, Bauweise oder Lebensdauer kann Beckmann Elektronik technisch versiert und mit vierzig Jahren Markt- und Hersteller-Erfahrung fundiert beraten." ] },
-    { "titel": "Datenleitungsdrosseln", "gruppe": "Induktive Bauteile & Ferrite", "absaetze": [
-      "Datenleitungsdrosseln gewährleisten eine störungsfreie Signalübertragung in Kommunikations- und Bussystemen. In Zeiten von Industrie 4.0 kommunizieren Maschinen, Server und Rechner miteinander und machen dies in Zukunft immer häufiger. Wo früher einzelne Maschinen im Produktionsprozess unabhängig voneinander arbeiteten, funktionieren heute ganze Maschinenparks als eine vernetzte Einheit. Eine störungsfreie Signalübertragung mit Hilfe von Datenleitungsdrosseln ist daher essenziell. Unterschiedliche Bauformen, zum Beispiel als SMD, sind bei Beckmann möglich." ] },
-    { "titel": "DC-Link Kondensatoren", "gruppe": "Kondensatoren", "absaetze": [
-      "DC-Link-Kondensatoren sind speziell auf die Anforderungen in Gleichspannungszwischenkreisen ausgelegt und werden vorwiegend in Schaltnetzteilen, Frequenzumrichtern und entsprechenden Steuerungsapplikationen eingesetzt. Die Anwendungsgebiete erstrecken sich von der Steuerung elektrischer Motoren und Antriebe bis hin zu erneuerbaren Energien, beziehungsweise Generatoren. DC-Link-Anwendungen können sowohl mit Folien- als auch mit Aluminium-Elektrolyt-Kondensatoren realisiert werden, je nach Anforderung an Kapazität, Spannung und Lebensdauer. Als Vertragsdistributor der Markt- und Technologieführenden Hersteller bietet Beckmann Zugriff auf beide Ausführungen." ] },
-    { "titel": "Doppelschicht-Kondensatoren", "gruppe": "Kondensatoren", "absaetze": [
-      "Doppelschicht-Kondensatoren bieten sehr hohe Volumen-Kapazitäten und eine sehr hohe Leistungsdichte. Sie eignen sich für Anwendungen, die kurzfristig eine große Menge elektrischer Energie benötigen. Im Vergleich zu Batterien können sie deutlich mehr Energie kurzfristig bereitstellen und weisen eine um Faktoren höhere Leistungsdichte auf. Sie sind außerdem schneller aufladbar als Batterien. Beckmann Elektronik bietet sowohl Einzelzellen als auch ganze Module an. Die Einsatzgebiete von Doppelschichtkondensatoren sind vielfältig: die Rückgewinnung von Bremsenergie (Rekuperation), und die Zwischenspeicherung, bzw. Abdeckung von Leistungsspitzen in den Bereichen erneuerbarer Energien (Solarenergie) gehören zu den Einsatzgebieten. Außerdem dienen Doppelschichtkondensatoren der Spitzenlastabdeckung und der Stabilisierung von Stromversorgungen (USV). Beckmann Elektronik hat einen der führenden Hersteller bei Doppelschicht-Kondensatoren unter Vertrag." ] },
-    { "titel": "Entstör-Kondensatoren (X / Y)", "gruppe": "Kondensatoren", "absaetze": [
-      "Entstör-Kondensatoren (X/Y) sind ein wichtiges Hilfsmittel, um hochfrequente Störsignale zwischen Stromnetzversorgung und angeschlossenen Geräten zu reduzieren/zu unterdrücken und eine UL- und/oder TÜV/VDE-Zulassung für entsprechende Geräte zu erhalten.",
-      "X- und Y-Kondensatoren sind sowohl in Folien-Technologie als auch als Keramik-Kondensatoren erhältlich. Wenn Platzersparnis auf der Platine eine wichtige Bedingung ist, so können Keramik-Kondensatoren vorteilhaft verwendet werden. Dabei ist die Abwägung zwischen benötigter Kapazität und Platzersparnis entscheidend. Wird jedoch eine höhere Kapazität benötigt, sind Folienkondensatoren das Mittel der Wahl. Beckmann Elektronik hat beide Technologien im Angebot. Durch ein Gespräch über die Anforderungen Ihrer Applikation und die gewünschten Ergebnisse kann die passende Lösung ermittelt werden." ] },
-    { "titel": "Ferrite & Zubehör", "gruppe": "Induktive Bauteile & Ferrite", "absaetze": [
-      "Ferrite werden häufig als Kernmaterial für induktive Bauelemente wie Transformatoren, Sensoren und Induktivitäten/Drosseln benutzt.",
-      "Neben den Wicklungen haben vor allem die verwendete Kernform und das Ferritmaterial maßgeblichen Einfluss auf deren Eigenschaften. Je nachdem welche Funktion die induktiven Komponenten erfüllen sollen sind z.B. Ringkerne, D-Kerne, E-Kerne und viele mehr gebräuchlich. Beckmann bietet Ihnen Zugriff auf ein großes Portfolio an Kernformen und Ferritmaterialien. Nicht zuletzt auch das erforderliche Zubehör wie Spulenkörper und Klammern, alles aus einer Hand. Kundenspezifische Ferrite runden das Beckmann-Portfolio ab. Sie werden häufig auf Grund der Anforderungen der Applikationen, die durch Katalogtypen nicht abgedeckt werden (Temperaturanforderungen, Induktivität, Ströme, mechanische Abmessungen) benötigt." ] },
-    { "titel": "Ferrite Chip Beads", "gruppe": "Induktive Bauteile & Ferrite", "absaetze": [
-      "Chip Ferrite Beads, aus der Gruppe der sogenannten Ferritperlen, werden in zahlreichen modernen Schaltungen als eine von vielen verschiedenen Möglichkeiten der Störsignal-Unterdrückung verwendet. Welche Technologie zur Störunterdrückung Anwendung findet, hängt stark auch von der jeweiligen Frequenz der Störung ab. Speziell zur Unterdrückung höherer Frequenzen im MHz-Bereich können Chip-Ferrite vorteilhaft eingesetzt werden. Durch ihre kleine SMD-Bauweise nehmen sie auf Platinen im Vergleich zu anderen Technologien wenig Platz ein.",
-      "Chip Ferrite Beads besitzen ein großes Anwendungsfeld, sie werden häufig in der Kommunikationstechnik, oder auch in Steuerungsschaltungen zum Beispiel für Motoren eingesetzt. Beckmann Elektronik rundet mit Chip Ferrite Beads das Portfolio zur Störsignal-Unterdrückung, EMV-Filtern, ab." ] },
-    { "titel": "Folienkondensatoren", "gruppe": "Kondensatoren", "absaetze": [
-      "Folienkondensatoren (FoKo’s) bieten eine theoretisch unbegrenzte Lebensdauer. Ihr Vorteil liegt in der höheren Kapazität gegenüber Keramik-Kondensatoren und der höheren Spannungsfestigkeit und längeren Lebensdauer gegenüber Aluminium-Elektrolyt-Kondensatoren. Folienkondensatoren verbinden nicht nur die Vorteile von Keramik-Kondensatoren und Alu-Elkos, sondern haben auch ein vergleichsweise stabileres Temperatur-, Spannungs-, oder Frequenzverhalten. Beckmann Elektronik deckt alle Folienkondensator-Technologien mit verschiedenen Herstellern ab. Auch weniger verbreitete SMD- und Spezialausführungen nach Ihren Wünschen sind möglich." ] },
-    { "titel": "Induktivitäten/Drosseln & Spulen", "gruppe": "Induktive Bauteile & Ferrite", "absaetze": [
-      "Induktivitäten, häufig in der Praxis auch Drosseln oder Spulen genannt, sind in nahezu jeder elektronischen Schaltung zu finden. Sie werden z.B. zur Filterung von Signalen oder zur magnetischen Ladungsspeicherung benutzt. Eine sehr häufige Anwendung ist die Filterung von Störsignalen. In Filterschaltungen werden Induktivitäten in unterschiedlicher Kombination z.B. mit Kondensatoren eingesetzt, je nachdem welcher Frequenzbereich gefiltert werden soll.",
-      "Beim Entwurf oder bei Problemen von Schaltungen kann Beckmann Elektronik als Spezialdistributor helfen. Im Dialog mit dem Kunden klären wir die Anforderungen und Freiheitsgrade, um daraus das optimale Produkt für den Kunden zu identifizieren. Neben Induktivitäten und Kondensatoren können in der Störsignalfilterung auch Chip-Ferrite eingesetzt werden. Chip-Ferrite spielen ihre Eigenschaften in höheren Frequenzbereichen aus als im Vergleich zur Kombination aus Induktivität und Kondensator. Beckmann Elektronik prüft nach dem Kundendialog mit seinen Herstellern wie kundenspezifische Lösungen wirtschaftlich und technisch sinnvoll umsetzbar sind.",
-      "Das Kernmaterial beeinflusst maßgeblich die Eigenschaft einer Induktivität, besonders das Frequenz-, Temperatur- und Sättigungsverhalten. Beckmann Elektronik bietet die gängigen Ferritmaterialien, oder auch Drosseln mit Metallpulverkernen. Kundenspezifische Ausführungen sind in vielen Anwendungen wichtig. Durch verlässliche Beziehungen zu führenden Herstellern kann Beckmann Elektronik speziell bei Induktivitäten und Transformatoren langjährige Erfahrung und Ingenieurskompetenz einbringen." ] },
-    { "titel": "Keramikkondensatoren", "gruppe": "Kondensatoren", "absaetze": [
-      "Keramik-Kondensatoren, sowohl als sogenannte MLCC (Multi-Layer-Ceramic-Capacitors) als auch in bedrahteter Form, bieten hohe Spannungsfestigkeiten bei sehr kleinen Bauformen und immer größeren Kapazitäten. Egal ob E-Mobility oder in Smartphones, Keramikkondensatoren in ihren unzähligen Ausführungen finden seit ihrer Entwicklung in immer mehr Applikationen und mit stark wachsenden Stückzahlen Verwendung. Einsatztreiber sind die immer höher werdenden verfügbaren Kapazitäten bzw. die immer kleiner werdenden Bauformen. Wir bieten Ihnen mit unseren Herstellern auch größere Bauformen an, die speziell im Industriebereich mit ihren Anforderungen an höhere Spannungen, Kapazitäten, als auch z.B. Luft- und Kriechstrecken weiterhin eine wichtige Rolle spielen." ] },
-    { "titel": "Ladespulen", "gruppe": "Induktive Bauteile & Ferrite", "absaetze": [
-      "Bei Ladespulen induziert eine Spule durch ihr magnetisches Feld über die Luft hinweg eine Spannung in eine weitere direkt angrenzende Spule, wodurch eine kontaktlose Energieübertragung möglich wird. Die Ladespule funktioniert also wie ein Transformator mit Luftkern. Vom Smartphone bis zum Elektroauto: das Prinzip der kontaktlosen Ladung findet immer häufiger Einzug in den Alltag.",
-      "Gemeinsam mit dem Kunden erörtert Beckmann das passende Produkt und bietet bei Bedarf auch kundenspezifische Lösungen an." ] },
-    { "titel": "Leistungskondensatoren", "gruppe": "Kondensatoren", "absaetze": [
-      "Leistungskondensatoren sind echte Arbeitstiere. Sie werden bei sehr hohen Energien (Spannungen und /oder Strömen) eingesetzt. Sie basieren meist auf Folientechnologie und sind z.B. mit Öl, Harz oder Gas gefüllt. Es sind auch trockene Ausführungen erhältlich. Leistungskondensatoren werden unter anderem in der Mittel- und Hochspannungstechnik, Kraftwerken und erneuerbaren Energien wie Windkraft und Solar, sowie in der Antriebstechnik (Bahn) eingesetzt. Beckmann Elektronik ist einer der wenigen Distributoren, die diese Kondensator-Technologie anbieten. Außerdem bietet Beckmann niederinduktive sowie gekapselte Ausführungen für raue Umgebungsbedingungen." ] },
-    { "titel": "Metallpapier-Kondensatoren", "gruppe": "Kondensatoren", "absaetze": [
-      "Metall-Papier-Kondensatoren sind eine besondere Art von Folienkondensatoren und dienen vorwiegend als Entstör-Kondensatoren. Metall-Papier-Kondensatoren sind besonders robust und besitzen wie alle Folienkondensatoren selbstheilende Eigenschaften. Der Vorteil von Metallpapier-Kondensatoren besteht in der Robustheit hinsichtlich aktiver und passiver Entflammbarkeit, der vergleichsweise guten Abdichtung gegen Feuchtigkeit und ihres ausgezeichneten Regenerierverhaltens. Weltweit gibt es nur noch wenige Hersteller dieser bei Beckmann Elektronik erhältlichen Kondensator-Technologie." ] },
-    { "titel": "NTC-Thermistoren", "gruppe": "Schutzbauteile & Sensoren", "absaetze": [
-      "NTC-Thermistoren werden in einer Vielzahl von Applikationen eingesetzt. Sie können zur Messung und Überwachung von Temperaturen eingesetzt werden aber auch zum Schutz vor zu hohen Strömen in einer Schaltung. Eine klassische Anwendung für Überstromschutz ist die des Einschaltstrombegrenzers.",
-      "NTCs werden auf die Applikation abgestimmt. Unabhängig von der Anwendung kann Beckmann für jegliche Anforderung/Applikation die passenden NTC‘s zur Verfügung stellen." ] },
-    { "titel": "PFC-Drosseln", "gruppe": "Induktive Bauteile & Ferrite", "absaetze": [
-      "PFC-Drosseln (PFC = Power Factor Correction) werden üblicherweise dazu verwendet ungleichmäßige Stromaufnahmen aus dem Versorgungsnetz auszugleichen sowie Netzoberschwingungen nichtlinearer Verbraucher zu begrenzen. Beckmann Elektronik bietet Erfahrung mit unterschiedlichen Kernformen, Kernmaterialien und kundenspezifischen Ausführungen.",
-      "Im Bereich der PFC-Drosseln werden des Öfteren Anforderungen an das Bauteil gestellt, welche durch gängige Katalogprodukte nicht erfüllt werden. Beckmann realisiert gemeinsam mit Ihnen und unseren Herstellern auf Wunsch individuelle Ausführungen die die gewünschten Eigenschaften maßgeblich und gezielt beeinflussen." ] },
-    { "titel": "Polymer Elektrolyt-Kondensatoren", "gruppe": "Kondensatoren", "absaetze": [
-      "Polymer-Kondensatoren gehören zur Gruppe der Aluminium-Elektrolyt-Kondensatoren, haben jedoch um ein Vielfaches niedrigere ESR-Werte als klassische Alu-Elkos. Statt eines flüssigen Elektrolyten kommt bei Polymer-Kondensatoren seine namensgebende feste Polymer-Verbindung zum Einsatz. Polymer-Kondensatoren besitzen eine im Vergleich zu Alu-Elkos erheblich höhere Lebensdauer, eine hohe Strombelastbarkeit und ein besseres Tieftemperaturverhalten. Sie werden in vielen Applikationen zum Beispiel auch an Stelle von Tantal-Elektrolyt-Kondensatoren eingesetzt." ] },
-    { "titel": "PTC-Thermistoren", "gruppe": "Schutzbauteile & Sensoren", "absaetze": [
-      "PTC-Thermistoren haben vergleichbare Anwendungen wie NTC-Thermistoren. Das Temperaturverhalten des PTCs ist im Vergleich zum NTC gegenläufig. Bei niedrigen Temperaturen haben PTCs einen geringen Widerstand und bei hoher Temperatur einen hohen Widerstand. Wie NTC-Thermistoren kommen sie zur Temperaturmessung, Temperaturschutz und für den Überstromschutz zum Einsatz. Auch als Heizelemente finden PTCs in der modernen Elektronik häufig Anwendung.",
-      "Beckmann bietet Ihnen Zugriff auf ein breites Portfolio von NTCs und PTCs. Neben unterschiedlichen Ummantelungen wie Glas oder Epoxidharz stellen wir auf Wunsch auch kundenspezifische und vorkonfektionierte Ausführungen zusammen." ] },
-    { "titel": "Sicherungen", "gruppe": "Schutzbauteile & Sensoren", "absaetze": [
-      "Treten in einer Schaltung oder in einem Gerät durch Fehler zu hohe Ströme auf, sind Sicherungen häufig ein probates Mittel, um Beschädigungen von Baugruppen zu verhindern oder um Gefahr für Personen abzuwenden.",
-      "Neben Schmelzsicherungen, die, nachdem sie ausgelöst haben, ersetzt werden müssen – bietet Ihnen Beckmann auch Zugriff auf rückstellbare (PTC) Sicherungen." ] },
-    { "titel": "Stromkompensierte Drosseln", "gruppe": "Induktive Bauteile & Ferrite", "absaetze": [
-      "Stromkompensierte Drosseln filtern Störsignale aus Schaltungen heraus. Sie werden häufig in nicht störungsfreien Versorgungsnetzen, beziehungsweise Motoren eingesetzt. Störspannungen, die beispielsweise beim Schalten von Induktivitäten in Wicklungen von Elektromotoren entstehen, werden mit Hilfe von stromkompensierten Drosseln wirksam reduziert und sind unerlässlich, um EMV-Richtlinien einzuhalten und das Versorgungsnetz nicht zu stören.",
-      "Die jahrzehntelange Erfahrung hat gezeigt, dass bei der EMV nicht alle Einflussfaktoren exakt rechnerisch erfassbar sind. Hier ist im Besonderen Erfahrung gefragt, um geeignete Bauelemente für einen wirksame Störunterdrückung zu finden.",
-      "Beckmann Elektronik bietet kundenspezifische Ausführungen, die auf die in ihren Applikationen auftretenden Störsignale angepasst werden." ] },
-    { "titel": "Tantal-Kondensatoren", "gruppe": "Kondensatoren", "absaetze": [
-      "Tantal-Kondensatoren besitzen kleine Ohm’sche Widerstandswerte und hohe Strombelastbarkeit. Sie gehören zu den etablierten Kondensator-Technologien und haben sich in vielen Applikationen bewährt. Durch technologische Fortschritte sind Polymer-Kondensatoren jedoch in einigen Fällen eine interessante Alternative da keine Abhängigkeit von Tantal-Rohmaterial besteht und Tantal-Kondensatoren unter bestimmten Umständen entflammbar sind." ] },
-    { "titel": "Temperatursensoren", "gruppe": "Schutzbauteile & Sensoren", "absaetze": [
-      "Temperatursensoren gibt es in unterschiedlichsten technologischen und mechanischen Ausführungen, z.B. mit NTC- oder PTC-Thermistoren als Sensorelementen, als SMD-Chips zur Montage auf Platinen oder auch als komplexe Sensorelemente mit gekapselten Gehäusen und Anschlussdrähten. Sie kommen zum Beispiel in Backöfen, Kühl-/Gefrierschränken, oder Motorräumen zum Einsatz und sind sehr unterschiedlichen Umgebungs- und Umweltbedingungen ausgesetzt. Es kann erforderlich werden, die Sensorelemente vor Medien wie Öl oder Wasser zu schützen und trotzdem eine gute thermische Anbindung zu realisieren. Dafür kann der Temperatursensor z.B. eine Glas-Ummantelung eine Metall-Kapsel, oder auch einen Epoxid-Verguss erhalten.",
-      "Beckmann bringt jahrzehntelange Erfahrung bei den unterschiedlichsten Anforderungen an Aufbau, Anwendung und Umgebungsbedingungen mit und berät sie bei der passenden Ausführung für ihre Anwendung." ] },
-    { "titel": "Transformatoren & Übertrager", "gruppe": "Induktive Bauteile & Ferrite", "absaetze": [
-      "Für gewöhnlich dient ein Transformator der Wandlung von Spannungen von einem Versorgungspegel auf einen oder mehrere Wunschpegel. Auch die Trennung von Stromkreisen ist mit Transformatoren möglich. Als Kernelement in Spannungs-/Stromversorgungen werden Transformatoren in den unterschiedlichsten Ausführungen und den unterschiedlichsten Topologien von Gleich- und Wechselspannungsschaltungen eingesetzt.",
-      "Die Anwendungsgebiete unseres Portfolios reichen von der Spannungs- und Energieversorgung von Gebäuden, Anlagen, Maschinen und Geräten bis hin zu Ladegeräten für Akku-betriebene Geräte wie Smartphones, Laptops oder auch Ladestationen für die Elektromobilität (E-Fahrzeuge, Motorräder, E-Bikes…) Nicht zuletzt kommen Transformatoren auch in kleinsten Ausführungen auf Platinen zum Einsatz, wo z.B. unterschiedliche Spannungspegel auf ein und derselben Platine erforderlich sind.",
-      "Zur reinen ungewandelten Übertragung von Spannung/Energie/Signalen wird synonym häufig auch der Begriff Übertrager verwendet. Die Besonderheit liegt darin, dass in der Regel Primär- und Sekundärwicklung die gleiche Wicklungszahl aufweisen.",
-      "Jede Applikation hat ihre besonderen Anforderungen. Beckmann Elektronik bietet ihnen ein breites Spektrum an Standardlösungen, speziell aber auch auf ihre individuellen Anforderungen zugeschnittene, kundenspezifische Ausführungen." ] },
-    { "titel": "TVS-Dioden", "gruppe": "Schutzbauteile & Sensoren", "absaetze": [
-      "TVS-Dioden (Transient Voltage Suppressor Diodes) besitzen im Vergleich zu Varistoren einen wesentlich schmaleren/steileren Durchschalt-Bereich. TVS-Dioden stellen aufgrund dieser Eigenschaften für Überspannungsschutzanwendungen eine häufig verwendete interessante Alternative oder Ergänzung zu Varistoren und Gasableitern dar. Beckmann Elektronik bietet das gesamte Spektrum baulicher Ausführungen an und bietet somit alles aus einer Hand.",
-      "Flexibilität ist gerade für die Entwicklung ein Vorteil. Unabhängig von der Ausführung/Struktur (Varistor, Gasableiter/TVS-Diode oder Kombination der Technologien), liefert Beckmann daher alle gängigen Technologien und Kombinationen." ] },
-    { "titel": "Varistoren", "gruppe": "Schutzbauteile & Sensoren", "absaetze": [
-      "Varistoren sind eines der gängigsten Produkte in der Überspannungsschutz-Technik und gehören zu den sicherheitskritischen Bauelementen. Sie sind über einen sehr großen Spannungsbereich erhältlich. Je nach Applikation stehen verschiedene Eigenschaften des Varistors im Fokus. Sind in einer Anwendung besonders kleine Bauformen wichtig, müssen Varistoren in anderen Bereichen, wie zum Beispiel der Bahntechnik, eine sehr hohe Belastungsfähigkeit aufweisen. Beckmann Elektronik deckt alle Branchen mit den möglichen Ausführungen (SMD, bedrahtete Scheiben-Varistoren, Block-Varistoren, oder Laschenausführungen) ab. Spezifische Ausführungen mit Schraub-Öse oder separat isoliert mit Schrumpfschlauch, stellen keine Herausforderung dar.",
-      "Ein flexibler Lieferant mit großer Auswahl an Produkten ist in diesem Bereich gerade für die Entwicklung von Vorteil. Die Realisierung eines Überspannungsschutzes ist bei Beckmann Elektronik unabhängig von der Ausführung/Struktur (Varistor, Gasableiter/TVS-Diode oder Kombination der Technologien), denn Beckmann liefert alle gängigen Technologien und Kombinationen." ] }
+    {
+      "titel": "Ableiter",
+      "gruppe": "Schutzbauteile & Sensoren",
+      "absaetze": [
+        "Ableiter sind etablierte Komponenten im Bereich des Überspannungsschutzes. Sie werden in ähnlichen Anwendungen eingesetzt wie Varistoren und werden nicht selten auch in Kombination mit ihnen verwendet. In speziellen Ausführungen werden sie zum Beispiel auch zum Zünden von Gasen verwendet (z.B. Herde).",
+        "Beckmann besitzt die technische und logistische Kompetenz für alle Varianten, von SMD, bedrahtet, mit 2 oder 3 Anschlüssen bis hin zur Fail-Safe Ausführung mit zusätzlichem thermischem Schutz. Das ermöglicht es uns, unterschiedlichste Kundenanforderungen passgenau zu lösen. Die Flexibilität für die Entwicklung entsteht daher bei Beckmann neben der engen Kundenbetreuung durch die Verfügbarkeit aller gängigen Varianten."
+      ]
+    },
+    {
+      "titel": "Aluminium-Elektrolyt-Kondensatoren",
+      "gruppe": "Kondensatoren",
+      "absaetze": [
+        "Der Aluminium Elektrolyt-Kondensator (Elko) zählt zu den mit am häufigsten in elektronischen Schaltungen verwendeten Kondensatortypen. Speziell zur Siebung und Glättung von gleichgerichteten Wechselspannungen oder zur Pufferung und Zwischenspeicherung von elektrischen Ladungen stellen sie häufig ein Schlüsselelement in Gleichspannungszwischenkreisen, Invertern, Spannungsversorgungen sowie an Ein- & Ausgängen von Schaltungen dar. Auch in Kombination mit anderen Bauelementen werden sie häufig zum Aufbau von Filterschaltungen oder Frequenzweichen im Audio-Bereich verwendet.",
+        "Im Vergleich zu anderen Kondensatortechnologien hat der Aluminium Elektrolyt-Kondensator ein sehr gutes Kapazitäts-/Volumenverhältnis. Er wird also eingesetzt, wenn hohe Kapazitäten bei gleichzeitig geringen Abmessungen gefragt sind. Die fortschreitende Miniaturisierung zeigt auch in diesem Bereich vor allem zwei Trends:",
+        "- Höhere Belastbarkeit (ripple-Ströme, Temperatur etc.) bei gleichbleibenden Bauformen",
+        "- vergleichbare Leistungsfähigkeit in immer kleineren Bauformen",
+        "Dadurch lässt sich mit der Wahl des richtigen Bauteils Platz auf der Platine und damit Kosten sparen. Der heutzutage immer häufigere Wunsch nach Bauteilreduzierung stellt immer höhere Ansprüche an die Leistungsfähigkeit solcher Kondensatoren. Mit unserem breiten Portfolio an Weltmarktführern aber auch spezialisierten Unternehmen mit jahrzehntelanger Erfahrung in der Entwicklung, Fertigung und Applikation von Elektrolytkondensatoren können wir Ihnen nicht nur die neuesten Elko-Technologien aus einem breiten Fundus von Katalogtypen anbieten, sondern ihnen auch individuelle, auf die speziellen Anforderungen ihrer Applikation zugeschnittene, Lösungen erstellen. Nicht zuletzt können wir durch unsere langjährige Erfahrung und unser Fachwissen ihre Mitarbeiter auch in komplexen Fragestellungen, beispielsweise zur Lebensdauerabschätzung, schulen und beraten und damit einen Beitrag zur Zuverlässigkeit und Leistungsfähigkeit ihrer Produkte leisten.",
+        "Beckmann deckt in diesem Bereich das gesamte Produktspektrum ab und bietet alle Bauweisen des Alu-Elkos an: SMD, Schraub-Elkos, Axial und Snap-In. Beckmann Elektronik kennt die Stärken der weltweit führenden Hersteller genau und hilft bei der Wahl des für den Kunden optimalen Bauteils: sowohl unter Berücksichtigung von technischer Eignung und Wirtschaftlichkeit als auch hinsichtlich der kurz- und langfristigen Verfügbarkeit. Bei besonderen Anforderungen an die Vibrationsfestigkeit, Bauweise oder Lebensdauer kann Beckmann Elektronik technisch versiert und mit vierzig Jahren Markt- und Hersteller-Erfahrung fundiert beraten."
+      ]
+    },
+    {
+      "titel": "Datenleitungsdrosseln",
+      "gruppe": "Induktive Bauteile & Ferrite",
+      "absaetze": [
+        "Datenleitungsdrosseln gewährleisten eine störungsfreie Signalübertragung in Kommunikations- und Bussystemen. In Zeiten von Industrie 4.0 kommunizieren Maschinen, Server und Rechner miteinander und machen dies in Zukunft immer häufiger. Wo früher einzelne Maschinen im Produktionsprozess unabhängig voneinander arbeiteten, funktionieren heute ganze Maschinenparks als eine vernetzte Einheit. Eine störungsfreie Signalübertragung mit Hilfe von Datenleitungsdrosseln ist daher essenziell. Unterschiedliche Bauformen, zum Beispiel als SMD, sind bei Beckmann möglich."
+      ]
+    },
+    {
+      "titel": "DC-Link Kondensatoren",
+      "gruppe": "Kondensatoren",
+      "absaetze": [
+        "DC-Link-Kondensatoren sind speziell auf die Anforderungen in Gleichspannungszwischenkreisen ausgelegt und werden vorwiegend in Schaltnetzteilen, Frequenzumrichtern und entsprechenden Steuerungsapplikationen eingesetzt. Die Anwendungsgebiete erstrecken sich von der Steuerung elektrischer Motoren und Antriebe bis hin zu erneuerbaren Energien, beziehungsweise Generatoren. DC-Link-Anwendungen können sowohl mit Folien- als auch mit Aluminium-Elektrolyt-Kondensatoren realisiert werden, je nach Anforderung an Kapazität, Spannung und Lebensdauer. Als Vertragsdistributor der Markt- und Technologieführenden Hersteller bietet Beckmann Zugriff auf beide Ausführungen."
+      ]
+    },
+    {
+      "titel": "Doppelschicht-Kondensatoren",
+      "gruppe": "Kondensatoren",
+      "absaetze": [
+        "Doppelschicht-Kondensatoren bieten sehr hohe Volumen-Kapazitäten und eine sehr hohe Leistungsdichte. Sie eignen sich für Anwendungen, die kurzfristig eine große Menge elektrischer Energie benötigen. Im Vergleich zu Batterien können sie deutlich mehr Energie kurzfristig bereitstellen und weisen eine um Faktoren höhere Leistungsdichte auf. Sie sind außerdem schneller aufladbar als Batterien. Beckmann Elektronik bietet sowohl Einzelzellen als auch ganze Module an. Die Einsatzgebiete von Doppelschichtkondensatoren sind vielfältig: die Rückgewinnung von Bremsenergie (Rekuperation), und die Zwischenspeicherung, bzw. Abdeckung von Leistungsspitzen in den Bereichen erneuerbarer Energien (Solarenergie) gehören zu den Einsatzgebieten. Außerdem dienen Doppelschichtkondensatoren der Spitzenlastabdeckung und der Stabilisierung von Stromversorgungen (USV). Beckmann Elektronik hat einen der führenden Hersteller bei Doppelschicht-Kondensatoren unter Vertrag."
+      ]
+    },
+    {
+      "titel": "Entstör-Kondensatoren (X / Y)",
+      "gruppe": "Kondensatoren",
+      "absaetze": [
+        "Entstör-Kondensatoren (X/Y) sind ein wichtiges Hilfsmittel, um hochfrequente Störsignale zwischen Stromnetzversorgung und angeschlossenen Geräten zu reduzieren/zu unterdrücken und eine UL- und/oder TÜV/VDE-Zulassung für entsprechende Geräte zu erhalten.",
+        "X- und Y-Kondensatoren sind sowohl in Folien-Technologie als auch als Keramik-Kondensatoren erhältlich. Wenn Platzersparnis auf der Platine eine wichtige Bedingung ist, so können Keramik-Kondensatoren vorteilhaft verwendet werden. Dabei ist die Abwägung zwischen benötigter Kapazität und Platzersparnis entscheidend. Wird jedoch eine höhere Kapazität benötigt, sind Folienkondensatoren das Mittel der Wahl. Beckmann Elektronik hat beide Technologien im Angebot. Durch ein Gespräch über die Anforderungen Ihrer Applikation und die gewünschten Ergebnisse kann die passende Lösung ermittelt werden."
+      ]
+    },
+    {
+      "titel": "Ferrite & Zubehör",
+      "gruppe": "Induktive Bauteile & Ferrite",
+      "absaetze": [
+        "Ferrite werden häufig als Kernmaterial für induktive Bauelemente wie Transformatoren, Sensoren und Induktivitäten/Drosseln benutzt.",
+        "Neben den Wicklungen haben vor allem die verwendete Kernform und das Ferritmaterial maßgeblichen Einfluss auf deren Eigenschaften. Je nachdem welche Funktion die induktiven Komponenten erfüllen sollen sind z.B. Ringkerne, D-Kerne, E-Kerne und viele mehr gebräuchlich. Beckmann bietet Ihnen Zugriff auf ein großes Portfolio an Kernformen und Ferritmaterialien. Nicht zuletzt auch das erforderliche Zubehör wie Spulenkörper und Klammern, alles aus einer Hand. Kundenspezifische Ferrite runden das Beckmann-Portfolio ab. Sie werden häufig auf Grund der Anforderungen der Applikationen, die durch Katalogtypen nicht abgedeckt werden (Temperaturanforderungen, Induktivität, Ströme, mechanische Abmessungen) benötigt."
+      ]
+    },
+    {
+      "titel": "Ferrite Chip Beads",
+      "gruppe": "Induktive Bauteile & Ferrite",
+      "absaetze": [
+        "Chip Ferrite Beads, aus der Gruppe der sogenannten Ferritperlen, werden in zahlreichen modernen Schaltungen als eine von vielen verschiedenen Möglichkeiten der Störsignal-Unterdrückung verwendet. Welche Technologie zur Störunterdrückung Anwendung findet, hängt stark auch von der jeweiligen Frequenz der Störung ab. Speziell zur Unterdrückung höherer Frequenzen im MHz-Bereich können Chip-Ferrite vorteilhaft eingesetzt werden. Durch ihre kleine SMD-Bauweise nehmen sie auf Platinen im Vergleich zu anderen Technologien wenig Platz ein.",
+        "Chip Ferrite Beads besitzen ein großes Anwendungsfeld, sie werden häufig in der Kommunikationstechnik, oder auch in Steuerungsschaltungen zum Beispiel für Motoren eingesetzt. Beckmann Elektronik rundet mit Chip Ferrite Beads das Portfolio zur Störsignal-Unterdrückung, EMV-Filtern, ab."
+      ]
+    },
+    {
+      "titel": "Folienkondensatoren",
+      "gruppe": "Kondensatoren",
+      "absaetze": [
+        "Folienkondensatoren (FoKo’s) bieten eine theoretisch unbegrenzte Lebensdauer. Ihr Vorteil liegt in der höheren Kapazität gegenüber Keramik-Kondensatoren und der höheren Spannungsfestigkeit und längeren Lebensdauer gegenüber Aluminium-Elektrolyt-Kondensatoren. Folienkondensatoren verbinden nicht nur die Vorteile von Keramik-Kondensatoren und Alu-Elkos, sondern haben auch ein vergleichsweise stabileres Temperatur-, Spannungs-, oder Frequenzverhalten. Beckmann Elektronik deckt alle Folienkondensator-Technologien mit verschiedenen Herstellern ab. Auch weniger verbreitete SMD- und Spezialausführungen nach Ihren Wünschen sind möglich."
+      ]
+    },
+    {
+      "titel": "Induktivitäten/Drosseln & Spulen",
+      "gruppe": "Induktive Bauteile & Ferrite",
+      "absaetze": [
+        "Induktivitäten, häufig in der Praxis auch Drosseln oder Spulen genannt, sind in nahezu jeder elektronischen Schaltung zu finden. Sie werden z.B. zur Filterung von Signalen oder zur magnetischen Ladungsspeicherung benutzt. Eine sehr häufige Anwendung ist die Filterung von Störsignalen. In Filterschaltungen werden Induktivitäten in unterschiedlicher Kombination z.B. mit Kondensatoren eingesetzt, je nachdem welcher Frequenzbereich gefiltert werden soll.",
+        "Beim Entwurf oder bei Problemen von Schaltungen kann Beckmann Elektronik als Spezialdistributor helfen. Im Dialog mit dem Kunden klären wir die Anforderungen und Freiheitsgrade, um daraus das optimale Produkt für den Kunden zu identifizieren. Neben Induktivitäten und Kondensatoren können in der Störsignalfilterung auch Chip-Ferrite eingesetzt werden. Chip-Ferrite spielen ihre Eigenschaften in höheren Frequenzbereichen aus als im Vergleich zur Kombination aus Induktivität und Kondensator. Beckmann Elektronik prüft nach dem Kundendialog mit seinen Herstellern wie kundenspezifische Lösungen wirtschaftlich und technisch sinnvoll umsetzbar sind.",
+        "Das Kernmaterial beeinflusst maßgeblich die Eigenschaft einer Induktivität, besonders das Frequenz-, Temperatur- und Sättigungsverhalten. Beckmann Elektronik bietet die gängigen Ferritmaterialien, oder auch Drosseln mit Metallpulverkernen. Kundenspezifische Ausführungen sind in vielen Anwendungen wichtig. Durch verlässliche Beziehungen zu führenden Herstellern kann Beckmann Elektronik speziell bei Induktivitäten und Transformatoren langjährige Erfahrung und Ingenieurskompetenz einbringen."
+      ]
+    },
+    {
+      "titel": "Keramikkondensatoren",
+      "gruppe": "Kondensatoren",
+      "absaetze": [
+        "Keramik-Kondensatoren, sowohl als sogenannte MLCC (Multi-Layer-Ceramic-Capacitors) als auch in bedrahteter Form, bieten hohe Spannungsfestigkeiten bei sehr kleinen Bauformen und immer größeren Kapazitäten. Egal ob E-Mobility oder in Smartphones, Keramikkondensatoren in ihren unzähligen Ausführungen finden seit ihrer Entwicklung in immer mehr Applikationen und mit stark wachsenden Stückzahlen Verwendung. Einsatztreiber sind die immer höher werdenden verfügbaren Kapazitäten bzw. die immer kleiner werdenden Bauformen. Wir bieten Ihnen mit unseren Herstellern auch größere Bauformen an, die speziell im Industriebereich mit ihren Anforderungen an höhere Spannungen, Kapazitäten, als auch z.B. Luft- und Kriechstrecken weiterhin eine wichtige Rolle spielen."
+      ]
+    },
+    {
+      "titel": "Ladespulen",
+      "gruppe": "Induktive Bauteile & Ferrite",
+      "absaetze": [
+        "Bei Ladespulen induziert eine Spule durch ihr magnetisches Feld über die Luft hinweg eine Spannung in eine weitere direkt angrenzende Spule, wodurch eine kontaktlose Energieübertragung möglich wird. Die Ladespule funktioniert also wie ein Transformator mit Luftkern. Vom Smartphone bis zum Elektroauto: das Prinzip der kontaktlosen Ladung findet immer häufiger Einzug in den Alltag.",
+        "Gemeinsam mit dem Kunden erörtert Beckmann das passende Produkt und bietet bei Bedarf auch kundenspezifische Lösungen an."
+      ]
+    },
+    {
+      "titel": "Leistungskondensatoren",
+      "gruppe": "Kondensatoren",
+      "absaetze": [
+        "Leistungskondensatoren sind echte Arbeitstiere. Sie werden bei sehr hohen Energien (Spannungen und /oder Strömen) eingesetzt. Sie basieren meist auf Folientechnologie und sind z.B. mit Öl, Harz oder Gas gefüllt. Es sind auch trockene Ausführungen erhältlich. Leistungskondensatoren werden unter anderem in der Mittel- und Hochspannungstechnik, Kraftwerken und erneuerbaren Energien wie Windkraft und Solar, sowie in der Antriebstechnik (Bahn) eingesetzt. Beckmann Elektronik ist einer der wenigen Distributoren, die diese Kondensator-Technologie anbieten. Außerdem bietet Beckmann niederinduktive sowie gekapselte Ausführungen für raue Umgebungsbedingungen."
+      ]
+    },
+    {
+      "titel": "Metallpapier-Kondensatoren",
+      "gruppe": "Kondensatoren",
+      "absaetze": [
+        "Metall-Papier-Kondensatoren sind eine besondere Art von Folienkondensatoren und dienen vorwiegend als Entstör-Kondensatoren. Metall-Papier-Kondensatoren sind besonders robust und besitzen wie alle Folienkondensatoren selbstheilende Eigenschaften. Der Vorteil von Metallpapier-Kondensatoren besteht in der Robustheit hinsichtlich aktiver und passiver Entflammbarkeit, der vergleichsweise guten Abdichtung gegen Feuchtigkeit und ihres ausgezeichneten Regenerierverhaltens. Weltweit gibt es nur noch wenige Hersteller dieser bei Beckmann Elektronik erhältlichen Kondensator-Technologie."
+      ]
+    },
+    {
+      "titel": "NTC-Thermistoren",
+      "gruppe": "Schutzbauteile & Sensoren",
+      "absaetze": [
+        "NTC-Thermistoren werden in einer Vielzahl von Applikationen eingesetzt. Sie können zur Messung und Überwachung von Temperaturen eingesetzt werden aber auch zum Schutz vor zu hohen Strömen in einer Schaltung. Eine klassische Anwendung für Überstromschutz ist die des Einschaltstrombegrenzers.",
+        "NTCs werden auf die Applikation abgestimmt. Unabhängig von der Anwendung kann Beckmann für jegliche Anforderung/Applikation die passenden NTC‘s zur Verfügung stellen."
+      ]
+    },
+    {
+      "titel": "PFC-Drosseln",
+      "gruppe": "Induktive Bauteile & Ferrite",
+      "absaetze": [
+        "PFC-Drosseln (PFC = Power Factor Correction) werden üblicherweise dazu verwendet ungleichmäßige Stromaufnahmen aus dem Versorgungsnetz auszugleichen sowie Netzoberschwingungen nichtlinearer Verbraucher zu begrenzen. Beckmann Elektronik bietet Erfahrung mit unterschiedlichen Kernformen, Kernmaterialien und kundenspezifischen Ausführungen.",
+        "Im Bereich der PFC-Drosseln werden des Öfteren Anforderungen an das Bauteil gestellt, welche durch gängige Katalogprodukte nicht erfüllt werden. Beckmann realisiert gemeinsam mit Ihnen und unseren Herstellern auf Wunsch individuelle Ausführungen die die gewünschten Eigenschaften maßgeblich und gezielt beeinflussen."
+      ]
+    },
+    {
+      "titel": "Polymer Elektrolyt-Kondensatoren",
+      "gruppe": "Kondensatoren",
+      "absaetze": [
+        "Polymer-Kondensatoren gehören zur Gruppe der Aluminium-Elektrolyt-Kondensatoren, haben jedoch um ein Vielfaches niedrigere ESR-Werte als klassische Alu-Elkos. Statt eines flüssigen Elektrolyten kommt bei Polymer-Kondensatoren seine namensgebende feste Polymer-Verbindung zum Einsatz. Polymer-Kondensatoren besitzen eine im Vergleich zu Alu-Elkos erheblich höhere Lebensdauer, eine hohe Strombelastbarkeit und ein besseres Tieftemperaturverhalten. Sie werden in vielen Applikationen zum Beispiel auch an Stelle von Tantal-Elektrolyt-Kondensatoren eingesetzt."
+      ]
+    },
+    {
+      "titel": "PTC-Thermistoren",
+      "gruppe": "Schutzbauteile & Sensoren",
+      "absaetze": [
+        "PTC-Thermistoren haben vergleichbare Anwendungen wie NTC-Thermistoren. Das Temperaturverhalten des PTCs ist im Vergleich zum NTC gegenläufig. Bei niedrigen Temperaturen haben PTCs einen geringen Widerstand und bei hoher Temperatur einen hohen Widerstand. Wie NTC-Thermistoren kommen sie zur Temperaturmessung, Temperaturschutz und für den Überstromschutz zum Einsatz. Auch als Heizelemente finden PTCs in der modernen Elektronik häufig Anwendung.",
+        "Beckmann bietet Ihnen Zugriff auf ein breites Portfolio von NTCs und PTCs. Neben unterschiedlichen Ummantelungen wie Glas oder Epoxidharz stellen wir auf Wunsch auch kundenspezifische und vorkonfektionierte Ausführungen zusammen."
+      ]
+    },
+    {
+      "titel": "Sicherungen",
+      "gruppe": "Schutzbauteile & Sensoren",
+      "absaetze": [
+        "Treten in einer Schaltung oder in einem Gerät durch Fehler zu hohe Ströme auf, sind Sicherungen häufig ein probates Mittel, um Beschädigungen von Baugruppen zu verhindern oder um Gefahr für Personen abzuwenden.",
+        "Neben Schmelzsicherungen, die, nachdem sie ausgelöst haben, ersetzt werden müssen – bietet Ihnen Beckmann auch Zugriff auf rückstellbare (PTC) Sicherungen."
+      ]
+    },
+    {
+      "titel": "Stromkompensierte Drosseln",
+      "gruppe": "Induktive Bauteile & Ferrite",
+      "absaetze": [
+        "Stromkompensierte Drosseln filtern Störsignale aus Schaltungen heraus. Sie werden häufig in nicht störungsfreien Versorgungsnetzen, beziehungsweise Motoren eingesetzt. Störspannungen, die beispielsweise beim Schalten von Induktivitäten in Wicklungen von Elektromotoren entstehen, werden mit Hilfe von stromkompensierten Drosseln wirksam reduziert und sind unerlässlich, um EMV-Richtlinien einzuhalten und das Versorgungsnetz nicht zu stören.",
+        "Die jahrzehntelange Erfahrung hat gezeigt, dass bei der EMV nicht alle Einflussfaktoren exakt rechnerisch erfassbar sind. Hier ist im Besonderen Erfahrung gefragt, um geeignete Bauelemente für einen wirksame Störunterdrückung zu finden.",
+        "Beckmann Elektronik bietet kundenspezifische Ausführungen, die auf die in ihren Applikationen auftretenden Störsignale angepasst werden."
+      ]
+    },
+    {
+      "titel": "Tantal-Kondensatoren",
+      "gruppe": "Kondensatoren",
+      "absaetze": [
+        "Tantal-Kondensatoren besitzen kleine Ohm’sche Widerstandswerte und hohe Strombelastbarkeit. Sie gehören zu den etablierten Kondensator-Technologien und haben sich in vielen Applikationen bewährt. Durch technologische Fortschritte sind Polymer-Kondensatoren jedoch in einigen Fällen eine interessante Alternative da keine Abhängigkeit von Tantal-Rohmaterial besteht und Tantal-Kondensatoren unter bestimmten Umständen entflammbar sind."
+      ]
+    },
+    {
+      "titel": "Temperatursensoren",
+      "gruppe": "Schutzbauteile & Sensoren",
+      "absaetze": [
+        "Temperatursensoren gibt es in unterschiedlichsten technologischen und mechanischen Ausführungen, z.B. mit NTC- oder PTC-Thermistoren als Sensorelementen, als SMD-Chips zur Montage auf Platinen oder auch als komplexe Sensorelemente mit gekapselten Gehäusen und Anschlussdrähten. Sie kommen zum Beispiel in Backöfen, Kühl-/Gefrierschränken, oder Motorräumen zum Einsatz und sind sehr unterschiedlichen Umgebungs- und Umweltbedingungen ausgesetzt. Es kann erforderlich werden, die Sensorelemente vor Medien wie Öl oder Wasser zu schützen und trotzdem eine gute thermische Anbindung zu realisieren. Dafür kann der Temperatursensor z.B. eine Glas-Ummantelung eine Metall-Kapsel, oder auch einen Epoxid-Verguss erhalten.",
+        "Beckmann bringt jahrzehntelange Erfahrung bei den unterschiedlichsten Anforderungen an Aufbau, Anwendung und Umgebungsbedingungen mit und berät sie bei der passenden Ausführung für ihre Anwendung."
+      ]
+    },
+    {
+      "titel": "Transformatoren & Übertrager",
+      "gruppe": "Induktive Bauteile & Ferrite",
+      "absaetze": [
+        "Für gewöhnlich dient ein Transformator der Wandlung von Spannungen von einem Versorgungspegel auf einen oder mehrere Wunschpegel. Auch die Trennung von Stromkreisen ist mit Transformatoren möglich. Als Kernelement in Spannungs-/Stromversorgungen werden Transformatoren in den unterschiedlichsten Ausführungen und den unterschiedlichsten Topologien von Gleich- und Wechselspannungsschaltungen eingesetzt.",
+        "Die Anwendungsgebiete unseres Portfolios reichen von der Spannungs- und Energieversorgung von Gebäuden, Anlagen, Maschinen und Geräten bis hin zu Ladegeräten für Akku-betriebene Geräte wie Smartphones, Laptops oder auch Ladestationen für die Elektromobilität (E-Fahrzeuge, Motorräder, E-Bikes…) Nicht zuletzt kommen Transformatoren auch in kleinsten Ausführungen auf Platinen zum Einsatz, wo z.B. unterschiedliche Spannungspegel auf ein und derselben Platine erforderlich sind.",
+        "Zur reinen ungewandelten Übertragung von Spannung/Energie/Signalen wird synonym häufig auch der Begriff Übertrager verwendet. Die Besonderheit liegt darin, dass in der Regel Primär- und Sekundärwicklung die gleiche Wicklungszahl aufweisen.",
+        "Jede Applikation hat ihre besonderen Anforderungen. Beckmann Elektronik bietet ihnen ein breites Spektrum an Standardlösungen, speziell aber auch auf ihre individuellen Anforderungen zugeschnittene, kundenspezifische Ausführungen."
+      ]
+    },
+    {
+      "titel": "TVS-Dioden",
+      "gruppe": "Schutzbauteile & Sensoren",
+      "absaetze": [
+        "TVS-Dioden (Transient Voltage Suppressor Diodes) besitzen im Vergleich zu Varistoren einen wesentlich schmaleren/steileren Durchschalt-Bereich. TVS-Dioden stellen aufgrund dieser Eigenschaften für Überspannungsschutzanwendungen eine häufig verwendete interessante Alternative oder Ergänzung zu Varistoren und Gasableitern dar. Beckmann Elektronik bietet das gesamte Spektrum baulicher Ausführungen an und bietet somit alles aus einer Hand.",
+        "Flexibilität ist gerade für die Entwicklung ein Vorteil. Unabhängig von der Ausführung/Struktur (Varistor, Gasableiter/TVS-Diode oder Kombination der Technologien), liefert Beckmann daher alle gängigen Technologien und Kombinationen."
+      ]
+    },
+    {
+      "titel": "Varistoren",
+      "gruppe": "Schutzbauteile & Sensoren",
+      "absaetze": [
+        "Varistoren sind eines der gängigsten Produkte in der Überspannungsschutz-Technik und gehören zu den sicherheitskritischen Bauelementen. Sie sind über einen sehr großen Spannungsbereich erhältlich. Je nach Applikation stehen verschiedene Eigenschaften des Varistors im Fokus. Sind in einer Anwendung besonders kleine Bauformen wichtig, müssen Varistoren in anderen Bereichen, wie zum Beispiel der Bahntechnik, eine sehr hohe Belastungsfähigkeit aufweisen. Beckmann Elektronik deckt alle Branchen mit den möglichen Ausführungen (SMD, bedrahtete Scheiben-Varistoren, Block-Varistoren, oder Laschenausführungen) ab. Spezifische Ausführungen mit Schraub-Öse oder separat isoliert mit Schrumpfschlauch, stellen keine Herausforderung dar.",
+        "Ein flexibler Lieferant mit großer Auswahl an Produkten ist in diesem Bereich gerade für die Entwicklung von Vorteil. Die Realisierung eines Überspannungsschutzes ist bei Beckmann Elektronik unabhängig von der Ausführung/Struktur (Varistor, Gasableiter/TVS-Diode oder Kombination der Technologien), denn Beckmann liefert alle gängigen Technologien und Kombinationen."
+      ]
+    }
   ]
 }

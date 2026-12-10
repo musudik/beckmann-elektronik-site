@@ -4,6 +4,7 @@
   "abschnitte": [
     {
       "typ": "rechtstext",
+      "_hinweis": "This English version is a courtesy translation. Only the German version is legally binding.",
       "ueberschrift": "General Terms and Conditions of Sale and Delivery of Beckmann Elektronik GmbH (\"Seller\")",
       "absaetze": [
         "## § 1 Scope",
@@ -90,8 +91,7 @@
         "(4) Should a provision of this contract be or become wholly or partially invalid, void or unenforceable now or in the future, this does not affect the validity of the remaining provisions of this contract. § 139 BGB (partial invalidity) is expressly excluded.",
         "Note: Personal data of the customer is used only for the purpose of processing the contract and for customer care. Personal data of the customer arising within the scope of the contractual relationship and required for its performance is stored by the Seller to that extent. Insofar as this is necessary for the performance of the contract, the data is also transferred to other companies that have been lawfully entrusted by the Seller with the performance of the contract or parts thereof. In this case, the Seller undertakes to conclude a data processing agreement with the third party and to put in place appropriate technical and organisational measures (TOMs).",
         "Version: January 2022\nBeckmann Elektronik GmbH\nDieselstr. 7\nD-85232 Bergkirchen"
-      ],
-      "_hinweis": "This English version is a courtesy translation. Only the German version is legally binding."
+      ]
     }
   ]
 }

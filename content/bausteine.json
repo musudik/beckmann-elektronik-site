@@ -10,11 +10,26 @@
       "Ingenieurs-Erfahrung kombiniert mit der Leistung eines Spezialisten für die Distribution passiver Bauteile ist unser solides Fundament für weiteres Wachstum."
     ],
     "eintraege": [
-      { "wert": "55+", "label": "Angebotene Produktkategorien passiver Komponenten" },
-      { "wert": "600+", "label": "Jahre an kombinierter Erfahrung mit passiven Komponenten" },
-      { "wert": "30+", "label": "Mitarbeiter zu ihren Diensten" },
-      { "wert": "16+", "label": "Franchise-Partner" }
+      {
+        "wert": "55+",
+        "label": "Angebotene Produktkategorien passiver Komponenten"
+      },
+      {
+        "wert": "600+",
+        "label": "Jahre an kombinierter Erfahrung mit passiven Komponenten"
+      },
+      {
+        "wert": "30+",
+        "label": "Mitarbeiter zu ihren Diensten"
+      },
+      {
+        "wert": "16+",
+        "label": "Franchise-Partner"
+      }
     ],
-    "button": { "label": "Mehr Details", "link": "#/ueber-uns" }
+    "button": {
+      "label": "Mehr Details",
+      "link": "#/ueber-uns"
+    }
   }
 }

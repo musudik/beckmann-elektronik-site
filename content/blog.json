@@ -2,8 +2,8 @@
   "_hinweis": "Blogartikel, neueste zuerst. In 'inhalt' ist jede Zeile ein Absatz. '## ' am Anfang = Zwischenüberschrift, '- ' am Anfang = Aufzählungspunkt.",
   "eintraege": [
     {
-      "slug": "was-bietet-die-elektrotechnik-jungen-nachwuchskraeften",
       "titel": "Was bietet die Elektrotechnik (jungen) Nachwuchskräften?",
+      "slug": "was-bietet-die-elektrotechnik-jungen-nachwuchskraeften",
       "datum": "2022-10-26",
       "kategorie": "Karriere",
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/10/Titelbild_Blogartikel_Nachwuchskrafte-scaled.jpg",
@@ -36,8 +36,8 @@
       ]
     },
     {
-      "slug": "polymer-hybrid-kondensatoren-hxf-von-nippon-chemi-con-ncc-das-beste-aus-zwei-kondensator-welten",
       "titel": "Polymer-Hybrid-Kondensatoren HXF von Nippon Chemi-Con (NCC) – Das Beste aus zwei Kondensator-Welten",
+      "slug": "polymer-hybrid-kondensatoren-hxf-von-nippon-chemi-con-ncc-das-beste-aus-zwei-kondensator-welten",
       "datum": "2022-10-22",
       "kategorie": "Produkte",
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/10/HXFRA_1.jpg",
@@ -62,8 +62,8 @@
       ]
     },
     {
-      "slug": "lieferketten-fuer-elektronische-komponenten-stabilisieren",
       "titel": "Lieferketten für elektronische Komponenten stabilisieren",
+      "slug": "lieferketten-fuer-elektronische-komponenten-stabilisieren",
       "datum": "2022-09-09",
       "kategorie": "Logistik",
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/10/Lieferketten-stabilisieren-Bild-scaled.jpg",
@@ -88,8 +88,8 @@
       ]
     },
     {
-      "slug": "pandemie-krieg-und-elektrotechnik-immer-wieder-die-lieferketten",
       "titel": "Pandemie, Krieg und Elektrotechnik: Immer wieder die Lieferketten",
+      "slug": "pandemie-krieg-und-elektrotechnik-immer-wieder-die-lieferketten",
       "datum": "2022-09-07",
       "kategorie": "Logistik",
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/logistick.jpg",
@@ -113,8 +113,8 @@
       ]
     },
     {
-      "slug": "hat-die-e-technik-ein-imageproblem",
       "titel": "Hat die E-Technik ein Imageproblem?",
+      "slug": "hat-die-e-technik-ein-imageproblem",
       "datum": "2022-05-20",
       "kategorie": "E-Technik",
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/05/destiny-ayodele-0xdWoqxoF_Q-unsplash-scaled.jpg",

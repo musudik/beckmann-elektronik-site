@@ -13,28 +13,28 @@
       "text": "Get in touch with our regional sales managers",
       "eintraege": [
         {
-          "region": "Baden-Württemberg",
           "name": "Michael Beckmann",
           "rolle": "Managing Director",
+          "bild": "assets/bilder/ueber-uns.jpg",
+          "region": "Baden-Württemberg",
           "telefon": "+49 (0) 8131 3118-15",
-          "email": "mbeckmann@beckmann-elektronik.de",
-          "bild": "assets/bilder/ueber-uns.jpg"
+          "email": "mbeckmann@beckmann-elektronik.de"
         },
         {
-          "region": "Bavaria",
           "name": "Dimitri Bleile",
           "rolle": "Area Sales Manager",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg",
+          "region": "Bavaria",
           "telefon": "+49 (0) 8131 3118-31",
-          "email": "dimitri.bleile@beckmann-elektronik.de",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg"
+          "email": "dimitri.bleile@beckmann-elektronik.de"
         },
         {
-          "region": "Northern Germany",
           "name": "Christian Schönwald",
           "rolle": "Area Sales Manager",
+          "bild": "assets/bilder/christian-schoenwald.jpg",
+          "region": "Northern Germany",
           "telefon": "+49 (0) 8131 3118-43",
-          "email": "christian.schoenwald@beckmann-elektronik.de",
-          "bild": "assets/bilder/christian-schoenwald.jpg"
+          "email": "christian.schoenwald@beckmann-elektronik.de"
         }
       ]
     },

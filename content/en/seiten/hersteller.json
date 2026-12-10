@@ -11,6 +11,10 @@
       "typ": "hersteller",
       "ueberschrift": "Representative",
       "text": "Contact us for more information. Every supplier offers high-quality products; it all depends on your needs. Let us define the perfect solution together with you, with Beckmann's own service DNA.",
+      "button": {
+        "label": "Contact",
+        "link": "#/kontakt"
+      },
       "eintraege": [
         {
           "name": "Frolyt",
@@ -219,7 +223,6 @@
           "slug": "sungho-electronics-corporation-2",
           "uebersetzung_von": "sungho-electronics-corporation",
           "logo": "assets/hersteller/sungho.png",
-          "schwerpunkt": "",
           "punkte": [
             "DC link capacitors",
             "EMI suppression capacitors in classes X1, X2, Y1 and Y2",
@@ -277,11 +280,7 @@
             "In particular, renowned companies known for high quality standards from the automotive industry, consumer and industrial electronics, and lighting industry form large parts of our customer base. We supply them with the entire product range of this traditional German company and also develop individual solutions for you together with WIMA."
           ]
         }
-      ],
-      "button": {
-        "label": "Contact",
-        "link": "#/kontakt"
-      }
+      ]
     },
     {
       "typ": "baustein",

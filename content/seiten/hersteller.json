@@ -11,6 +11,10 @@
       "typ": "hersteller",
       "ueberschrift": "Repräsentant",
       "text": "Kontaktieren Sie uns für weitere Informationen. Jeder Hersteller bietet qualitativ hochwertige Produkte an. Es kommt auf Ihren Bedarf an. Lassen Sie uns gemeinsam mit Ihnen die perfekte Lösung mit der Beckmann spezifischen Service-DNA definieren.",
+      "button": {
+        "label": "Kontakt",
+        "link": "#/kontakt"
+      },
       "eintraege": [
         {
           "name": "Frolyt",
@@ -206,7 +210,6 @@
           "name": "Sungho Electronics Corporation",
           "slug": "sungho-electronics-corporation",
           "logo": "assets/hersteller/sungho.png",
-          "schwerpunkt": "",
           "punkte": [
             "DC-Link-Kondensatoren",
             "Funk-Entstörkondensatoren (EMI) in den Entstörklassen X1, X2, Y1 und Y2",
@@ -262,11 +265,7 @@
             "Insbesondere namhafte Unternehmen, die für hohe Qualitätsstandards bekannt sind, aus der Automobilindustrie, der Konsum- und Industrieelektronik und der Beleuchtungsindustrie bilden einen großen Teil unseres Kundenstamms. Wir beliefern sie mit der gesamten Produktpalette des deutschen Traditionsunternehmens und entwickeln gemeinsam mit WIMA auch individuelle Lösungen für Sie."
           ]
         }
-      ],
-      "button": {
-        "label": "Kontakt",
-        "link": "#/kontakt"
-      }
+      ]
     },
     {
       "typ": "baustein",

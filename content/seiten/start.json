@@ -43,6 +43,7 @@
         }
       ],
       "hinweis_werte": "Beispielwerte zur Veranschaulichung",
+      "leistung_label": "Leistung unterwegs",
       "szenen": [
         {
           "typ": "kraftwerk",
@@ -62,13 +63,15 @@
               "label": "Spannung",
               "von": 21000,
               "bis": 380000,
-              "einheit": "V"
+              "einheit": "V",
+              "leistung": false
             },
             {
               "label": "Frequenz",
               "von": 50,
               "bis": 50,
-              "einheit": "Hz"
+              "einheit": "Hz",
+              "leistung": false
             },
             {
               "label": "Eingespeist",
@@ -99,20 +102,22 @@
               "label": "Spannung",
               "von": 380000,
               "bis": 230,
+              "einheit": "V",
+              "leistung": false,
               "stufen": [
                 380000,
                 110000,
                 20000,
                 230
-              ],
-              "einheit": "V"
+              ]
             },
             {
               "label": "Verlust",
               "von": 0,
               "bis": 5,
               "einheit": "W",
-              "nachkomma": 1
+              "nachkomma": 1,
+              "leistung": false
             },
             {
               "label": "Kommt an",
@@ -143,14 +148,16 @@
               "label": "Spannung",
               "von": 230,
               "bis": 230,
-              "einheit": "V"
+              "einheit": "V",
+              "leistung": false
             },
             {
               "label": "Strom",
               "von": 0,
               "bis": 0.41,
               "einheit": "A",
-              "nachkomma": 2
+              "nachkomma": 2,
+              "leistung": false
             },
             {
               "label": "An der Steckdose",
@@ -180,14 +187,16 @@
               "label": "Fernseher",
               "von": 0,
               "bis": 88,
-              "einheit": "W"
+              "einheit": "W",
+              "leistung": false
             },
             {
               "label": "Radio",
               "von": 0,
               "bis": 6.5,
               "einheit": "W",
-              "nachkomma": 1
+              "nachkomma": 1,
+              "leistung": false
             },
             {
               "label": "Gesamt",
@@ -219,14 +228,16 @@
               "label": "Wirkungsgrad",
               "von": 0,
               "bis": 88,
-              "einheit": "%"
+              "einheit": "%",
+              "leistung": false
             },
             {
               "label": "Wärme",
               "von": 0,
               "bis": 11.3,
               "einheit": "W",
-              "nachkomma": 1
+              "nachkomma": 1,
+              "leistung": false
             },
             {
               "label": "Im Gerät genutzt",
@@ -238,24 +249,23 @@
             }
           ]
         }
-      ],
-      "leistung_label": "Leistung unterwegs"
+      ]
     },
     {
       "typ": "logoband",
+      "_hinweis": "Die Logos kommen automatisch aus content/seiten/hersteller.json (Feld logo).",
       "kicker": "Unsere Franchise-Partner",
       "link": {
         "label": "Alle Hersteller",
         "link": "#/hersteller"
       },
       "pause": "Pause",
-      "weiter": "Weiter",
-      "_hinweis": "Die Logos kommen automatisch aus content/seiten/hersteller.json (Feld logo)."
+      "weiter": "Weiter"
     },
     {
       "typ": "mehrwert",
-      "kicker": "Ihr Mehrwert",
       "ueberschrift": "Mehr als Bauteile liefern",
+      "kicker": "Ihr Mehrwert",
       "karten": [
         {
           "illustration": "markt",
@@ -315,15 +325,9 @@
     },
     {
       "typ": "kategorien",
-      "kicker": "Produktportfolio",
       "ueberschrift": "Elektronische Bauteile – Ihr Spezialist für passive elektronische Komponenten",
+      "kicker": "Produktportfolio",
       "einleitung": "Wir versorgen unsere Lieferanten aktiv mit Vertrauen und investieren viel Zeit in den Aufbau von Wissen zum Nutzen unserer Kunden.",
-      "absaetze": [
-        "Zu unseren Geschäftspartnern zählen einige der weltweit führenden Unternehmen in der Entwicklung und Herstellung von passiven elektronischen Bauelementen. Wir betrachten es als ein Privileg, ihr langfristiger Geschäftspartner zu sein und mit dem Vertrieb ihrer Produkte betraut zu werden.",
-        "Während unsere Spezialität passive Komponenten sind, ist unser wichtigstes Gut Vertrauen.",
-        "Wir bauen eine Wissensbasis auf, auf die Sie sich verlassen können, um Ihre Anwendung zum Leben zu erwecken.",
-        "Wir arbeiten gemeinsam mit jedem unserer Kunden, um ähnliche dauerhafte Beziehungen aufzubauen, und all das beginnt hier."
-      ],
       "gruppen": [
         {
           "titel": "Kondensatoren",
@@ -369,14 +373,27 @@
           ]
         }
       ],
+      "mehr_label": "Mehr über unsere Partnerschaften",
+      "absaetze": [
+        "Zu unseren Geschäftspartnern zählen einige der weltweit führenden Unternehmen in der Entwicklung und Herstellung von passiven elektronischen Bauelementen. Wir betrachten es als ein Privileg, ihr langfristiger Geschäftspartner zu sein und mit dem Vertrieb ihrer Produkte betraut zu werden.",
+        "Während unsere Spezialität passive Komponenten sind, ist unser wichtigstes Gut Vertrauen.",
+        "Wir bauen eine Wissensbasis auf, auf die Sie sich verlassen können, um Ihre Anwendung zum Leben zu erwecken.",
+        "Wir arbeiten gemeinsam mit jedem unserer Kunden, um ähnliche dauerhafte Beziehungen aufzubauen, und all das beginnt hier."
+      ],
       "button": {
         "label": "Produkte ansehen",
         "link": "#/produkte"
-      },
-      "mehr_label": "Mehr über unsere Partnerschaften"
+      }
     },
     {
       "typ": "kompetenzen",
+      "ueberschrift": "Was wir erreicht haben",
+      "text": "Organisches Wachstum ist für uns der Schlüssel – wir lassen uns niemals von Quantität täuschen. Ingenieurs-Erfahrung kombiniert mit der Leistung eines Spezialisten für die Distribution passiver Bauteile ist unser Fundament.",
+      "kicker": "Unsere Kompetenzen",
+      "button": {
+        "label": "Mehr Details",
+        "link": "#/ueber-uns"
+      },
       "bild": "assets/bilder/ueber-uns.jpg",
       "bild_alt": "Michael Beckmann, Geschäftsführer",
       "box": {
@@ -384,9 +401,6 @@
         "text": "Wir verschieben die Grenzen: Beckmann Distribution bietet eine nahtlose Komponentenversorgung.",
         "link": "#/ueber-uns"
       },
-      "kicker": "Unsere Kompetenzen",
-      "ueberschrift": "Was wir erreicht haben",
-      "text": "Organisches Wachstum ist für uns der Schlüssel – wir lassen uns niemals von Quantität täuschen. Ingenieurs-Erfahrung kombiniert mit der Leistung eines Spezialisten für die Distribution passiver Bauteile ist unser Fundament.",
       "zahlen": [
         {
           "wert": "600+",
@@ -396,20 +410,16 @@
           "wert": "30+",
           "label": "Mitarbeitende zu Ihren Diensten"
         }
-      ],
-      "button": {
-        "label": "Mehr Details",
-        "link": "#/ueber-uns"
-      }
+      ]
     },
     {
       "typ": "arbeitsweise",
       "kicker": "So arbeiten wir",
-      "seitenlabel": "Beckmann Elektronik",
       "button": {
         "label": "Sprechen Sie mit uns",
         "link": "#/kontakt"
       },
+      "seitenlabel": "Beckmann Elektronik",
       "eintraege": [
         {
           "kurz": "Menschen zuerst",
@@ -452,16 +462,16 @@
     {
       "typ": "ansprechpartner",
       "kicker": "Ihr direkter Draht zu uns",
-      "name": "Christian Schönwald",
-      "funktion": "Gebietsleiter Norddeutschland",
-      "bild": "assets/bilder/christian-schoenwald.jpg",
-      "telefon": "+49 (0) 8131 3118-43",
-      "email": "christian.schoenwald@beckmann-elektronik.de",
-      "hintergrund": "assets/bilder/bauteile-folie.jpg",
       "button": {
         "label": "Nachricht schreiben",
         "link": "#/kontakt"
-      }
+      },
+      "bild": "assets/bilder/christian-schoenwald.jpg",
+      "name": "Christian Schönwald",
+      "funktion": "Gebietsleiter Norddeutschland",
+      "telefon": "+49 (0) 8131 3118-43",
+      "email": "christian.schoenwald@beckmann-elektronik.de",
+      "hintergrund": "assets/bilder/bauteile-folie.jpg"
     }
   ]
 }

@@ -171,7 +171,7 @@ window.beckmannStory = function (a) {
     ${sz.map((z, i) => `<div class="story-vals${i ? '' : ' on'}" data-i="${i}">${(z.werte || []).map(w =>
       `<div class="val${w.leistung ? ' lv' : ''}"><small>${esc(w.label)}</small><b><span data-von="${n(w.von)}" data-bis="${n(w.bis)}" data-dez="${n(w.nachkomma || 0)}"${w.stufen ? ` data-stufen="${n(w.stufen.join(','))}"` : ''}${w.leistung ? ' data-leistung' : ''}>${de(w.bis, w.nachkomma || 0)}</span> <em>${esc(w.einheit || '')}</em></b></div>`).join('')}</div>`).join('')}
     ${sz.map((z, i) => `<div class="story-cap${i ? '' : ' on'}" data-i="${i}"><h3>${esc(z.ueberschrift || z.titel)}</h3><p>${esc(z.text)}</p>
-      ${(z.bauteile || []).length ? `<div class="chips">${z.bauteile.map(b => `<a href="${EN() ? '#/en/produkte' : '#/produkte'}">${esc(b)}</a>`).join('')}</div>` : ''}</div>`).join('')}
+      ${(z.bauteile || []).length ? `<div class="chips">${(z.bauteile || []).map(b => `<a href="${EN() ? '#/en/produkte' : '#/produkte'}">${esc(b)}</a>`).join('')}</div>` : ''}</div>`).join('')}
     <div class="story-ctrl"><button type="button" data-prev aria-label="${EN() ? 'Previous step' : 'Vorheriger Schritt'}">‹</button><button type="button" data-play aria-label="Pause">❚❚</button><button type="button" data-next aria-label="${EN() ? 'Next step' : 'Nächster Schritt'}">›</button>
       ${a.hinweis_werte ? `<span class="story-note">${esc(a.hinweis_werte)}</span>` : ''}</div>
   </div>`;

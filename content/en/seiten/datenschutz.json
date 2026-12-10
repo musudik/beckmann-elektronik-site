@@ -4,8 +4,8 @@
   "abschnitte": [
     {
       "typ": "rechtstext",
-      "ueberschrift": "Privacy policy",
       "_hinweis": "IMPORTANT: Text taken unchanged from the old website (as of 12 Oct 2021). It names Borlabs Cookie, Matomo, Google Maps, Sendinblue and the old server. Have it adapted to the new website (hosting, form service, newsletter service) before going live. This English version is a courtesy translation; only the German version is legally binding.",
+      "ueberschrift": "Privacy policy",
       "absaetze": [
         "We are pleased that you are visiting our website and thank you for your interest. Below we inform you about how we handle your personal data when you use our website.",
         "According to Art. 4 no. 1 GDPR, personal data is any information relating to an identified or identifiable natural person. A natural person is considered identifiable if they can be identified directly or indirectly. Further information on this can be found, among other places, in Art. 4 no. 1 GDPR.",

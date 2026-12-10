@@ -172,7 +172,7 @@ const R = {
         <button type="submit" aria-label="${esc(a.suche.button || t('suchen'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div></form>` : ''}
       <div class="btns">${(a.buttons || []).map((b, i) => btn(b, i ? 'ghost' : '')).join('')}</div></div>
       <div class="fig">${story(a)}</div></div>
-      ${(a.kennzahlen || []).length ? `<div class="wrap"><ul class="hero-stats">${a.kennzahlen.map((k, i) =>
+      ${(a.kennzahlen || []).length ? `<div class="wrap"><ul class="hero-stats">${(a.kennzahlen || []).map((k, i) =>
         `<li style="--i:${i}"><b data-count>${esc(k.wert)}</b><small>${esc(k.label)}</small></li>`).join('')}</ul></div>` : ''}
     </section>`;
   },
@@ -180,18 +180,18 @@ const R = {
     return `<section class="pagehead"><div class="wrap"><h1>${esc(a.ueberschrift)}</h1>${a.text ? `<p>${esc(a.text)}</p>` : ''}${a.button ? `<div class="btns">${btn(a.button, 'ghost')}</div>` : ''}</div></section>`;
   },
   teaser(a) {
-    return `<section class="band alt"><div class="wrap"><div class="grid teaser">${a.eintraege.map(e =>
+    return `<section class="band alt"><div class="wrap"><div class="grid teaser">${(a.eintraege || []).map(e =>
       `<a class="card" href="${href(e.link)}"><h3>${esc(e.titel)}</h3><p class="muted">${esc(e.text)}</p><span class="arrow">Mehr →</span></a>`).join('')}</div></div></section>`;
   },
   kategorien(a) {
     const gsym = (g) => (GRUPPEN_SYM.find(([re]) => re.test(g.titel)) || [0, 'cap'])[1];
     return `<section class="band pf" id="produkte"><div class="wrap">
       <div class="sec-head center">${a.kicker ? `<p class="kick">${esc(a.kicker)}</p>` : ''}<h2>${esc(a.ueberschrift)}</h2>${a.einleitung ? `<p class="lead">${esc(a.einleitung)}</p>` : ''}</div>
-      <div class="pf-acc">${a.gruppen.map((g, gi) => `<details class="pf-grp"${gi ? '' : ' open'}>
+      <div class="pf-acc">${(a.gruppen || []).map((g, gi) => `<details class="pf-grp"${gi ? '' : ' open'}>
         <summary><span class="pf-ic sym-${gsym(g)}">${symbol(g.titel, GRUPPEN_SYM)}</span><span class="pf-t">${esc(g.titel)}</span>
           <span class="pf-n">${g.eintraege.length} ${esc(t('kategorien'))}</span><span class="pf-pm" aria-hidden="true"></span></summary>
         <div class="pf-body">${g.bild ? `<div class="pf-photo">${img(g.bild, g.titel)}</div>` : ''}
-          <ul class="pf-tiles">${g.eintraege.map(e => `<li><span class="ic">${symbol(e, SYM_REGELN, gsym(g))}</span><span class="t">${esc(e)}</span></li>`).join('')}</ul></div>
+          <ul class="pf-tiles">${(g.eintraege || []).map(e => `<li><span class="ic">${symbol(e, SYM_REGELN, gsym(g))}</span><span class="t">${esc(e)}</span></li>`).join('')}</ul></div>
       </details>`).join('')}</div>
       <div class="pf-foot">${(a.absaetze || []).length ? `<details class="pf-more"><summary>${esc(a.mehr_label || 'Mehr')}</summary><div class="cols">${absaetze(a.absaetze)}</div></details>` : '<span></span>'}
         ${a.button ? btn(a.button) : ''}</div>
@@ -210,9 +210,9 @@ const R = {
   },
   mehrwert(a) {
     return `<section class="band light mw"><div class="wrap"><div class="sec-head"><p class="kick">${esc(a.kicker)}</p><h2>${esc(a.ueberschrift)}</h2></div>
-      <div class="mw-grid">${a.karten.map((k, i) => `<article class="mw-card reveal" style="--i:${i}">
+      <div class="mw-grid">${(a.karten || []).map((k, i) => `<article class="mw-card reveal" style="--i:${i}">
         <div class="illu">${illu(k.illustration)}</div>
-        <h3>${esc(k.titel)}</h3><ul>${k.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+        <h3>${esc(k.titel)}</h3><ul>${(k.punkte || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
         ${k.link ? `<a class="arrow" href="${href(k.link.link)}">${esc(k.link.label)} →</a>` : ''}</article>`).join('')}</div></div></section>`;
   },
   kompetenzen(a) {
@@ -225,11 +225,11 @@ const R = {
   },
   arbeitsweise(a) {
     return `<section class="band aw"><div class="wrap aw-grid" data-aw>${a.seitenlabel ? `<span class="aw-side" aria-hidden="true">${esc(a.seitenlabel)}</span>` : ''}
-      <div class="aw-main"><p class="kick">${esc(a.kicker)}</p>${a.eintraege.map((e, i) => `<div class="aw-panel"${i ? ' hidden' : ''}>
+      <div class="aw-main"><p class="kick">${esc(a.kicker)}</p>${(a.eintraege || []).map((e, i) => `<div class="aw-panel"${i ? ' hidden' : ''}>
         <div class="aw-no">${String(i + 1).padStart(2, '0')}<i>.</i></div><h2>${esc(e.titel)}</h2><p>${esc(e.text)}</p></div>`).join('')}
         ${a.button ? `<div class="btns">${btn(a.button)}</div>` : ''}</div>
       <nav class="aw-nav" aria-label="${esc(a.kicker)}"><button class="aw-up" type="button" aria-label="${esc(t('schritt_zurueck'))}">︿</button>
-        <ol>${a.eintraege.map((e, i) => `<li><button type="button" data-i="${i}"${i ? '' : ' aria-current="step"'}><span>${String(i + 1).padStart(2, '0')} · ${esc(e.kurz || e.titel)}</span><i></i></button></li>`).join('')}</ol>
+        <ol>${(a.eintraege || []).map((e, i) => `<li><button type="button" data-i="${i}"${i ? '' : ' aria-current="step"'}><span>${String(i + 1).padStart(2, '0')} · ${esc(e.kurz || e.titel)}</span><i></i></button></li>`).join('')}</ol>
         <button class="aw-down" type="button" aria-label="${esc(t('schritt_vor'))}">﹀</button></nav>
     </div></section>`;
   },
@@ -242,13 +242,13 @@ const R = {
         ${a.button ? btn(a.button) : ''}</div></div></div></section>`;
   },
   schritte(a) {
-    return `<section class="band alt"><div class="wrap"><h2>${esc(a.ueberschrift)}</h2><div class="steps">${a.eintraege.map((e, i) =>
+    return `<section class="band alt"><div class="wrap"><h2>${esc(a.ueberschrift)}</h2><div class="steps">${(a.eintraege || []).map((e, i) =>
       `<div class="step"><span class="n">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(e.titel)}</h3><p>${esc(e.text)}</p>${a.link ? `<a class="arrow" href="${href(a.link.link)}">${esc(a.link.label)} →</a>` : ''}</div></div>`).join('')}</div></div></section>`;
   },
   zahlen(a) {
     return `<section class="band dark"><div class="wrap split">
       <div>${a.kicker ? `<div class="kicker">${esc(a.kicker)}</div>` : ''}<h2>${esc(a.ueberschrift)}</h2>${a.unterzeile ? `<h3>${esc(a.unterzeile)}</h3>` : ''}<div class="muted">${absaetze(a.absaetze)}</div>${a.button ? btn(a.button, 'ghost') : ''}</div>
-      <div class="stats">${a.eintraege.map(e => `<div class="stat"><b data-count>${esc(e.wert)}</b><span>${esc(e.label)}</span></div>`).join('')}</div>
+      <div class="stats">${(a.eintraege || []).map(e => `<div class="stat"><b data-count>${esc(e.wert)}</b><span>${esc(e.label)}</span></div>`).join('')}</div>
     </div></section>`;
   },
   baustein(a) {
@@ -258,7 +258,7 @@ const R = {
   hersteller(a) {
     return `<section class="band"><div class="wrap">
       <div class="split" style="margin-bottom:28px"><h2>${esc(a.ueberschrift)}</h2><div><p>${esc(a.text)}</p>${btn(a.button)}</div></div>
-      <div class="mfr">${a.eintraege.map(e => `<article class="card">
+      <div class="mfr">${(a.eintraege || []).map(e => `<article class="card">
         <div class="logo">${e.logo ? `<img src="${esc(src(e.logo))}" alt="${esc(e.name)}" data-ph="${esc(e.name)}" loading="lazy">` : `<div class="ph">${esc(e.name)}</div>`}</div>
         <h3>${herstellerLink(e) ? `<a href="${esc(herstellerLink(e))}">${esc(e.name)}</a>` : esc(e.name)}</h3>${e.schwerpunkt ? `<p class="muted" style="margin:0">${esc(e.schwerpunkt)}</p>` : ''}
         <ul class="ticks">${(e.punkte || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
@@ -271,7 +271,7 @@ const R = {
     const gruppen = [...new Set(d.eintraege.map(e => e.gruppe))];
     return `<section class="band alt"><div class="wrap" data-pw>${a.ueberschrift ? `<h2>${esc(a.ueberschrift)}</h2>` : ''}
       <div class="filters"><button class="chip" aria-pressed="true" data-g="">${esc(t('alle'))}</button>${gruppen.map(g => `<button class="chip" aria-pressed="false" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>
-      <div class="acc">${d.eintraege.map(e => `<details data-g="${esc(e.gruppe)}"><summary>${esc(e.titel)}<span class="grp">${esc(e.gruppe)}</span></summary><div class="body">${absaetze(e.absaetze)}<a class="arrow" href="${href('#/kontakt?thema=' + encodeURIComponent(e.titel))}">${esc(t('beratung'))} →</a></div></details>`).join('')}</div>
+      <div class="acc">${(d.eintraege || []).map(e => `<details data-g="${esc(e.gruppe)}"><summary>${esc(e.titel)}<span class="grp">${esc(e.gruppe)}</span></summary><div class="body">${absaetze(e.absaetze)}<a class="arrow" href="${href('#/kontakt?thema=' + encodeURIComponent(e.titel))}">${esc(t('beratung'))} →</a></div></details>`).join('')}</div>
     </div></section>`;
   },
   katalog(a) {
@@ -291,13 +291,13 @@ const R = {
     </div></section>`;
   },
   'bild-text'(a) {
-    return `<section class="band"><div class="wrap rows">${a.eintraege.map(e => `<div class="row">
+    return `<section class="band"><div class="wrap rows">${(a.eintraege || []).map(e => `<div class="row">
       <div class="media">${img(e.bild, e.titel)}</div>
-      <div><h2>${esc(e.titel)}</h2><p>${esc(e.text)}</p>${e.punkte?.length ? `<ul class="ticks">${e.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div></div>`).join('')}</div></section>`;
+      <div><h2>${esc(e.titel)}</h2><p>${esc(e.text)}</p>${e.punkte?.length ? `<ul class="ticks">${(e.punkte || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div></div>`).join('')}</div></section>`;
   },
   karten(a) {
-    return `<section class="band alt"><div class="wrap">${a.kicker ? `<h2>${esc(a.kicker)}</h2>` : ''}<div class="grid">${a.eintraege.map(e =>
-      `<div class="card"><h3>${esc(e.titel)}</h3>${absaetze(e.absaetze)}${e.punkte?.length ? `<ul class="ticks">${e.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>
+    return `<section class="band alt"><div class="wrap">${a.kicker ? `<h2>${esc(a.kicker)}</h2>` : ''}<div class="grid">${(a.eintraege || []).map(e =>
+      `<div class="card"><h3>${esc(e.titel)}</h3>${absaetze(e.absaetze)}${e.punkte?.length ? `<ul class="ticks">${(e.punkte || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>
       ${a.button ? `<div style="margin-top:22px">${btn(a.button)}</div>` : ''}</div></section>`;
   },
   text(a) {
@@ -306,16 +306,16 @@ const R = {
       ${a.bild ? `<div class="media">${img(a.bild, a.bild_alt || '')}</div>` : ''}</div></section>`;
   },
   fakten(a) {
-    return `<section class="band alt"><div class="wrap"><h2>${esc(a.ueberschrift)}</h2><div class="grid">${a.eintraege.map(e =>
+    return `<section class="band alt"><div class="wrap"><h2>${esc(a.ueberschrift)}</h2><div class="grid">${(a.eintraege || []).map(e =>
       `<div class="card"><h3>${esc(e.titel)}</h3><p class="muted">${esc(e.text)}</p></div>`).join('')}</div></div></section>`;
   },
   zeitleiste(a) {
-    return `<section class="band"><div class="wrap"><h2>${esc(a.ueberschrift)}</h2><div class="tl">${a.eintraege.map(e =>
+    return `<section class="band"><div class="wrap"><h2>${esc(a.ueberschrift)}</h2><div class="tl">${(a.eintraege || []).map(e =>
       `<div><b>${esc(e.jahr)}</b><h4>${esc(e.titel)}</h4>${e.text ? `<p class="muted">${esc(e.text)}</p>` : ''}</div>`).join('')}</div></div></section>`;
   },
   personen(a) {
     return `<section class="band"><div class="wrap"><h2>${esc(a.ueberschrift)}</h2>${a.text ? `<p class="muted">${esc(a.text)}</p>` : ''}
-      <div class="people">${a.eintraege.map(p => `<div class="person">${img(p.bild, p.name)}
+      <div class="people">${(a.eintraege || []).map(p => `<div class="person">${img(p.bild, p.name)}
         ${p.region ? `<div class="region">${esc(p.region)}</div>` : ''}<h3>${esc(p.name)}</h3>${p.rolle ? `<p class="muted">${esc(p.rolle)}</p>` : ''}
         ${p.telefon ? `<p>${esc(t('telefon'))}: <a href="tel:${esc(p.telefon.replace(/[^\d+]/g, '').replace('+490', '+49'))}">${esc(p.telefon)}</a></p>` : ''}
         ${p.email ? `<p><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></p>` : ''}
@@ -331,12 +331,12 @@ const R = {
   },
   jobs(a) {
     const j = loadL('content/jobs.json');
-    return `<section class="band"><div class="wrap"><h2>${esc(a.ueberschrift)}</h2><div class="grid">${j.eintraege.map(e =>
+    return `<section class="band"><div class="wrap"><h2>${esc(a.ueberschrift)}</h2><div class="grid">${(j.eintraege || []).map(e =>
       `<a class="card" href="${esc(jobUrl(e.slug))}"><h3>${esc(e.titel)}</h3><p class="muted">${esc(e.einleitung.slice(0, 140))} …</p><span class="arrow">${esc(t('mehr_lesen'))} →</span></a>`).join('')}</div></div></section>`;
   },
   'blog-liste'() {
     const b = loadL('content/blog.json');
-    return `<section class="band"><div class="wrap"><div class="posts">${b.eintraege.map(postCard).join('')}</div></div></section>`;
+    return `<section class="band"><div class="wrap"><div class="posts">${(b.eintraege || []).map(postCard).join('')}</div></div></section>`;
   },
   'blog-vorschau'(a) {
     const b = loadL('content/blog.json'), tr = a.titel_uebersetzt || {};
@@ -359,7 +359,7 @@ function formular(s, vor = '') {
   const field = (x) => {
     const req = x.pflicht ? ' required' : '', star = x.pflicht ? '*' : '', id = 'f-' + x.name;
     if (x.typ === 'text') return `<label class="full" for="${id}">${esc(x.label)}${star}<textarea id="${id}" name="${esc(x.name)}"${req}>${esc(vor)}</textarea></label>`;
-    if (x.typ === 'auswahl') return `<label for="${id}">${esc(x.label)}${star}<select id="${id}" name="${esc(x.name)}"${req}>${x.optionen.map(o => `<option>${esc(o)}</option>`).join('')}</select></label>`;
+    if (x.typ === 'auswahl') return `<label for="${id}">${esc(x.label)}${star}<select id="${id}" name="${esc(x.name)}"${req}>${(x.optionen || []).map(o => `<option>${esc(o)}</option>`).join('')}</select></label>`;
     return `<label for="${id}">${esc(x.label)}${star}<input id="${id}" name="${esc(x.name)}" type="${esc(x.typ || 'text')}"${req}></label>`;
   };
   return `<h3>${esc(A.titel)}</h3><form class="form" id="anfrage" novalidate data-endpoint="${esc(F.endpoint || '')}" data-danke="${esc(A.danke)}" data-fehler="${esc(A.fehler)}"
@@ -390,8 +390,8 @@ const BODY = {
     const j = loadL('content/jobs.json'), e = j.eintraege.find(x => x.slug === p.slug), g = j.gemeinsam, s = site();
     return `<section class="pagehead"><div class="wrap"><p>${esc(t('karriere_kicker'))}</p><h1>${esc(e.titel)}</h1></div></section>
       <section class="band"><div class="wrap"><p class="prose">${esc(e.einleitung)}</p>
-      <div class="job-lists">${e.listen.map(l => `<div class="card"><h3>${esc(l.titel)}</h3><ul class="ticks">${l.punkte.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
-      <h3>${esc(g.wir_bieten_titel)}</h3><div class="benefits">${g.wir_bieten.map(b => `<span>${esc(b)}</span>`).join('')}</div>
+      <div class="job-lists">${(e.listen || []).map(l => `<div class="card"><h3>${esc(l.titel)}</h3><ul class="ticks">${(l.punkte || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+      <h3>${esc(g.wir_bieten_titel)}</h3><div class="benefits">${(g.wir_bieten || []).map(b => `<span>${esc(b)}</span>`).join('')}</div>
       <div class="card"><h3>${esc(t('bewerben'))}</h3><p>${esc(g.bewerben_text)}</p><p>${linkify(g.bewerben_kontakt)}</p>
       <a class="btn" href="mailto:${esc(s.firma.karriere_email)}?subject=${encodeURIComponent(t('bewerbung') + e.titel)}">${esc(t('jetzt_bewerben'))}</a></div>
       <p style="margin-top:28px"><a class="arrow" href="${href('#/karriere')}">← ${esc(t('alle_stellen'))}</a></p></div></section>`;
@@ -421,7 +421,7 @@ const BODY = {
       <section class="band"><div class="wrap"><div class="split">
         <div class="card" style="display:flex;flex-direction:column;gap:12px;align-self:start">
           <div class="logo">${e.logo ? `<img src="${esc(src(e.logo))}" alt="${esc(name)}" data-ph="${esc(name)}">` : `<div class="ph">${esc(name)}</div>`}</div>
-          ${(e.punkte || []).length ? `<h3 style="margin:0">${esc(t('schwerpunkte'))}</h3><ul class="ticks">${e.punkte.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+          ${(e.punkte || []).length ? `<h3 style="margin:0">${esc(t('schwerpunkte'))}</h3><ul class="ticks">${(e.punkte || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
           <dl class="kv"><dt>${esc(t('industrie'))}</dt><dd>${esc(e.industrie || '–')}</dd><dt>${esc(t('applikation'))}</dt><dd>${esc(e.applikation || '–')}</dd></dl>
         </div>
         <article class="prose"><h2>${esc(t('ueber').replace('{x}', name))}</h2>${absaetze(e.text || [])}</article>
@@ -441,7 +441,7 @@ const BODY = {
 /* ---------- Kopf & Fuß ---------- */
 function header(s, p) {
   const f = s.firma;
-  const nav = s.navigation.map(n => {
+  const nav = (s.navigation || []).map(n => {
     const pf = n.link.slice(1), on = pf === p.bereich;
     return `<a href="${href(n.link)}"${n.hervorgehoben ? ' class="nav-cta"' : ''}${on ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`;
   }).join('');

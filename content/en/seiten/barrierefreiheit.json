@@ -4,8 +4,8 @@
   "abschnitte": [
     {
       "typ": "rechtstext",
-      "ueberschrift": "Accessibility statement",
       "_hinweis": "This statement describes the old WordPress site (OneTap toolbar, reCAPTCHA). Please review and adapt it after the move.",
+      "ueberschrift": "Accessibility statement",
       "absaetze": [
         "Beckmann Elektronik GmbH endeavours to make its website accessible in accordance with the national legislation implementing Directive (EU) 2016/2102 of the European Parliament and of the Council. This accessibility statement applies to the website beckmann-elektronik.de.",
         "## Compliance status",

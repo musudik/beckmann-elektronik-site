@@ -2,7 +2,13 @@
   "titel": "Blog",
   "beschreibung": "Blog von Beckmann Elektronik: Fachartikel zu passiven Bauelementen, Lieferketten, Markttrends und Nachwuchs in der Elektrotechnik.",
   "abschnitte": [
-    { "typ": "seitenkopf", "ueberschrift": "Blog Publikationen", "text": "Immer im Dialog mit unseren Kunden." },
-    { "typ": "blog-liste" }
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Blog Publikationen",
+      "text": "Immer im Dialog mit unseren Kunden."
+    },
+    {
+      "typ": "blog-liste"
+    }
   ]
 }

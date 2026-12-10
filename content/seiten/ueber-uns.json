@@ -19,6 +19,10 @@
     {
       "typ": "text",
       "ueberschrift": "Unser Service? Ein Zustand der Fluidität.",
+      "button": {
+        "label": "Kontakt",
+        "link": "#/kontakt"
+      },
       "absaetze": [
         "Der Markt für elektronische Bauelemente ist ein dynamisches Umfeld, in dem die Entwicklungszyklen immer kürzer werden, Produktinnovationen regelmäßig stattfinden und täglich neue individuelle Kundenanforderungen und Logistikkonzepte auftauchen.",
         "Um mit diesen ständig wechselnden Gezeiten Schritt zu halten, müssen wir selbst fluide werden. Beckmann ist in jeden Prozess entlang des Weges involviert, um sowohl den Zugang zum Markt als auch die sich ändernden Bedürfnisse der Branche und unserer individuellen Kunden zu gewährleisten. Indem wir uns an Veränderungen anpassen, sobald sie entstehen, helfen wir, die Industrie voranzubringen.",
@@ -28,42 +32,98 @@
         "- Versorgung verschiedenster Industrien"
       ],
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/6-scaled.jpg",
-      "bild_alt": "Beckmann Elektronik",
-      "button": { "label": "Kontakt", "link": "#/kontakt" }
+      "bild_alt": "Beckmann Elektronik"
     },
     {
       "typ": "fakten",
       "ueberschrift": "Unternehmensübersicht",
       "eintraege": [
-        { "titel": "1979 gegründet", "text": "Beckmann Elektronik wurde 1979 gegründet, und wir entwickeln uns bis heute weiter." },
-        { "titel": "+16 Vertragshersteller", "text": "Unsere Vertragshersteller gehören zu den Weltmarktführern in ihrem Bereich. Sie sind unsere zuverlässigen Partner." },
-        { "titel": "Logistikspezialist", "text": "Unsere adaptive Logistik reagiert auf die individuellen Anforderungen unserer Geschäftspartner (Kanban, EDI, Konsignationslager, VPE-Unikats-Codelabel, Sammelrechnungen/Lieferungen,...)" },
-        { "titel": "30+ Mitarbeiter", "text": "Unser Personal besteht aus Spezialisten auf ihrem Gebiet, die sich ständig weiterbilden und ihr Wissen erweitern." },
-        { "titel": "42+ Jahre technische Expertise", "text": "Wir stehen für jahrzehntelange und tiefgreifende Erfahrung mit Produkten und deren Anwendungen." },
-        { "titel": "20+ Betreute Industrien", "text": "Wir bedienen kontinuierlich Kunden aus einer Vielzahl von Branchen. Die Innovation neuer Lösungen für ihre einzigartigen Bedürfnisse hilft, unser Wissen zu stärken - sodass wir jetzt stärker sind als je zuvor." }
+        {
+          "titel": "1979 gegründet",
+          "text": "Beckmann Elektronik wurde 1979 gegründet, und wir entwickeln uns bis heute weiter."
+        },
+        {
+          "titel": "+16 Vertragshersteller",
+          "text": "Unsere Vertragshersteller gehören zu den Weltmarktführern in ihrem Bereich. Sie sind unsere zuverlässigen Partner."
+        },
+        {
+          "titel": "Logistikspezialist",
+          "text": "Unsere adaptive Logistik reagiert auf die individuellen Anforderungen unserer Geschäftspartner (Kanban, EDI, Konsignationslager, VPE-Unikats-Codelabel, Sammelrechnungen/Lieferungen,...)"
+        },
+        {
+          "titel": "30+ Mitarbeiter",
+          "text": "Unser Personal besteht aus Spezialisten auf ihrem Gebiet, die sich ständig weiterbilden und ihr Wissen erweitern."
+        },
+        {
+          "titel": "42+ Jahre technische Expertise",
+          "text": "Wir stehen für jahrzehntelange und tiefgreifende Erfahrung mit Produkten und deren Anwendungen."
+        },
+        {
+          "titel": "20+ Betreute Industrien",
+          "text": "Wir bedienen kontinuierlich Kunden aus einer Vielzahl von Branchen. Die Innovation neuer Lösungen für ihre einzigartigen Bedürfnisse hilft, unser Wissen zu stärken - sodass wir jetzt stärker sind als je zuvor."
+        }
       ]
     },
     {
       "typ": "zeitleiste",
-      "ueberschrift": "Beckmann Elektronik",
       "_hinweis": "Auf der alten Website standen hier nur Platzhaltertexte (Lorem ipsum). Bitte echte Texte in 'text' eintragen; leere Texte werden nicht angezeigt.",
+      "ueberschrift": "Beckmann Elektronik",
       "eintraege": [
-        { "jahr": "1979", "titel": "Start", "text": "" },
-        { "jahr": "1992", "titel": "Rebirth", "text": "" },
-        { "jahr": "1999", "titel": "First deliveries", "text": "" },
-        { "jahr": "2002", "titel": "Production", "text": "" },
-        { "jahr": "2005", "titel": "Suppliers", "text": "" }
+        {
+          "jahr": "1979",
+          "titel": "Start"
+        },
+        {
+          "jahr": "1992",
+          "titel": "Rebirth"
+        },
+        {
+          "jahr": "1999",
+          "titel": "First deliveries"
+        },
+        {
+          "jahr": "2002",
+          "titel": "Production"
+        },
+        {
+          "jahr": "2005",
+          "titel": "Suppliers"
+        }
       ]
     },
     {
       "typ": "personen",
       "ueberschrift": "Team Beckmann Elektronik",
       "eintraege": [
-        { "name": "Michael Beckmann", "rolle": "Geschäftsführer", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04169-683x1024-1.jpg", "video": "https://www.youtube.com/watch?v=eaOtndqEP5c" },
-        { "name": "Martin Wagner", "rolle": "Leiter Technischer Vertrieb & Prokurist", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04503-683x1024-1.jpg", "video": "https://www.youtube.com/watch?v=437nM4N0m40" },
-        { "name": "Matthias Kleinheinz", "rolle": "Leiter Einkauf", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/S-681x1024-1.jpg", "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoMatthiasKlenheinz.mp4" },
-        { "name": "Dimitri Bleile", "rolle": "Gebietsleiter", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg", "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoDimitriBleile.mp4" },
-        { "name": "Vertriebsinnendienst", "rolle": "", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2020/02/VideoInsideSales.jpg", "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoInsideSales1.mp4" }
+        {
+          "name": "Michael Beckmann",
+          "rolle": "Geschäftsführer",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04169-683x1024-1.jpg",
+          "video": "https://www.youtube.com/watch?v=eaOtndqEP5c"
+        },
+        {
+          "name": "Martin Wagner",
+          "rolle": "Leiter Technischer Vertrieb & Prokurist",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04503-683x1024-1.jpg",
+          "video": "https://www.youtube.com/watch?v=437nM4N0m40"
+        },
+        {
+          "name": "Matthias Kleinheinz",
+          "rolle": "Leiter Einkauf",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/S-681x1024-1.jpg",
+          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoMatthiasKlenheinz.mp4"
+        },
+        {
+          "name": "Dimitri Bleile",
+          "rolle": "Gebietsleiter",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg",
+          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoDimitriBleile.mp4"
+        },
+        {
+          "name": "Vertriebsinnendienst",
+          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2020/02/VideoInsideSales.jpg",
+          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoInsideSales1.mp4"
+        }
       ]
     }
   ]

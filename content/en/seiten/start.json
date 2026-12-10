@@ -43,6 +43,7 @@
         }
       ],
       "hinweis_werte": "Example values for illustration",
+      "leistung_label": "Power on its way",
       "szenen": [
         {
           "typ": "kraftwerk",
@@ -62,13 +63,15 @@
               "label": "Voltage",
               "von": 21000,
               "bis": 380000,
-              "einheit": "V"
+              "einheit": "V",
+              "leistung": false
             },
             {
               "label": "Frequency",
               "von": 50,
               "bis": 50,
-              "einheit": "Hz"
+              "einheit": "Hz",
+              "leistung": false
             },
             {
               "label": "Fed in",
@@ -99,20 +102,22 @@
               "label": "Voltage",
               "von": 380000,
               "bis": 230,
+              "einheit": "V",
+              "leistung": false,
               "stufen": [
                 380000,
                 110000,
                 20000,
                 230
-              ],
-              "einheit": "V"
+              ]
             },
             {
               "label": "Loss",
               "von": 0,
               "bis": 5,
               "einheit": "W",
-              "nachkomma": 1
+              "nachkomma": 1,
+              "leistung": false
             },
             {
               "label": "Arrives",
@@ -143,14 +148,16 @@
               "label": "Voltage",
               "von": 230,
               "bis": 230,
-              "einheit": "V"
+              "einheit": "V",
+              "leistung": false
             },
             {
               "label": "Current",
               "von": 0,
               "bis": 0.41,
               "einheit": "A",
-              "nachkomma": 2
+              "nachkomma": 2,
+              "leistung": false
             },
             {
               "label": "At the socket",
@@ -180,14 +187,16 @@
               "label": "TV",
               "von": 0,
               "bis": 88,
-              "einheit": "W"
+              "einheit": "W",
+              "leistung": false
             },
             {
               "label": "Radio",
               "von": 0,
               "bis": 6.5,
               "einheit": "W",
-              "nachkomma": 1
+              "nachkomma": 1,
+              "leistung": false
             },
             {
               "label": "Total",
@@ -219,14 +228,16 @@
               "label": "Efficiency",
               "von": 0,
               "bis": 88,
-              "einheit": "%"
+              "einheit": "%",
+              "leistung": false
             },
             {
               "label": "Heat",
               "von": 0,
               "bis": 11.3,
               "einheit": "W",
-              "nachkomma": 1
+              "nachkomma": 1,
+              "leistung": false
             },
             {
               "label": "Used in the device",
@@ -238,24 +249,23 @@
             }
           ]
         }
-      ],
-      "leistung_label": "Power on its way"
+      ]
     },
     {
       "typ": "logoband",
+      "_hinweis": "Die Logos kommen automatisch aus content/seiten/hersteller.json (Feld logo).",
       "kicker": "Our franchise partners",
       "link": {
         "label": "All manufacturers",
         "link": "#/hersteller"
       },
       "pause": "Pause",
-      "weiter": "Play",
-      "_hinweis": "Die Logos kommen automatisch aus content/seiten/hersteller.json (Feld logo)."
+      "weiter": "Play"
     },
     {
       "typ": "mehrwert",
-      "kicker": "Your added value",
       "ueberschrift": "More than delivering components",
+      "kicker": "Your added value",
       "karten": [
         {
           "illustration": "markt",
@@ -315,15 +325,9 @@
     },
     {
       "typ": "kategorien",
-      "kicker": "Product portfolio",
       "ueberschrift": "Electronic components – your specialist for passive electronic components",
+      "kicker": "Product portfolio",
       "einleitung": "We actively supply our suppliers with trust and invest a lot of time in building knowledge for the benefit of our customers.",
-      "absaetze": [
-        "Our business partners include some of the world's leading companies in the development and manufacture of passive electronic components. We consider it a privilege to be their long-term business partner and to be entrusted with the distribution of their products.",
-        "While our specialty is passive components, our main supply is trust.",
-        "We build a knowledge base you can rely on to bring your application to life.",
-        "We work together with each of our customers to build similar lasting relationships, and it all starts here."
-      ],
       "gruppen": [
         {
           "titel": "Capacitors",
@@ -369,14 +373,27 @@
           ]
         }
       ],
+      "mehr_label": "More about our partnerships",
+      "absaetze": [
+        "Our business partners include some of the world's leading companies in the development and manufacture of passive electronic components. We consider it a privilege to be their long-term business partner and to be entrusted with the distribution of their products.",
+        "While our specialty is passive components, our main supply is trust.",
+        "We build a knowledge base you can rely on to bring your application to life.",
+        "We work together with each of our customers to build similar lasting relationships, and it all starts here."
+      ],
       "button": {
         "label": "View products",
         "link": "#/produkte"
-      },
-      "mehr_label": "More about our partnerships"
+      }
     },
     {
       "typ": "kompetenzen",
+      "ueberschrift": "What we have achieved",
+      "text": "Organic growth is key for us – we never let ourselves be fooled by quantity. Engineering experience combined with the strength of a specialist in passive component distribution is our foundation.",
+      "kicker": "Our competences",
+      "button": {
+        "label": "More details",
+        "link": "#/ueber-uns"
+      },
       "bild": "assets/bilder/ueber-uns.jpg",
       "bild_alt": "Michael Beckmann, Managing Director",
       "box": {
@@ -384,9 +401,6 @@
         "text": "We push the boundaries: Beckmann Distribution offers a seamless component supply.",
         "link": "#/ueber-uns"
       },
-      "kicker": "Our competences",
-      "ueberschrift": "What we have achieved",
-      "text": "Organic growth is key for us – we never let ourselves be fooled by quantity. Engineering experience combined with the strength of a specialist in passive component distribution is our foundation.",
       "zahlen": [
         {
           "wert": "600+",
@@ -396,20 +410,16 @@
           "wert": "30+",
           "label": "Employees at your service"
         }
-      ],
-      "button": {
-        "label": "More details",
-        "link": "#/ueber-uns"
-      }
+      ]
     },
     {
       "typ": "arbeitsweise",
       "kicker": "How we work",
-      "seitenlabel": "Beckmann Elektronik",
       "button": {
         "label": "Talk to us",
         "link": "#/kontakt"
       },
+      "seitenlabel": "Beckmann Elektronik",
       "eintraege": [
         {
           "kurz": "People first",
@@ -446,9 +456,9 @@
     {
       "typ": "blog-vorschau",
       "ueberschrift": "Publications",
+      "_hinweis": "Articles exist in German only; titel_uebersetzt shows English titles on this page.",
       "anzahl": 3,
       "link_label": "All articles",
-      "_hinweis": "Articles exist in German only; titel_uebersetzt shows English titles on this page.",
       "titel_uebersetzt": {
         "was-bietet-die-elektrotechnik-jungen-nachwuchskraeften": "What does electrical engineering offer young talent?",
         "polymer-hybrid-kondensatoren-hxf-von-nippon-chemi-con-ncc-das-beste-aus-zwei-kondensator-welten": "HXF polymer hybrid capacitors from Nippon Chemi-Con – the best of two capacitor worlds",
@@ -458,16 +468,16 @@
     {
       "typ": "ansprechpartner",
       "kicker": "Your direct line to us",
-      "name": "Christian Schönwald",
-      "funktion": "Area Sales Manager Northern Germany",
-      "bild": "assets/bilder/christian-schoenwald.jpg",
-      "telefon": "+49 (0) 8131 3118-43",
-      "email": "christian.schoenwald@beckmann-elektronik.de",
-      "hintergrund": "assets/bilder/bauteile-folie.jpg",
       "button": {
         "label": "Write a message",
         "link": "#/kontakt"
-      }
+      },
+      "bild": "assets/bilder/christian-schoenwald.jpg",
+      "name": "Christian Schönwald",
+      "funktion": "Area Sales Manager Northern Germany",
+      "telefon": "+49 (0) 8131 3118-43",
+      "email": "christian.schoenwald@beckmann-elektronik.de",
+      "hintergrund": "assets/bilder/bauteile-folie.jpg"
     }
   ]
 }

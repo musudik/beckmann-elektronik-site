@@ -22,7 +22,30 @@ Aus den JSON-Dateien baut **Eleventy** fertige HTML-Seiten mit echten Adressen (
 | `assets/` | Design (`style.css`), Browser-Helfer (`site.js`), Animationen (`motion.js`, `story.js`), Illustrationen (`illus.js`, werden beim Bauen eingesetzt) und die Schrift Source Sans 3 (lokal, ohne Google-Server). Normalerweise nicht anfassen. |
 | `assets/bilder/`, `assets/hersteller/`, `assets/dokumente/` | Fotos, Hersteller-Logos und PDFs (Line Card, ISO-Zertifikat), aus dem OneDrive-Ordner übernommen und verkleinert |
 | `tools/katalog_export.py` | Holt den kompletten Katalog aus dem alten Shop |
-| `admin/` | Sveltia CMS unter `/admin/` |
+| `tools/cms_config.py` | Erzeugt `admin/config.yml` (Aufbau des CMS). Änderungen am CMS nur hier, dann `python3 tools/cms_config.py` |
+| `admin/` | Sveltia CMS unter `/admin/`; `config.yml` wird erzeugt, nicht von Hand bearbeiten |
+
+## Bearbeiten im CMS (/admin/)
+
+Das CMS unter `…/admin/` zeigt dieselbe Ordnung wie `content/`:
+
+| Bereich im CMS | Datei(en) |
+|---|---|
+| **Seiten** (Startseite, Hersteller, Produkte, Lösungen, Über uns, Blog-, Kontakt-, Karriere-Übersicht, FAQ) | `content/seiten/<name>.json` |
+| **Rechtliches** (Impressum, Datenschutz, AGB, Rechtliche Hinweise, Barrierefreiheit) | `content/seiten/<name>.json` |
+| **Blog** | `content/blog.json` |
+| **Karriere** | `content/jobs.json` |
+| **Produktwissen / FAQ** | `content/produktwissen.json` |
+| **Bausteine** | `content/bausteine.json` |
+| **Einstellungen** (Firma, Menü, Fußzeile, Newsletter, Formular, Adressen) | `content/site.json` |
+
+Jeder Eintrag hat links **Deutsch** und rechts **Englisch** (gespeichert in `content/…` bzw. `content/en/…`). „Translate“ übersetzt ein Feld vorab, danach bitte prüfen. Jede Seite besteht aus **Abschnitten**; ihre Reihenfolge im CMS ist die Reihenfolge auf der Seite, mit „+“ kommen neue Abschnitte dazu (nur die Typen, die auf diese Seite passen). „View on Live Site“ öffnet die Seite in der Vorschau.
+
+**Anmelden:** online mit einem GitHub-Token (Fine-grained, nur dieses Repository, „Contents: Read and write“) über „Sign In Using Access Token“. Jedes Speichern ist ein Commit auf `main`; die Vorschau ist nach ca. 2 Minuten aktuell. Lokal (`npm start`, dann `localhost:8080/admin/` in Chrome/Edge) geht es ohne Token mit „Work with Local Repository“. Vor lokaler Arbeit immer `git pull`, damit CMS-Änderungen nicht überschrieben werden.
+
+**CMS anpassen (Entwickler):** `tools/cms_config.py` beschreibt jeden Abschnitt-Typ genau einmal (dieselben Namen wie in `src/_lib/render.js`), jede Seite nennt ihre erlaubten Typen. Nach Änderungen `python3 tools/cms_config.py` ausführen. Kommt ein neues Feld dazu, einmal `python3 tools/cms_config.py --ordnen` laufen lassen: Das bringt die JSON-Dateien in die Reihenfolge, in der das CMS speichert, damit Git-Diffs nach einer CMS-Änderung nur die geänderte Zeile zeigen (Inhalt bleibt gleich). Leere optionale Felder speichert das CMS nicht; der Code geht damit um.
+
+Der Artikelkatalog (`content/katalog.json`, bald ca. 49.800 Artikel) ist bewusst **nicht** im CMS; er wird per Skript aus dem Shop bzw. der Warenwirtschaft erzeugt.
 
 ## So ist eine Seite aufgebaut
 

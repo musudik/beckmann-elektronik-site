@@ -2,9 +2,9 @@
   "_hinweis": "Blog articles (English). Same structure as content/blog.json; slug, date and image stay the same.",
   "eintraege": [
     {
+      "titel": "What does electrical engineering offer (young) talent?",
       "slug": "what-does-electrical-engineering-offer-young-junior-staff",
       "uebersetzung_von": "was-bietet-die-elektrotechnik-jungen-nachwuchskraeften",
-      "titel": "What does electrical engineering offer (young) talent?",
       "datum": "2022-10-26",
       "kategorie": "Careers",
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/10/Titelbild_Blogartikel_Nachwuchskrafte-scaled.jpg",
@@ -37,9 +37,9 @@
       ]
     },
     {
+      "titel": "HXF polymer hybrid capacitors from Nippon Chemi-Con (NCC) – the best of two capacitor worlds",
       "slug": "polymer-hybrid-capacitors-hxf-from-nippon-chemi-con-ncc-the-best-of-two-capacitors-worlds",
       "uebersetzung_von": "polymer-hybrid-kondensatoren-hxf-von-nippon-chemi-con-ncc-das-beste-aus-zwei-kondensator-welten",
-      "titel": "HXF polymer hybrid capacitors from Nippon Chemi-Con (NCC) – the best of two capacitor worlds",
       "datum": "2022-10-22",
       "kategorie": "Products",
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/10/HXFRA_1.jpg",
@@ -64,9 +64,9 @@
       ]
     },
     {
+      "titel": "Stabilising supply chains for electronic components",
       "slug": "does-e-technology-have-an-image-problem-2",
       "uebersetzung_von": "lieferketten-fuer-elektronische-komponenten-stabilisieren",
-      "titel": "Stabilising supply chains for electronic components",
       "datum": "2022-09-09",
       "kategorie": "Logistics",
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/10/Lieferketten-stabilisieren-Bild-scaled.jpg",
@@ -91,9 +91,9 @@
       ]
     },
     {
+      "titel": "Pandemic, war and electrical engineering: supply chains, again and again",
       "slug": "tina-gros-is-a-passionate-hr-expert-who-helps-people-and-companies-to-develop-their-potential-and-use-it-profitably-and-sensibly-by-providing-the-right-framework-and-impetus",
       "uebersetzung_von": "pandemie-krieg-und-elektrotechnik-immer-wieder-die-lieferketten",
-      "titel": "Pandemic, war and electrical engineering: supply chains, again and again",
       "datum": "2022-09-07",
       "kategorie": "Logistics",
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/logistick.jpg",
@@ -117,9 +117,9 @@
       ]
     },
     {
+      "titel": "Does electrical engineering have an image problem?",
       "slug": "does-e-technology-have-an-image-problem",
       "uebersetzung_von": "hat-die-e-technik-ein-imageproblem",
-      "titel": "Does electrical engineering have an image problem?",
       "datum": "2022-05-20",
       "kategorie": "Electrical engineering",
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/05/destiny-ayodele-0xdWoqxoF_Q-unsplash-scaled.jpg",

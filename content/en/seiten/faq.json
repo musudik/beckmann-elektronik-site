@@ -4,12 +4,10 @@
   "abschnitte": [
     {
       "typ": "seitenkopf",
-      "ueberschrift": "Frequently Asked Questions",
-      "text": ""
+      "ueberschrift": "Frequently Asked Questions"
     },
     {
-      "typ": "produktwissen",
-      "ueberschrift": ""
+      "typ": "produktwissen"
     }
   ]
 }

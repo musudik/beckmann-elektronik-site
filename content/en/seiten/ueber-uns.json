@@ -19,6 +19,10 @@
     {
       "typ": "text",
       "ueberschrift": "Our service? A state of fluidity.",
+      "button": {
+        "label": "Contact",
+        "link": "#/kontakt"
+      },
       "absaetze": [
         "The electronic components market is a dynamic environment in which development cycles keep getting shorter, product innovations happen regularly and new individual customer requirements and logistics concepts appear every day.",
         "To keep pace with these ever-changing tides, we have to become fluid ourselves. Beckmann is involved in every process along the way to secure access to the market as well as to meet the changing needs of the industry and of each of our customers. By adapting to change as it happens, we help move the industry forward.",
@@ -28,11 +32,7 @@
         "- Supplying a wide range of industries"
       ],
       "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/6-scaled.jpg",
-      "bild_alt": "Beckmann Elektronik",
-      "button": {
-        "label": "Contact",
-        "link": "#/kontakt"
-      }
+      "bild_alt": "Beckmann Elektronik"
     },
     {
       "typ": "fakten",
@@ -66,33 +66,28 @@
     },
     {
       "typ": "zeitleiste",
-      "ueberschrift": "Beckmann Elektronik",
       "_hinweis": "Auf der alten Website standen hier nur Platzhaltertexte (Lorem ipsum). Bitte echte Texte in 'text' eintragen; leere Texte werden nicht angezeigt.",
+      "ueberschrift": "Beckmann Elektronik",
       "eintraege": [
         {
           "jahr": "1979",
-          "titel": "Start",
-          "text": ""
+          "titel": "Start"
         },
         {
           "jahr": "1992",
-          "titel": "Rebirth",
-          "text": ""
+          "titel": "Rebirth"
         },
         {
           "jahr": "1999",
-          "titel": "First deliveries",
-          "text": ""
+          "titel": "First deliveries"
         },
         {
           "jahr": "2002",
-          "titel": "Production",
-          "text": ""
+          "titel": "Production"
         },
         {
           "jahr": "2005",
-          "titel": "Suppliers",
-          "text": ""
+          "titel": "Suppliers"
         }
       ]
     },
@@ -126,7 +121,6 @@
         },
         {
           "name": "Inside sales team",
-          "rolle": "",
           "bild": "https://beckmann-elektronik.de/wp-content/uploads/2020/02/VideoInsideSales.jpg",
           "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoInsideSales1.mp4"
         }

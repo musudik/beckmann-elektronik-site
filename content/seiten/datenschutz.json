@@ -4,8 +4,8 @@
   "abschnitte": [
     {
       "typ": "rechtstext",
-      "ueberschrift": "Datenschutzerklärung",
       "_hinweis": "WICHTIG: Text unverändert von der alten Website (Stand 12.10.2021). Er nennt Borlabs Cookie, Matomo, Google Maps, Sendinblue und den alten Server. Vor dem Livegang an die neue Website (Hosting, Formular-Dienst, Newsletter-Dienst) anpassen lassen.",
+      "ueberschrift": "Datenschutzerklärung",
       "absaetze": [
         "Wir freuen uns, dass Sie unsere Webseite besuchen und bedanken uns für Ihr Interesse. Im Folgenden informieren wir Sie über den Umgang mit Ihren personenbezogenen Daten bei der Nutzung unserer Webseite.",
         "Personenbezogene Daten sind gemäß Art. 4 Ziff. 1 DSGVO alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen. Als identifizierbar wird eine natürliche Person angesehen, die direkt oder indirekt identifiziert werden kann. Weitere Informationen hierzu finden Sie u.a. in Art. 4 Ziff. 1 DSGVO.",

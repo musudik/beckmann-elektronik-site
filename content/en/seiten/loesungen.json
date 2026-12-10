@@ -46,14 +46,12 @@
         {
           "titel": "Leading suppliers",
           "text": "Trusted, long-standing partnerships with our suppliers give us in-depth knowledge, so we can realise custom designs that meet even seemingly impossible application requirements for our customers.",
-          "punkte": [],
           "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/leadingsuppliers-1024x731.png"
         }
       ]
     },
     {
       "typ": "karten",
-      "kicker": "Our services",
       "eintraege": [
         {
           "titel": "Consulting",
@@ -81,54 +79,55 @@
             "We monitor the market and your call-off behaviour so that we can react proactively to surplus stock or unexpectedly high demand."
           ]
         }
-      ]
+      ],
+      "kicker": "Our services"
     },
     {
       "typ": "karten",
-      "kicker": "Our competences",
+      "button": {
+        "label": "Contact",
+        "link": "#/kontakt"
+      },
       "eintraege": [
         {
           "titel": "Deep and broad market knowledge",
-          "absaetze": [
-            "We are proud of our achievements, because they show us that we have met the expectations of our customers and manufacturers. Organic growth is key for us, and we have never let ourselves be fooled by quantity. Our USP is our DNA: serving the specific needs of our customers and helping them with their projects.",
-            "Engineering experience combined with the strength and knowledge of a passive components distributor is the solid basis on which we build our further growth."
-          ],
           "punkte": [
             "42+ years of experience",
             "Direct contact with the manufacturer",
             "Information on lead-time trends",
             "Supplying a wide range of industries"
+          ],
+          "absaetze": [
+            "We are proud of our achievements, because they show us that we have met the expectations of our customers and manufacturers. Organic growth is key for us, and we have never let ourselves be fooled by quantity. Our USP is our DNA: serving the specific needs of our customers and helping them with their projects.",
+            "Engineering experience combined with the strength and knowledge of a passive components distributor is the solid basis on which we build our further growth."
           ]
         },
         {
           "titel": "Technical expertise",
-          "absaetze": [
-            "We work application-related. Components have a purpose, they meet a need. We connect the two."
-          ],
           "punkte": [
             "Developing new solutions",
             "Application consulting",
             "Proactive review of cost-effective alternatives",
             "Lifetime calculation of aluminium electrolytic capacitors"
+          ],
+          "absaetze": [
+            "We work application-related. Components have a purpose, they meet a need. We connect the two."
           ]
         },
         {
           "titel": "Seamless supply chains",
-          "absaetze": [
-            "Tailored supply chains. For products in the right place, at the right time."
-          ],
           "punkte": [
             "Dedicated contacts",
             "Goods exclusively direct from the manufacturer",
             "100 % traceability of goods",
             "First-class PCN management"
+          ],
+          "absaetze": [
+            "Tailored supply chains. For products in the right place, at the right time."
           ]
         }
       ],
-      "button": {
-        "label": "Contact",
-        "link": "#/kontakt"
-      }
+      "kicker": "Our competences"
     },
     {
       "typ": "blog-vorschau",

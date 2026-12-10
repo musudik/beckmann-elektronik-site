@@ -1,73 +1,4122 @@
-# Sveltia CMS – Starter-Konfiguration (Karriere DE/EN und Blog)
+# NICHT VON HAND BEARBEITEN – erzeugt von tools/cms_config.py.
+# Änderungen dort machen und neu erzeugen: python3 tools/cms_config.py
 backend:
-  name: github
-  repo: musudik/beckmann-elektronik-site   # nach Übergabe an den Kunden hier den neuen Ort eintragen
-  branch: main
-media_folder: assets/bilder
-public_folder: /assets/bilder
-locale: de
-
+  name: "github"
+  repo: "musudik/beckmann-elektronik-site"
+  branch: "main"
+  commit_messages:
+    update: "CMS: {{path}} geändert"
+    create: "CMS: {{path}} angelegt"
+    delete: "CMS: {{path}} gelöscht"
+site_url: "https://beckmann-elektronik-site.powersolutionsmunich-1c0.workers.dev"
+media_folder: "assets/bilder"
+public_folder: "assets/bilder"
+output:
+  omit_empty_optional_fields: true
+i18n:
+  locales: ["de", "en"]
+  default_locale: "de"
+  omit_default_locale_from_file_path: true
+  omit_default_locale_from_preview_path: true
 collections:
-  - name: karriere
-    label: Karriere
+  - name: "seiten"
+    label: "Seiten"
+    icon: "description"
+    description: "content/seiten/*.json · englisch content/en/seiten/*.json"
+    i18n: true
+    editor:
+      preview: false
     files:
-      - name: jobs_de
-        label: Stellenanzeigen (Deutsch)
-        file: content/jobs.json
-        format: json
-        fields: &jobfelder
-          - { name: _hinweis, label: Hinweis, widget: hidden, required: false }
-          - name: gemeinsam
-            label: Für alle Stellen
-            widget: object
+      - name: "start"
+        label: "Startseite · start.json"
+        file: "content/{{locale}}/seiten/start.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "hero"
+                label: "Startseite: Kopf mit Animation"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "unterzeile"
+                    label: "Unterzeile"
+                    widget: "string"
+                    required: false
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "suche"
+                    label: "Artikelsuche"
+                    widget: "object"
+                    required: false
+                    collapsed: true
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "platzhalter"
+                        label: "Platzhalter im Feld"
+                        widget: "string"
+                        required: false
+                      - name: "button"
+                        label: "Button-Text"
+                        widget: "string"
+                        required: false
+                      - name: "ziel"
+                        label: "Zielseite"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                  - name: "buttons"
+                    label: "Buttons"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                  - name: "video"
+                    label: "Video-Link"
+                    widget: "string"
+                    required: false
+                    hint: "https://… (YouTube o. ä.)"
+                  - name: "kennzahlen"
+                    label: "Kennzahlen"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.wert}} {{fields.label}}"
+                    fields:
+                      - name: "wert"
+                        label: "Wert"
+                        widget: "string"
+                        required: false
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                  - name: "hinweis_werte"
+                    label: "Hinweis unter den Messwerten"
+                    widget: "string"
+                    required: false
+                  - name: "leistung_label"
+                    label: "Beschriftung Leistungsanzeige"
+                    widget: "string"
+                    required: false
+                  - name: "szenen"
+                    label: "Animation: Szenen"
+                    widget: "list"
+                    required: false
+                    hint: "Die Zeichnungen stehen in assets/story.js; hier nur Texte und Messwerte. Reihenfolge = Ablauf."
+                    collapsed: true
+                    minimize_collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "typ"
+                        label: "Zeichnung"
+                        widget: "select"
+                        options: ["kraftwerk", "umspannung", "haus", "geraet", "platine", "bauteile", "bilanz"]
+                      - name: "titel"
+                        label: "Kurztitel (Navigation)"
+                        widget: "string"
+                        required: false
+                      - name: "zoom"
+                        label: "Zoom-Punkt (x, y)"
+                        widget: "list"
+                        required: false
+                        hint: "Zwei Zahlen: Mittelpunkt der Zeichnung, in die gezoomt wird."
+                        field:
+                          name: "wert"
+                          label: "Wert"
+                          widget: "number"
+                          value_type: "int"
+                      - name: "ueberschrift"
+                        label: "Überschrift"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "bauteile"
+                        label: "Passende Bauteile"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Bauteil"
+                          widget: "string"
+                      - name: "werte"
+                        label: "Messwerte"
+                        widget: "list"
+                        required: false
+                        collapsed: true
+                        summary: "{{fields.label}}: {{fields.von}}–{{fields.bis}} {{fields.einheit}}"
+                        fields:
+                          - name: "label"
+                            label: "Beschriftung"
+                            widget: "string"
+                            required: false
+                          - name: "von"
+                            label: "von"
+                            widget: "number"
+                            required: false
+                            value_type: "int"
+                          - name: "bis"
+                            label: "bis"
+                            widget: "number"
+                            required: false
+                            value_type: "int"
+                          - name: "einheit"
+                            label: "Einheit"
+                            widget: "string"
+                            required: false
+                          - name: "nachkomma"
+                            label: "Nachkommastellen"
+                            widget: "number"
+                            required: false
+                            value_type: "int"
+                          - name: "leistung"
+                            label: "Ist Leistungswert"
+                            widget: "boolean"
+                            required: false
+                          - name: "stufen"
+                            label: "Stufen"
+                            widget: "list"
+                            required: false
+                            field:
+                              name: "wert"
+                              label: "Wert"
+                              widget: "number"
+                              value_type: "int"
+                summary: "{{fields.ueberschrift}}"
+              - name: "logoband"
+                label: "Hersteller-Logos (laufendes Band)"
+                widget: "object"
+                fields:
+                  - name: "_hinweis"
+                    label: "Hinweis für Entwickler"
+                    widget: "hidden"
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "link"
+                    label: "Link"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                  - name: "pause"
+                    label: "Text Pause-Knopf"
+                    widget: "string"
+                    required: false
+                  - name: "weiter"
+                    label: "Text Weiter-Knopf"
+                    widget: "string"
+                    required: false
+              - name: "mehrwert"
+                label: "Karten mit Grafik (Ihr Mehrwert)"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "karten"
+                    label: "Karten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "illustration"
+                        label: "Illustration"
+                        widget: "select"
+                        required: false
+                        hint: "Gezeichnete Grafik aus assets/illus.js. Leer lassen = Foto verwenden."
+                        options: ["markt", "engineering", "logistik", "hersteller", "nachwuchs", "hybrid", "lieferkette"]
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "link"
+                        label: "Link"
+                        widget: "object"
+                        required: false
+                        collapsed: "auto"
+                        fields:
+                          - name: "label"
+                            label: "Beschriftung"
+                            widget: "string"
+                            required: false
+                          - name: "link"
+                            label: "Link"
+                            widget: "string"
+                            required: false
+                            hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "kategorien"
+                label: "Produktportfolio (aufklappbare Gruppen)"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "einleitung"
+                    label: "Einleitung"
+                    widget: "text"
+                    required: false
+                  - name: "gruppen"
+                    label: "Gruppen"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+                      - name: "eintraege"
+                        label: "Kategorien"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Kategorie"
+                          widget: "string"
+                  - name: "mehr_label"
+                    label: "Beschriftung 'Mehr'"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "kompetenzen"
+                label: "Bild mit Kennzahlen"
+                widget: "object"
+                fields:
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung (für Screenreader/Google)"
+                    widget: "string"
+                    required: false
+                  - name: "box"
+                    label: "Box auf dem Bild"
+                    widget: "object"
+                    required: false
+                    collapsed: true
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "zahlen"
+                    label: "Zahlen"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.wert}} {{fields.label}}"
+                    fields:
+                      - name: "wert"
+                        label: "Wert"
+                        widget: "string"
+                        required: false
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "arbeitsweise"
+                label: "Schritte (So arbeiten wir)"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "seitenlabel"
+                    label: "Beschriftung Seitenzähler"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Schritte"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "kurz"
+                        label: "Kurzname"
+                        widget: "string"
+                        required: false
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "blog-vorschau"
+                label: "Neueste Blogbeiträge"
+                widget: "object"
+                fields:
+                  - name: "_hinweis"
+                    label: "Hinweis für Entwickler"
+                    widget: "hidden"
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "anzahl"
+                    label: "Anzahl Beiträge"
+                    widget: "number"
+                    required: false
+                    value_type: "int"
+                  - name: "link_label"
+                    label: "Beschriftung Link"
+                    widget: "string"
+                    required: false
+                  - name: "titel_uebersetzt"
+                    label: "Kurztitel je Beitrag"
+                    widget: "keyvalue"
+                    required: false
+                    hint: "Optional: kürzerer Titel für die Kacheln. Schlüssel = deutscher slug des Beitrags."
+                    key_label: "slug des Beitrags"
+                    value_label: "Angezeigter Titel"
+                summary: "{{fields.ueberschrift}}"
+              - name: "ansprechpartner"
+                label: "Ansprechpartner (Foto, Kontakt)"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "name"
+                    label: "Name"
+                    widget: "string"
+                    required: false
+                  - name: "funktion"
+                    label: "Funktion"
+                    widget: "string"
+                    required: false
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "telefon"
+                    label: "Telefon"
+                    widget: "string"
+                    required: false
+                  - name: "email"
+                    label: "E-Mail"
+                    widget: "string"
+                    required: false
+                  - name: "hintergrund"
+                    label: "Hintergrundbild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "bild-text"
+                label: "Bild und Text im Wechsel"
+                widget: "object"
+                fields:
+                  - name: "eintraege"
+                    label: "Blöcke"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+              - name: "karten"
+                label: "Karten"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Karten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "absaetze"
+                        label: "Absätze"
+                        widget: "list"
+                        required: false
+                        hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                        collapsed: "auto"
+                        minimize_collapsed: "auto"
+                        field:
+                          name: "absatz"
+                          label: "Absatz"
+                          widget: "text"
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "fakten"
+                label: "Fakten (Titel + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Fakten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "baustein"
+                label: "Baustein einfügen (aus Bausteine)"
+                widget: "object"
+                fields:
+                  - name: "name"
+                    label: "Baustein"
+                    widget: "select"
+                    options: ["meilensteine"]
+            i18n: true
+        icon: "home"
+        preview_path: "/{{locale}}/"
+      - name: "hersteller"
+        label: "Hersteller (Übersicht + Herstellerseiten) · hersteller.json"
+        file: "content/{{locale}}/seiten/hersteller.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "hersteller"
+                label: "Herstellerliste (jeder Eintrag = eigene Seite /supplier/[slug]/)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                  - name: "eintraege"
+                    label: "Hersteller"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.name}}"
+                    thumbnail: "logo"
+                    fields:
+                      - name: "name"
+                        label: "Name"
+                        widget: "string"
+                      - name: "slug"
+                        label: "URL-Teil"
+                        widget: "string"
+                        hint: "Ergibt /supplier/[URL-Teil]/. Wie auf der alten Seite; nach Veröffentlichung nicht mehr ändern."
+                        pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Ziffern und Bindestriche"]
+                      - name: "uebersetzung_von"
+                        label: "Nur englisch: URL-Teil des deutschen Eintrags"
+                        widget: "string"
+                        required: false
+                        hint: "Verbindet die englische mit der deutschen Herstellerseite (Sprachumschalter, hreflang)."
+                      - name: "logo"
+                        label: "Logo"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/hersteller/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/hersteller"
+                        public_folder: "assets/hersteller"
+                      - name: "schwerpunkt"
+                        label: "Schwerpunkt (eine Zeile)"
+                        widget: "string"
+                        required: false
+                      - name: "punkte"
+                        label: "Stärken"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "industrie"
+                        label: "Industrie"
+                        widget: "string"
+                        required: false
+                      - name: "applikation"
+                        label: "Applikation"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Beschreibung (Herstellerseite)"
+                        widget: "list"
+                        required: false
+                        hint: "Ein Eintrag pro Absatz, \"- \" am Anfang = Aufzählungspunkt."
+                        collapsed: "auto"
+                        field:
+                          name: "absatz"
+                          label: "Absatz"
+                          widget: "text"
+                      - name: "meta_beschreibung"
+                        label: "Google-Beschreibung (optional)"
+                        widget: "text"
+                        required: false
+                        hint: "Sonst aus Schwerpunkt und erstem Absatz gebildet (max. ca. 155 Zeichen)."
+                      - name: "katalog_name"
+                        label: "Name im Katalog (optional)"
+                        widget: "string"
+                        required: false
+                        hint: "Nur wenn der Hersteller in katalog.json anders heißt."
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "bild-text"
+                label: "Bild und Text im Wechsel"
+                widget: "object"
+                fields:
+                  - name: "eintraege"
+                    label: "Blöcke"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+              - name: "karten"
+                label: "Karten"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Karten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "absaetze"
+                        label: "Absätze"
+                        widget: "list"
+                        required: false
+                        hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                        collapsed: "auto"
+                        minimize_collapsed: "auto"
+                        field:
+                          name: "absatz"
+                          label: "Absatz"
+                          widget: "text"
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "fakten"
+                label: "Fakten (Titel + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Fakten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "baustein"
+                label: "Baustein einfügen (aus Bausteine)"
+                widget: "object"
+                fields:
+                  - name: "name"
+                    label: "Baustein"
+                    widget: "select"
+                    options: ["meilensteine"]
+            i18n: true
+        icon: "factory"
+        preview_path: "/{{locale}}/suppliers/"
+      - name: "produkte"
+        label: "Produkte · produkte.json"
+        file: "content/{{locale}}/seiten/produkte.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "katalog"
+                label: "Artikelkatalog mit Suche"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "datei"
+                    label: "Datei"
+                    widget: "string"
+                    required: false
+                    hint: "Immer content/katalog.json (wird per Skript aus dem Shop erzeugt, nicht im CMS)."
+                  - name: "button_anfrage"
+                    label: "Text Anfrage-Button"
+                    widget: "string"
+                    required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "produktwissen"
+                label: "Produktwissen / FAQ (Inhalt aus Produktwissen)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "bild-text"
+                label: "Bild und Text im Wechsel"
+                widget: "object"
+                fields:
+                  - name: "eintraege"
+                    label: "Blöcke"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+              - name: "karten"
+                label: "Karten"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Karten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "absaetze"
+                        label: "Absätze"
+                        widget: "list"
+                        required: false
+                        hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                        collapsed: "auto"
+                        minimize_collapsed: "auto"
+                        field:
+                          name: "absatz"
+                          label: "Absatz"
+                          widget: "text"
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "fakten"
+                label: "Fakten (Titel + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Fakten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "baustein"
+                label: "Baustein einfügen (aus Bausteine)"
+                widget: "object"
+                fields:
+                  - name: "name"
+                    label: "Baustein"
+                    widget: "select"
+                    options: ["meilensteine"]
+            i18n: true
+        icon: "memory"
+        preview_path: "/{{locale}}/our-products/"
+      - name: "loesungen"
+        label: "Lösungen · loesungen.json"
+        file: "content/{{locale}}/seiten/loesungen.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "blog-vorschau"
+                label: "Neueste Blogbeiträge"
+                widget: "object"
+                fields:
+                  - name: "_hinweis"
+                    label: "Hinweis für Entwickler"
+                    widget: "hidden"
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "anzahl"
+                    label: "Anzahl Beiträge"
+                    widget: "number"
+                    required: false
+                    value_type: "int"
+                  - name: "link_label"
+                    label: "Beschriftung Link"
+                    widget: "string"
+                    required: false
+                  - name: "titel_uebersetzt"
+                    label: "Kurztitel je Beitrag"
+                    widget: "keyvalue"
+                    required: false
+                    hint: "Optional: kürzerer Titel für die Kacheln. Schlüssel = deutscher slug des Beitrags."
+                    key_label: "slug des Beitrags"
+                    value_label: "Angezeigter Titel"
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "bild-text"
+                label: "Bild und Text im Wechsel"
+                widget: "object"
+                fields:
+                  - name: "eintraege"
+                    label: "Blöcke"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+              - name: "karten"
+                label: "Karten"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Karten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "absaetze"
+                        label: "Absätze"
+                        widget: "list"
+                        required: false
+                        hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                        collapsed: "auto"
+                        minimize_collapsed: "auto"
+                        field:
+                          name: "absatz"
+                          label: "Absatz"
+                          widget: "text"
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "fakten"
+                label: "Fakten (Titel + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Fakten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "baustein"
+                label: "Baustein einfügen (aus Bausteine)"
+                widget: "object"
+                fields:
+                  - name: "name"
+                    label: "Baustein"
+                    widget: "select"
+                    options: ["meilensteine"]
+            i18n: true
+        icon: "build"
+        preview_path: "/{{locale}}/services/"
+      - name: "ueber-uns"
+        label: "Über uns · ueber-uns.json"
+        file: "content/{{locale}}/seiten/ueber-uns.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "zeitleiste"
+                label: "Zeitleiste"
+                widget: "object"
+                fields:
+                  - name: "_hinweis"
+                    label: "Hinweis für Entwickler"
+                    widget: "hidden"
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Einträge"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.jahr}} – {{fields.titel}}"
+                    fields:
+                      - name: "jahr"
+                        label: "Jahr"
+                        widget: "string"
+                        required: false
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "personen"
+                label: "Personen / Ansprechpartner"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "eintraege"
+                    label: "Personen"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.name}} – {{fields.rolle}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "name"
+                        label: "Name"
+                        widget: "string"
+                        required: false
+                      - name: "rolle"
+                        label: "Rolle"
+                        widget: "string"
+                        required: false
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+                      - name: "video"
+                        label: "Video-Link"
+                        widget: "string"
+                        required: false
+                      - name: "region"
+                        label: "Region"
+                        widget: "string"
+                        required: false
+                      - name: "telefon"
+                        label: "Telefon"
+                        widget: "string"
+                        required: false
+                      - name: "email"
+                        label: "E-Mail"
+                        widget: "string"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "bild-text"
+                label: "Bild und Text im Wechsel"
+                widget: "object"
+                fields:
+                  - name: "eintraege"
+                    label: "Blöcke"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+              - name: "karten"
+                label: "Karten"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Karten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "absaetze"
+                        label: "Absätze"
+                        widget: "list"
+                        required: false
+                        hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                        collapsed: "auto"
+                        minimize_collapsed: "auto"
+                        field:
+                          name: "absatz"
+                          label: "Absatz"
+                          widget: "text"
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "fakten"
+                label: "Fakten (Titel + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Fakten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "baustein"
+                label: "Baustein einfügen (aus Bausteine)"
+                widget: "object"
+                fields:
+                  - name: "name"
+                    label: "Baustein"
+                    widget: "select"
+                    options: ["meilensteine"]
+            i18n: true
+        icon: "groups"
+        preview_path: "/{{locale}}/about/"
+      - name: "blog"
+        label: "Blog (Übersichtsseite) · blog.json"
+        file: "content/{{locale}}/seiten/blog.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "blog-liste"
+                label: "Blogliste (Inhalt aus Blog)"
+                widget: "object"
+                fields: []
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "bild-text"
+                label: "Bild und Text im Wechsel"
+                widget: "object"
+                fields:
+                  - name: "eintraege"
+                    label: "Blöcke"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+              - name: "karten"
+                label: "Karten"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Karten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "absaetze"
+                        label: "Absätze"
+                        widget: "list"
+                        required: false
+                        hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                        collapsed: "auto"
+                        minimize_collapsed: "auto"
+                        field:
+                          name: "absatz"
+                          label: "Absatz"
+                          widget: "text"
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "fakten"
+                label: "Fakten (Titel + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Fakten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "baustein"
+                label: "Baustein einfügen (aus Bausteine)"
+                widget: "object"
+                fields:
+                  - name: "name"
+                    label: "Baustein"
+                    widget: "select"
+                    options: ["meilensteine"]
+            i18n: true
+        icon: "article"
+        preview_path: "/{{locale}}/publications/"
+      - name: "kontakt"
+        label: "Kontakt · kontakt.json"
+        file: "content/{{locale}}/seiten/kontakt.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "personen"
+                label: "Personen / Ansprechpartner"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "eintraege"
+                    label: "Personen"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.name}} – {{fields.rolle}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "name"
+                        label: "Name"
+                        widget: "string"
+                        required: false
+                      - name: "rolle"
+                        label: "Rolle"
+                        widget: "string"
+                        required: false
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+                      - name: "video"
+                        label: "Video-Link"
+                        widget: "string"
+                        required: false
+                      - name: "region"
+                        label: "Region"
+                        widget: "string"
+                        required: false
+                      - name: "telefon"
+                        label: "Telefon"
+                        widget: "string"
+                        required: false
+                      - name: "email"
+                        label: "E-Mail"
+                        widget: "string"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "kontakt-formular"
+                label: "Kontaktformular"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "bild-text"
+                label: "Bild und Text im Wechsel"
+                widget: "object"
+                fields:
+                  - name: "eintraege"
+                    label: "Blöcke"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+              - name: "karten"
+                label: "Karten"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Karten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "absaetze"
+                        label: "Absätze"
+                        widget: "list"
+                        required: false
+                        hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                        collapsed: "auto"
+                        minimize_collapsed: "auto"
+                        field:
+                          name: "absatz"
+                          label: "Absatz"
+                          widget: "text"
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "fakten"
+                label: "Fakten (Titel + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Fakten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "baustein"
+                label: "Baustein einfügen (aus Bausteine)"
+                widget: "object"
+                fields:
+                  - name: "name"
+                    label: "Baustein"
+                    widget: "select"
+                    options: ["meilensteine"]
+            i18n: true
+        icon: "mail"
+        preview_path: "/{{locale}}/contacts/"
+      - name: "karriere"
+        label: "Karriere (Übersichtsseite) · karriere.json"
+        file: "content/{{locale}}/seiten/karriere.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "jobs"
+                label: "Stellenliste (Inhalt aus Karriere)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "bild-text"
+                label: "Bild und Text im Wechsel"
+                widget: "object"
+                fields:
+                  - name: "eintraege"
+                    label: "Blöcke"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+              - name: "karten"
+                label: "Karten"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Karten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "absaetze"
+                        label: "Absätze"
+                        widget: "list"
+                        required: false
+                        hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                        collapsed: "auto"
+                        minimize_collapsed: "auto"
+                        field:
+                          name: "absatz"
+                          label: "Absatz"
+                          widget: "text"
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "fakten"
+                label: "Fakten (Titel + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Fakten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "baustein"
+                label: "Baustein einfügen (aus Bausteine)"
+                widget: "object"
+                fields:
+                  - name: "name"
+                    label: "Baustein"
+                    widget: "select"
+                    options: ["meilensteine"]
+            i18n: true
+        icon: "work"
+      - name: "faq"
+        label: "FAQ · faq.json"
+        file: "content/{{locale}}/seiten/faq.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "produktwissen"
+                label: "Produktwissen / FAQ (Inhalt aus Produktwissen)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "bild-text"
+                label: "Bild und Text im Wechsel"
+                widget: "object"
+                fields:
+                  - name: "eintraege"
+                    label: "Blöcke"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    thumbnail: "bild"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                      - name: "bild"
+                        label: "Bild"
+                        widget: "image"
+                        required: false
+                        hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                        media_folder: "/assets/bilder"
+                        public_folder: "assets/bilder"
+              - name: "karten"
+                label: "Karten"
+                widget: "object"
+                fields:
+                  - name: "kicker"
+                    label: "Kleine Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Karten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "absaetze"
+                        label: "Absätze"
+                        widget: "list"
+                        required: false
+                        hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                        collapsed: "auto"
+                        minimize_collapsed: "auto"
+                        field:
+                          name: "absatz"
+                          label: "Absatz"
+                          widget: "text"
+                      - name: "punkte"
+                        label: "Punkte"
+                        widget: "list"
+                        required: false
+                        field:
+                          name: "punkt"
+                          label: "Punkt"
+                          widget: "string"
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "fakten"
+                label: "Fakten (Titel + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "eintraege"
+                    label: "Fakten"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - name: "titel"
+                        label: "Titel"
+                        widget: "string"
+                        required: false
+                      - name: "text"
+                        label: "Text"
+                        widget: "text"
+                        required: false
+                summary: "{{fields.ueberschrift}}"
+              - name: "baustein"
+                label: "Baustein einfügen (aus Bausteine)"
+                widget: "object"
+                fields:
+                  - name: "name"
+                    label: "Baustein"
+                    widget: "select"
+                    options: ["meilensteine"]
+            i18n: true
+        icon: "help"
+  - name: "rechtliches"
+    label: "Rechtliches"
+    icon: "gavel"
+    description: "content/seiten/*.json · englisch content/en/seiten/*.json (englische Fassungen sind Übersetzungen, deutsch ist maßgeblich)"
+    i18n: true
+    editor:
+      preview: false
+    files:
+      - name: "impressum"
+        label: "Impressum · impressum.json"
+        file: "content/{{locale}}/seiten/impressum.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "rechtstext"
+                label: "Rechtstext (lange Texte)"
+                widget: "object"
+                fields:
+                  - name: "_hinweis"
+                    label: "Hinweis für Entwickler"
+                    widget: "hidden"
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+            i18n: true
+        icon: "gavel"
+        preview_path: "/{{locale}}/impressum/"
+      - name: "datenschutz"
+        label: "Datenschutz · datenschutz.json"
+        file: "content/{{locale}}/seiten/datenschutz.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "rechtstext"
+                label: "Rechtstext (lange Texte)"
+                widget: "object"
+                fields:
+                  - name: "_hinweis"
+                    label: "Hinweis für Entwickler"
+                    widget: "hidden"
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+            i18n: true
+        icon: "gavel"
+        preview_path: "/{{locale}}/privacy-policy/"
+      - name: "agb"
+        label: "AGB · agb.json"
+        file: "content/{{locale}}/seiten/agb.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "rechtstext"
+                label: "Rechtstext (lange Texte)"
+                widget: "object"
+                fields:
+                  - name: "_hinweis"
+                    label: "Hinweis für Entwickler"
+                    widget: "hidden"
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+            i18n: true
+        icon: "gavel"
+      - name: "rechtliche-hinweise"
+        label: "Rechtliche Hinweise · rechtliche-hinweise.json"
+        file: "content/{{locale}}/seiten/rechtliche-hinweise.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "rechtstext"
+                label: "Rechtstext (lange Texte)"
+                widget: "object"
+                fields:
+                  - name: "_hinweis"
+                    label: "Hinweis für Entwickler"
+                    widget: "hidden"
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+            i18n: true
+        icon: "gavel"
+      - name: "barrierefreiheit"
+        label: "Barrierefreiheit · barrierefreiheit.json"
+        file: "content/{{locale}}/seiten/barrierefreiheit.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "titel"
+            label: "Seitentitel (Browser-Tab, Google)"
+            widget: "string"
+            i18n: true
+          - name: "beschreibung"
+            label: "Google-Beschreibung (Meta Description)"
+            widget: "text"
+            required: false
+            hint: "1–2 Sätze, max. ca. 155 Zeichen. Erscheint in den Google-Suchergebnissen."
+            i18n: true
+          - name: "abschnitte"
+            label: "Abschnitte (von oben nach unten)"
+            widget: "list"
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Mit + neue Abschnitte einfügen."
+            typeKey: "typ"
+            collapsed: true
+            types:
+              - name: "rechtstext"
+                label: "Rechtstext (lange Texte)"
+                widget: "object"
+                fields:
+                  - name: "_hinweis"
+                    label: "Hinweis für Entwickler"
+                    widget: "hidden"
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                summary: "{{fields.ueberschrift}}"
+              - name: "seitenkopf"
+                label: "Seitenkopf (Überschrift + Text)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                  - name: "text"
+                    label: "Text"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+              - name: "text"
+                label: "Text (mit optionalem Bild)"
+                widget: "object"
+                fields:
+                  - name: "ueberschrift"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "absaetze"
+                    label: "Absätze"
+                    widget: "list"
+                    required: false
+                    hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                    collapsed: "auto"
+                    minimize_collapsed: "auto"
+                    field:
+                      name: "absatz"
+                      label: "Absatz"
+                      widget: "text"
+                  - name: "bild"
+                    label: "Bild"
+                    widget: "image"
+                    required: false
+                    hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                    media_folder: "/assets/bilder"
+                    public_folder: "assets/bilder"
+                  - name: "bild_alt"
+                    label: "Bildbeschreibung"
+                    widget: "string"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "object"
+                    required: false
+                    collapsed: "auto"
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "link"
+                        label: "Link"
+                        widget: "string"
+                        required: false
+                        hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+                summary: "{{fields.ueberschrift}}"
+            i18n: true
+        icon: "gavel"
+  - divider: true
+  - name: "blog"
+    label: "Blog"
+    icon: "article"
+    description: "content/blog.json · englisch content/en/blog.json"
+    i18n: true
+    editor:
+      preview: false
+    files:
+      - name: "beitraege"
+        label: "Blogbeiträge · blog.json"
+        file: "content/{{locale}}/blog.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "_hinweis"
+            label: "Hinweis für Entwickler"
+            widget: "hidden"
+          - name: "eintraege"
+            label: "Beiträge"
+            widget: "list"
+            i18n: true
+            collapsed: true
+            summary: "{{fields.datum}} – {{fields.titel}}"
+            thumbnail: "bild"
+            add_to_top: true
             fields:
-              - { name: wir_bieten_titel, label: Überschrift "Wir bieten" }
-              - { name: wir_bieten, label: Wir bieten, widget: list, field: { name: punkt, label: Punkt } }
-              - { name: bewerben_text, label: Bewerbungstext, widget: text }
-              - { name: bewerben_kontakt, label: Bewerbungskontakt }
-          - name: eintraege
-            label: Stellen
-            label_singular: Stelle
-            widget: list
+              - name: "titel"
+                label: "Titel"
+                widget: "string"
+              - name: "slug"
+                label: "URL-Teil"
+                widget: "string"
+                hint: "Ergibt /[URL-Teil]/ (englisch /en/[URL-Teil]/). Nach Veröffentlichung nicht mehr ändern."
+                pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Ziffern und Bindestriche"]
+              - name: "uebersetzung_von"
+                label: "Nur englisch: URL-Teil des deutschen Beitrags"
+                widget: "string"
+                required: false
+                hint: "Verbindet die englische mit der deutschen Fassung (Sprachumschalter, hreflang)."
+              - name: "datum"
+                label: "Datum"
+                widget: "datetime"
+                time_format: false
+                format: "YYYY-MM-DD"
+              - name: "kategorie"
+                label: "Kategorie"
+                widget: "string"
+                required: false
+              - name: "bild"
+                label: "Bild"
+                widget: "image"
+                required: false
+                hint: "Datei liegt in assets/bilder/ (Pfad ohne / am Anfang)."
+                media_folder: "/assets/bilder"
+                public_folder: "assets/bilder"
+              - name: "illustration"
+                label: "Illustration"
+                widget: "select"
+                required: false
+                hint: "Gezeichnete Grafik aus assets/illus.js. Leer lassen = Foto verwenden."
+                options: ["markt", "engineering", "logistik", "hersteller", "nachwuchs", "hybrid", "lieferkette"]
+              - name: "inhalt"
+                label: "Absätze"
+                widget: "list"
+                hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"- \" = Aufzählungspunkt."
+                field:
+                  name: "absatz"
+                  label: "Absatz"
+                  widget: "text"
+        icon: "article"
+  - name: "karriere"
+    label: "Karriere"
+    icon: "work"
+    description: "content/jobs.json · englisch content/en/jobs.json"
+    i18n: true
+    editor:
+      preview: false
+    files:
+      - name: "stellen"
+        label: "Stellenanzeigen · jobs.json"
+        file: "content/{{locale}}/jobs.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "_hinweis"
+            label: "Hinweis für Entwickler"
+            widget: "hidden"
+          - name: "gemeinsam"
+            label: "Für alle Stellen"
+            widget: "object"
+            i18n: true
+            collapsed: true
+            fields:
+              - name: "wir_bieten_titel"
+                label: "Überschrift 'Wir bieten'"
+                widget: "string"
+                required: false
+              - name: "wir_bieten"
+                label: "Wir bieten"
+                widget: "list"
+                required: false
+                field:
+                  name: "punkt"
+                  label: "Punkt"
+                  widget: "string"
+              - name: "bewerben_text"
+                label: "Bewerbungstext"
+                widget: "text"
+                required: false
+              - name: "bewerben_kontakt"
+                label: "Bewerbungskontakt"
+                widget: "text"
+                required: false
+                hint: "E-Mail-Adressen und Links werden automatisch klickbar."
+          - name: "eintraege"
+            label: "Stellen"
+            widget: "list"
+            i18n: true
+            collapsed: true
             summary: "{{fields.titel}}"
             fields:
-              - { name: titel, label: Titel }
-              - { name: slug, label: URL-Teil (nur a-z, 0-9, -), hint: "Ergibt /job/<URL-Teil>/ (englisch: /en/job/<URL-Teil>/). Nach Veröffentlichung nicht mehr ändern." , pattern: ['^[a-z0-9-]+$', 'Nur Kleinbuchstaben, Ziffern und Bindestriche'] }
-              - { name: uebersetzung_von, label: "Nur englisch: URL-Teil der deutschen Stelle", required: false, hint: "Verbindet die englische mit der deutschen Fassung (Sprachumschalter, hreflang)." }
-              - { name: einleitung, label: Einleitung, widget: text }
-              - name: listen
-                label: Aufzählungen
-                widget: list
+              - name: "titel"
+                label: "Titel"
+                widget: "string"
+              - name: "slug"
+                label: "URL-Teil"
+                widget: "string"
+                hint: "Ergibt /job/[URL-Teil]/ (englisch /en/job/[URL-Teil]/). Nach Veröffentlichung nicht mehr ändern."
+                pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Ziffern und Bindestriche"]
+              - name: "uebersetzung_von"
+                label: "Nur englisch: URL-Teil der deutschen Stelle"
+                widget: "string"
+                required: false
+                hint: "Verbindet die englische mit der deutschen Fassung (Sprachumschalter, hreflang)."
+              - name: "einleitung"
+                label: "Einleitung"
+                widget: "text"
+                required: false
+              - name: "listen"
+                label: "Aufzählungen"
+                widget: "list"
+                required: false
+                collapsed: true
                 summary: "{{fields.titel}}"
                 fields:
-                  - { name: titel, label: Überschrift }
-                  - { name: punkte, label: Punkte, widget: list, field: { name: punkt, label: Punkt } }
-      - name: jobs_en
-        label: Job ads (English)
-        file: content/en/jobs.json
-        format: json
-        fields: *jobfelder
-
-  - name: blog
-    label: Blog
+                  - name: "titel"
+                    label: "Überschrift"
+                    widget: "string"
+                    required: false
+                  - name: "punkte"
+                    label: "Punkte"
+                    widget: "list"
+                    required: false
+                    field:
+                      name: "punkt"
+                      label: "Punkt"
+                      widget: "string"
+        icon: "work"
+  - name: "produktwissen"
+    label: "Produktwissen / FAQ"
+    icon: "help"
+    description: "content/produktwissen.json · englisch content/en/produktwissen.json (erscheint auf Produkte und FAQ)"
+    i18n: true
+    editor:
+      preview: false
     files:
-      - name: blog_de
-        label: Blogbeiträge (Deutsch)
-        file: content/blog.json
-        format: json
+      - name: "themen"
+        label: "Themen · produktwissen.json"
+        file: "content/{{locale}}/produktwissen.json"
+        format: "json"
+        i18n: true
         fields:
-          - { name: _hinweis, label: Hinweis, widget: hidden, required: false }
-          - name: eintraege
-            label: Beiträge
-            label_singular: Beitrag
-            widget: list
-            summary: "{{fields.datum}} – {{fields.titel}}"
+          - name: "_hinweis"
+            label: "Hinweis für Entwickler"
+            widget: "hidden"
+          - name: "eintraege"
+            label: "Themen"
+            widget: "list"
+            i18n: true
+            collapsed: true
+            summary: "{{fields.gruppe}} · {{fields.titel}}"
             fields:
-              - { name: titel, label: Titel }
-              - { name: slug, label: URL-Teil, hint: "Ergibt /<URL-Teil>/ (englisch: /en/<URL-Teil>/). Nach Veröffentlichung nicht mehr ändern.", pattern: ['^[a-z0-9-]+$', 'Nur Kleinbuchstaben, Ziffern und Bindestriche'] }
-              - { name: uebersetzung_von, label: "Nur englisch: URL-Teil des deutschen Beitrags", required: false, hint: "Verbindet die englische mit der deutschen Fassung (Sprachumschalter, hreflang)." }
-              - { name: datum, label: Datum, widget: datetime, time_format: false, format: YYYY-MM-DD }
-              - { name: kategorie, label: Kategorie }
-              - { name: bild, label: Bild, widget: image, required: false }
-              - { name: illustration, label: Illustration, required: false }
-              - { name: inhalt, label: Absätze ("## " am Anfang = Zwischenüberschrift), widget: list, field: { name: absatz, label: Absatz, widget: text } }
+              - name: "titel"
+                label: "Frage / Thema"
+                widget: "string"
+              - name: "gruppe"
+                label: "Gruppe"
+                widget: "string"
+                required: false
+                hint: "Filter-Chip auf der FAQ-Seite; gleiche Schreibweise = gleiche Gruppe."
+              - name: "absaetze"
+                label: "Absätze"
+                widget: "list"
+                required: false
+                hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                collapsed: "auto"
+                minimize_collapsed: "auto"
+                field:
+                  name: "absatz"
+                  label: "Absatz"
+                  widget: "text"
+        icon: "help"
+  - name: "bausteine"
+    label: "Bausteine"
+    icon: "widgets"
+    description: "content/bausteine.json · Abschnitte, die auf mehreren Seiten erscheinen (Abschnitt-Typ 'Baustein')"
+    i18n: true
+    editor:
+      preview: false
+    files:
+      - name: "bausteine"
+        label: "Bausteine · bausteine.json"
+        file: "content/{{locale}}/bausteine.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "_hinweis"
+            label: "Hinweis für Entwickler"
+            widget: "hidden"
+          - name: "meilensteine"
+            label: "Meilensteine (Zahlen-Band)"
+            widget: "object"
+            i18n: true
+            fields:
+              - name: "typ"
+                label: "Typ"
+                widget: "hidden"
+                default: "zahlen"
+              - name: "kicker"
+                label: "Kleine Überschrift"
+                widget: "string"
+                required: false
+              - name: "ueberschrift"
+                label: "Überschrift"
+                widget: "string"
+                required: false
+              - name: "unterzeile"
+                label: "Unterzeile"
+                widget: "string"
+                required: false
+              - name: "absaetze"
+                label: "Absätze"
+                widget: "list"
+                required: false
+                hint: "Ein Eintrag pro Absatz. \"## \" am Anfang = Zwischenüberschrift, \"### \" = kleine Überschrift, \"- \" = Aufzählungspunkt."
+                collapsed: "auto"
+                minimize_collapsed: "auto"
+                field:
+                  name: "absatz"
+                  label: "Absatz"
+                  widget: "text"
+              - name: "eintraege"
+                label: "Zahlen"
+                widget: "list"
+                required: false
+                collapsed: true
+                summary: "{{fields.wert}} {{fields.label}}"
+                fields:
+                  - name: "wert"
+                    label: "Wert"
+                    widget: "string"
+                    required: false
+                  - name: "label"
+                    label: "Beschriftung"
+                    widget: "string"
+                    required: false
+              - name: "button"
+                label: "Button"
+                widget: "object"
+                required: false
+                collapsed: "auto"
+                summary: "{{fields.label}}"
+                fields:
+                  - name: "label"
+                    label: "Beschriftung"
+                    widget: "string"
+                    required: false
+                  - name: "link"
+                    label: "Link"
+                    widget: "string"
+                    required: false
+                    hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+        icon: "widgets"
+  - divider: true
+  - name: "einstellungen"
+    label: "Einstellungen"
+    icon: "settings"
+    description: "content/site.json · englisch content/en/site.json: Firma, Menü, Fußzeile, Formulare, Adressen"
+    i18n: true
+    editor:
+      preview: false
+    files:
+      - name: "site"
+        label: "Website-Einstellungen · site.json"
+        file: "content/{{locale}}/site.json"
+        format: "json"
+        i18n: true
+        fields:
+          - name: "firma"
+            label: "Firma und Kontakt"
+            widget: "object"
+            i18n: true
+            collapsed: true
+            fields:
+              - name: "name"
+                label: "Name"
+                widget: "string"
+                required: false
+              - name: "rechtsform"
+                label: "Rechtsform"
+                widget: "string"
+                required: false
+              - name: "slogan"
+                label: "Slogan"
+                widget: "string"
+                required: false
+              - name: "logo"
+                label: "Logo"
+                widget: "image"
+                required: false
+                hint: "Datei liegt in assets/ (Pfad ohne / am Anfang)."
+                media_folder: "/assets"
+                public_folder: "assets"
+              - name: "strasse"
+                label: "Straße"
+                widget: "string"
+                required: false
+              - name: "plz_ort"
+                label: "PLZ und Ort"
+                widget: "string"
+                required: false
+              - name: "telefon"
+                label: "Telefon"
+                widget: "string"
+                required: false
+              - name: "fax"
+                label: "Fax"
+                widget: "string"
+                required: false
+              - name: "email"
+                label: "E-Mail"
+                widget: "string"
+                required: false
+              - name: "karriere_email"
+                label: "E-Mail für Bewerbungen"
+                widget: "string"
+                required: false
+              - name: "karte_link"
+                label: "Link zur Karte"
+                widget: "string"
+                required: false
+          - name: "sprache"
+            label: "Sprache"
+            widget: "object"
+            i18n: true
+            collapsed: true
+            fields:
+              - name: "_hinweis"
+                label: "Hinweis für Entwickler"
+                widget: "hidden"
+              - name: "code"
+                label: "Sprachcode"
+                widget: "string"
+                required: false
+                hint: "de bzw. en"
+          - name: "navigation"
+            label: "Hauptmenü"
+            widget: "list"
+            i18n: true
+            collapsed: true
+            summary: "{{fields.label}}"
+            fields:
+              - name: "label"
+                label: "Beschriftung"
+                widget: "string"
+                required: false
+              - name: "link"
+                label: "Link"
+                widget: "string"
+                required: false
+                hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "hervorgehoben"
+                label: "Als Button hervorheben"
+                widget: "boolean"
+                required: false
+          - name: "footer"
+            label: "Fußzeile"
+            widget: "object"
+            i18n: true
+            collapsed: true
+            fields:
+              - name: "seiten_titel"
+                label: "Überschrift Spalte Seiten"
+                widget: "string"
+                required: false
+              - name: "spalte_links"
+                label: "Spalte Seiten"
+                widget: "list"
+                required: false
+                collapsed: true
+                summary: "{{fields.label}}"
+                fields:
+                  - name: "label"
+                    label: "Beschriftung"
+                    widget: "string"
+                    required: false
+                  - name: "link"
+                    label: "Link"
+                    widget: "string"
+                    required: false
+                    hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "rechtliches_titel"
+                label: "Überschrift Spalte Rechtliches"
+                widget: "string"
+                required: false
+              - name: "spalte_rechtliches"
+                label: "Spalte Rechtliches"
+                widget: "list"
+                required: false
+                collapsed: true
+                summary: "{{fields.label}}"
+                fields:
+                  - name: "label"
+                    label: "Beschriftung"
+                    widget: "string"
+                    required: false
+                  - name: "link"
+                    label: "Link"
+                    widget: "string"
+                    required: false
+                    hint: "Interne Seiten mit #/ schreiben, z. B. #/kontakt, #/produkte, #/hersteller/wima, #/blog/[slug]. Die echte Adresse je Sprache wird beim Bauen eingesetzt. Externe Links mit https://"
+              - name: "kontakt_titel"
+                label: "Überschrift Kontakt"
+                widget: "string"
+                required: false
+              - name: "downloads"
+                label: "Downloads (PDF)"
+                widget: "list"
+                required: false
+                collapsed: true
+                summary: "{{fields.label}}"
+                fields:
+                  - name: "label"
+                    label: "Beschriftung"
+                    widget: "string"
+                    required: false
+                  - name: "link"
+                    label: "Datei"
+                    widget: "file"
+                    required: false
+                    media_folder: "/assets/dokumente"
+                    public_folder: "assets/dokumente"
+              - name: "copyright"
+                label: "Copyright-Zeile"
+                widget: "string"
+                required: false
+          - name: "newsletter"
+            label: "Newsletter"
+            widget: "object"
+            i18n: true
+            collapsed: true
+            fields:
+              - name: "titel"
+                label: "Titel"
+                widget: "string"
+                required: false
+              - name: "text"
+                label: "Text"
+                widget: "text"
+                required: false
+              - name: "feld_label"
+                label: "Feldbeschriftung"
+                widget: "string"
+                required: false
+              - name: "einwilligung"
+                label: "Einwilligungstext"
+                widget: "text"
+                required: false
+              - name: "button"
+                label: "Button"
+                widget: "string"
+                required: false
+              - name: "action"
+                label: "Formular-Adresse (Newsletter-Dienst)"
+                widget: "string"
+                required: false
+          - name: "formulare"
+            label: "Kontaktformular"
+            widget: "object"
+            i18n: true
+            collapsed: true
+            fields:
+              - name: "endpoint"
+                label: "Formular-Dienst (Adresse)"
+                widget: "string"
+                required: false
+                hint: "Leer = Vorschau-Modus, es wird nichts gesendet."
+              - name: "hinweis_endpoint"
+                label: "Hinweis für Entwickler"
+                widget: "text"
+                required: false
+              - name: "anfrage"
+                label: "Anfrageformular"
+                widget: "object"
+                required: false
+                collapsed: true
+                fields:
+                  - name: "titel"
+                    label: "Titel"
+                    widget: "string"
+                    required: false
+                  - name: "felder"
+                    label: "Felder"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.label}}"
+                    fields:
+                      - name: "name"
+                        label: "Technischer Name"
+                        widget: "string"
+                        required: false
+                        hint: "Nur a-z, ohne Leerzeichen. Nicht ändern bei bestehenden Feldern."
+                      - name: "label"
+                        label: "Beschriftung"
+                        widget: "string"
+                        required: false
+                      - name: "pflicht"
+                        label: "Pflichtfeld"
+                        widget: "boolean"
+                        required: false
+                      - name: "typ"
+                        label: "Feldtyp"
+                        widget: "select"
+                        required: false
+                        hint: "Leer = einzeilige Eingabe. text = mehrzeiliges Textfeld, auswahl = Auswahlliste."
+                        options:
+                          - label: "E-Mail"
+                            value: "email"
+                          - label: "Telefon"
+                            value: "tel"
+                          - label: "Mehrzeiliger Text"
+                            value: "text"
+                          - label: "Auswahlliste"
+                            value: "auswahl"
+                      - name: "optionen"
+                        label: "Auswahl (nur Feldtyp Auswahlliste)"
+                        widget: "list"
+                        required: false
+                        hint: "Erster Eintrag leer = 'Bitte wählen'."
+                        field:
+                          name: "punkt"
+                          label: "Option"
+                          widget: "string"
+                          required: false
+                  - name: "einwilligung"
+                    label: "Einwilligungstext"
+                    widget: "text"
+                    required: false
+                  - name: "button"
+                    label: "Button"
+                    widget: "string"
+                    required: false
+                  - name: "danke"
+                    label: "Danke-Text"
+                    widget: "text"
+                    required: false
+                  - name: "fehler"
+                    label: "Fehler-Text"
+                    widget: "text"
+                    required: false
+          - name: "url_muster"
+            label: "Adressmuster (Technik)"
+            widget: "object"
+            hint: "Wie auf der alten WordPress-Seite. Nur nach Rücksprache ändern, sonst gehen Google-Rankings verloren."
+            i18n: true
+            collapsed: true
+            fields:
+              - name: "blog"
+                label: "Blog"
+                widget: "string"
+                required: false
+              - name: "job"
+                label: "Stellen"
+                widget: "string"
+                required: false
+              - name: "produkt"
+                label: "Produkte"
+                widget: "string"
+                required: false
+              - name: "hersteller"
+                label: "Hersteller"
+                widget: "string"
+                required: false
+          - name: "seiten"
+            label: "Seiten und Adressen (Technik)"
+            widget: "list"
+            hint: "Welche Datei unter welcher Adresse erscheint. Nur nach Rücksprache ändern."
+            i18n: true
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{fields.url}}  ←  {{fields.datei}}"
+            fields:
+              - name: "pfad"
+                label: "Interner Pfad (#/…)"
+                widget: "string"
+                required: false
+              - name: "url"
+                label: "Adresse"
+                widget: "string"
+                required: false
+              - name: "datei"
+                label: "Datei"
+                widget: "string"
+                required: false
+        icon: "settings"

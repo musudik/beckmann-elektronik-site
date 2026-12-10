@@ -13,37 +13,44 @@
     "karte_link": "https://maps.google.com/maps?q=Dieselstraße%207%2085232%20Bergkirchen%20Germany"
   },
   "sprache": {
-    "code": "de",
-    "_hinweis": "Englische Texte stehen in content/en/. Seiten ohne englische Datei werden auf Deutsch angezeigt."
+    "_hinweis": "Englische Texte stehen in content/en/. Seiten ohne englische Datei werden auf Deutsch angezeigt.",
+    "code": "de"
   },
   "navigation": [
     {
       "label": "Home",
-      "link": "#/"
+      "link": "#/",
+      "hervorgehoben": false
     },
     {
       "label": "Hersteller",
-      "link": "#/hersteller"
+      "link": "#/hersteller",
+      "hervorgehoben": false
     },
     {
       "label": "Produkte",
-      "link": "#/produkte"
+      "link": "#/produkte",
+      "hervorgehoben": false
     },
     {
       "label": "Lösungen",
-      "link": "#/loesungen"
+      "link": "#/loesungen",
+      "hervorgehoben": false
     },
     {
       "label": "Über uns",
-      "link": "#/ueber-uns"
+      "link": "#/ueber-uns",
+      "hervorgehoben": false
     },
     {
       "label": "Blog",
-      "link": "#/blog"
+      "link": "#/blog",
+      "hervorgehoben": false
     },
     {
       "label": "Kontakt",
-      "link": "#/kontakt"
+      "link": "#/kontakt",
+      "hervorgehoben": false
     },
     {
       "label": "Karriere",
@@ -52,6 +59,7 @@
     }
   ],
   "footer": {
+    "seiten_titel": "Seiten",
     "spalte_links": [
       {
         "label": "Startseite",
@@ -86,6 +94,7 @@
         "link": "#/kontakt"
       }
     ],
+    "rechtliches_titel": "Rechtliches",
     "spalte_rechtliches": [
       {
         "label": "FAQ",
@@ -123,9 +132,7 @@
         "link": "assets/dokumente/linecard-de.pdf"
       }
     ],
-    "copyright": "Copyright © {jahr} · Beckmann Elektronik GmbH",
-    "seiten_titel": "Seiten",
-    "rechtliches_titel": "Rechtliches"
+    "copyright": "Copyright © {jahr} · Beckmann Elektronik GmbH"
   },
   "newsletter": {
     "titel": "Newsletter",
@@ -136,7 +143,6 @@
     "action": "https://t9fab643f.emailsys1a.net/42/8072/dfe406442e/subscribe/form.html"
   },
   "formulare": {
-    "endpoint": "",
     "hinweis_endpoint": "Hier die Adresse des Formular-Dienstes eintragen (z. B. https://formspree.io/f/xxxx). Leer = Vorschau-Modus, es wird nichts gesendet.",
     "anfrage": {
       "titel": "Kontaktieren Sie uns:",
@@ -149,6 +155,7 @@
         {
           "name": "salutation",
           "label": "Anrede",
+          "pflicht": false,
           "typ": "auswahl",
           "optionen": [
             "",
@@ -159,40 +166,46 @@
         },
         {
           "name": "firstname",
-          "label": "Vorname"
+          "label": "Vorname",
+          "pflicht": false
         },
         {
           "name": "surname",
-          "label": "Nachname"
+          "label": "Nachname",
+          "pflicht": false
         },
         {
           "name": "email",
           "label": "Email",
-          "typ": "email",
-          "pflicht": true
+          "pflicht": true,
+          "typ": "email"
         },
         {
           "name": "phone",
           "label": "Telefon",
+          "pflicht": false,
           "typ": "tel"
         },
         {
           "name": "street",
-          "label": "Straße"
+          "label": "Straße",
+          "pflicht": false
         },
         {
           "name": "postcode",
-          "label": "Postleitzahl"
+          "label": "Postleitzahl",
+          "pflicht": false
         },
         {
           "name": "place",
-          "label": "Ort"
+          "label": "Ort",
+          "pflicht": false
         },
         {
           "name": "yourquestion",
           "label": "Ihre Anfrage",
-          "typ": "text",
-          "pflicht": true
+          "pflicht": true,
+          "typ": "text"
         }
       ],
       "einwilligung": "Ich habe die Datenschutzerklärung zur Kenntnis genommen. Ich stimme zu, dass meine Daten und Angaben zur Beantwortung meiner Anfrage elektronisch erhoben und gespeichert werden dürfen.",
@@ -201,7 +214,12 @@
       "fehler": "Das hat leider nicht geklappt. Bitte rufen Sie uns an oder schreiben Sie an info@beckmann-elektronik.de."
     }
   },
-  "url_muster": { "blog": "/{slug}/", "job": "/job/{slug}/", "produkt": "/produkt/{slug}/", "hersteller": "/supplier/{slug}/" },
+  "url_muster": {
+    "blog": "/{slug}/",
+    "job": "/job/{slug}/",
+    "produkt": "/produkt/{slug}/",
+    "hersteller": "/supplier/{slug}/"
+  },
   "seiten": [
     {
       "pfad": "/",
