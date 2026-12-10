@@ -1,7 +1,7 @@
 {
   "_hinweis": "Job openings (English). Same structure as content/jobs.json; keep 'slug' identical to the German entry.",
   "gemeinsam": {
-    "wir_bieten_titel": "What we offer…",
+    "wir_bieten_titel": "What we offer…!!",
     "wir_bieten": [
       "Spacious, modern office",
       "Fully equipped kitchen in the office",
@@ -16,9 +16,9 @@
   },
   "eintraege": [
     {
+      "titel": "Sales Representative Baden-Württemberg (m|f|d)",
       "slug": "sales-representative-baden-wuerttemberg-mfd",
       "uebersetzung_von": "mitarbeiterin-vertrieb-baden-wuerttemberg-mwd",
-      "titel": "Sales Representative Baden-Württemberg (m|f|d)",
       "einleitung": "For more than 40 years, everything here has revolved around people. We believe that building a shared foundation of trust and knowledge helps bring out the best in all of us. As specialists in our industry, we know that not everyone has to be able to do everything. But we do know that as a team we can achieve anything. We are looking for reinforcement for our Baden-Württemberg sales territory. You work from home and spend about half your time on site with our customers, usually on day trips.",
       "listen": [
         {
@@ -62,9 +62,9 @@
       ]
     },
     {
+      "titel": "Inside Sales Representative (m|f|d)",
       "slug": "internal-sales-representative-mfd",
       "uebersetzung_von": "mitarbeiterin-vertriebsinnendienst-mwd",
-      "titel": "Inside Sales Representative (m|f|d)",
       "einleitung": "For more than 40 years, everything here has revolved around people. We believe that building a shared foundation of trust and knowledge helps bring out the best in all of us. As specialists in our industry, we know that not everyone has to be able to do everything. But we do know that as a team we can achieve anything.",
       "listen": [
         {
