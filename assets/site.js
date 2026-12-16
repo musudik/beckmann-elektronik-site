@@ -46,22 +46,50 @@ $$('[data-pw]').forEach(root => {
 });
 
 /* Artikelsuche auf der Produktseite (?q=… aus der Suche auf der Startseite wird übernommen) */
+/* Katalog (/our-products/): die ersten Artikel stehen im HTML; sobald jemand sucht oder filtert,
+   wird /katalog-index.json (alle Artikel) geladen und die Tabelle daraus neu gefüllt (max. 100 Zeilen, "Weitere" lädt nach). */
 $$('[data-katalog]').forEach(root => {
-  const rows = $$('tbody tr[data-s]', root), leer = root.querySelector('.kein-treffer'), count = root.querySelector('.count');
-  const q = root.querySelector('[name=q]'), h = root.querySelector('[name=h]'), g = root.querySelector('[name=g]');
+  const D = root.dataset, tbody = root.querySelector('tbody'), leer = root.querySelector('.kein-treffer'), count = root.querySelector('.count');
+  const mehr = root.querySelector('.mehr'), q = root.querySelector('[name=q]'), h = root.querySelector('[name=h]'), g = root.querySelector('[name=g]');
+  const zahl = (n) => n.toLocaleString(D.zahlen), SEITE = 100;
+  let idx = null, laden = null, treffer = [], gezeigt = 0;
   root.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
-  const draw = () => {
-    const s = q.value.trim().toLowerCase();
-    let n = 0;
-    rows.forEach(r => {
-      const on = (!h.value || r.dataset.h === h.value) && (!g.value || r.dataset.g === g.value) && (!s || r.dataset.s.includes(s));
-      r.hidden = !on; if (on) n++;
-    });
-    leer.hidden = n > 0;
-    count.textContent = root.dataset.treffer.replace('{n}', n).replace('{m}', rows.length) + root.dataset.auszug;
+  const holen = () => laden || (laden = fetch(D.index).then(r => r.json()).then(j => {
+    idx = j;
+    /* Suchtext je Artikel einmal vorbereiten */
+    idx.s = idx.a.map(r => (r[0] + ' ' + (idx.h[r[2]] || '') + ' ' + (r[4] || '')).toLowerCase());
+  }));
+  const zeile = (r) => {
+    const url = D.url.replace('{slug}', encodeURIComponent(r[1])), tr = document.createElement('tr');
+    tr.className = 'z';
+    tr.innerHTML = `<td class="nr" data-l="${esc(D.lArtikel)}"><a href="${esc(url)}">${esc(r[0])}</a></td><td data-l="${esc(D.lHersteller)}">${esc(idx.h[r[2]] || '')}</td>`
+      + `<td data-l="${esc(D.lBeschreibung)}">${esc(r[4] || '–')}</td><td data-l=""><a class="btn small ghost" href="${esc(url)}#contact-form">${esc(D.anfragen)}</a></td>`;
+    return tr;
   };
-  [q, h, g].forEach(el => el.addEventListener('input', draw));
-  /* ?h=WIMA (Link von der Herstellerseite) wählt den Hersteller vor */
+  const zeigen = () => {
+    const frag = document.createDocumentFragment();
+    treffer.slice(gezeigt, gezeigt + SEITE).forEach(r => frag.appendChild(zeile(r)));
+    gezeigt = Math.min(treffer.length, gezeigt + SEITE);
+    tbody.insertBefore(frag, leer);
+    mehr.hidden = gezeigt >= treffer.length;
+    count.textContent = D.treffer.replace('{n}', zahl(treffer.length)).replace('{m}', zahl(idx.a.length))
+      + (gezeigt < treffer.length ? D.erste.replace('{k}', zahl(gezeigt)) : '') + D.auszug;
+  };
+  const draw = async () => {
+    if (!idx) { count.textContent = D.laedt; await holen(); }
+    const worte = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const hi = h.value ? idx.h.indexOf(h.value) : -1, gi = g.value ? idx.g.indexOf(g.value) : -1;
+    treffer = idx.a.filter((r, i) => (hi < 0 || r[2] === hi) && (gi < 0 || r[3] === gi) && worte.every(w => idx.s[i].includes(w)));
+    $$('tr[data-s], tr.z', tbody).forEach(tr => tbody.removeChild(tr));
+    gezeigt = 0; leer.hidden = treffer.length > 0;
+    zeigen();
+  };
+  let timer;
+  q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(draw, 200); });
+  [h, g].forEach(el => el.addEventListener('input', draw));
+  q.addEventListener('focus', holen, { once: true });
+  mehr.querySelector('button').addEventListener('click', zeigen);
+  /* ?h=WIMA (Link von der Herstellerseite) bzw. ?q=… (Suche auf der Startseite) */
   const hv = params.get('h');
   if (hv && [...h.options].some(o => o.value === hv)) h.value = hv;
   if (params.get('q')) q.value = params.get('q');

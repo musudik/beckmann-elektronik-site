@@ -12,13 +12,13 @@
       "eintraege": [
         {
           "titel": "Market insights",
-          "text": "42 years of experience help us understand the markets and navigate them to your advantage.",
+          "text": "Over 45 years of experience help us understand the markets and navigate them to your advantage.",
           "punkte": [
             "Identifying high runners",
             "Low-risk product alternatives",
             "A look ahead at new technologies"
           ],
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/1-1024x731.jpg"
+          "bild": "assets/bilder/1-1024x731.jpg"
         },
         {
           "titel": "Engineering expertise",
@@ -30,7 +30,7 @@
             "Lifetime calculation",
             "Proactive review of cost-effective alternatives"
           ],
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/2-1024x731.jpg"
+          "bild": "assets/bilder/2-1024x731.jpg"
         },
         {
           "titel": "Seamless supply",
@@ -41,12 +41,12 @@
             "First-class PCN management",
             "Customer-specific barcodes"
           ],
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/3-1-1024x731.jpg"
+          "bild": "assets/bilder/3-1-1024x731.jpg"
         },
         {
           "titel": "Leading suppliers",
           "text": "Trusted, long-standing partnerships with our suppliers give us in-depth knowledge, so we can realise custom designs that meet even seemingly impossible application requirements for our customers.",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/leadingsuppliers-1024x731.png"
+          "bild": "assets/bilder/leadingsuppliers-1024x731.png"
         }
       ]
     },
@@ -92,7 +92,7 @@
         {
           "titel": "Deep and broad market knowledge",
           "punkte": [
-            "42+ years of experience",
+            "45+ years of experience",
             "Direct contact with the manufacturer",
             "Information on lead-time trends",
             "Supplying a wide range of industries"

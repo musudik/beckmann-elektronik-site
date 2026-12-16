@@ -13,7 +13,7 @@
         "In Michael's eyes, the ideal company serves the customer's needs as they arise. It is able to adapt and change constantly, because the industry itself is constantly changing. It strives to keep improving and to expand its knowledge – and the knowledge of its customers. That way, the company can keep developing new solutions and drive the industry forward.",
         "Beckmann Elektronik as we know it today was born from these values. To this day, we strive to keep ourselves and our customers at the forefront of the industry, to develop new solutions for unique problems and to shape the future together."
       ],
-      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/Beck-History-1024x731.png",
+      "bild": "assets/bilder/Beck-History-1024x731.png",
       "bild_alt": "Beckmann history"
     },
     {
@@ -26,12 +26,12 @@
       "absaetze": [
         "The electronic components market is a dynamic environment in which development cycles keep getting shorter, product innovations happen regularly and new individual customer requirements and logistics concepts appear every day.",
         "To keep pace with these ever-changing tides, we have to become fluid ourselves. Beckmann is involved in every process along the way to secure access to the market as well as to meet the changing needs of the industry and of each of our customers. By adapting to change as it happens, we help move the industry forward.",
-        "- 42+ years of experience",
+        "- 45+ years of experience",
         "- Information on lead-time trends",
         "- Direct contact with the manufacturer",
         "- Supplying a wide range of industries"
       ],
-      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/6-scaled.jpg",
+      "bild": "assets/bilder/6-scaled.jpg",
       "bild_alt": "Beckmann Elektronik"
     },
     {
@@ -43,7 +43,7 @@
           "text": "Beckmann Elektronik was founded in 1979, and we keep evolving to this day."
         },
         {
-          "titel": "16+ franchised manufacturers",
+          "titel": "18 franchised manufacturers",
           "text": "Our franchised manufacturers are among the world market leaders in their field. They are our reliable partners."
         },
         {
@@ -55,7 +55,7 @@
           "text": "Our staff are specialists in their field who keep training and expanding their knowledge."
         },
         {
-          "titel": "42+ years of technical expertise",
+          "titel": "45+ years of technical expertise",
           "text": "We stand for decades of in-depth experience with products and their applications."
         },
         {
@@ -98,31 +98,31 @@
         {
           "name": "Michael Beckmann",
           "rolle": "Managing Director",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04169-683x1024-1.jpg",
+          "bild": "assets/bilder/DSC04169-683x1024-1.jpg",
           "video": "https://www.youtube.com/watch?v=eaOtndqEP5c"
         },
         {
           "name": "Martin Wagner",
           "rolle": "Head of Technical Sales & authorised signatory",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04503-683x1024-1.jpg",
+          "bild": "assets/bilder/DSC04503-683x1024-1.jpg",
           "video": "https://www.youtube.com/watch?v=437nM4N0m40"
         },
         {
           "name": "Matthias Kleinheinz",
           "rolle": "Head of Purchasing",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/S-681x1024-1.jpg",
-          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoMatthiasKlenheinz.mp4"
+          "bild": "assets/bilder/S-681x1024-1.jpg",
+          "video": "assets/video/VideoMatthiasKlenheinz.mp4"
         },
         {
           "name": "Dimitri Bleile",
           "rolle": "Area Sales Manager",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg",
-          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoDimitriBleile.mp4"
+          "bild": "assets/bilder/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg",
+          "video": "assets/video/VideoDimitriBleile.mp4"
         },
         {
           "name": "Inside sales team",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2020/02/VideoInsideSales.jpg",
-          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoInsideSales1.mp4"
+          "bild": "assets/bilder/VideoInsideSales.jpg",
+          "video": "assets/video/VideoInsideSales1.mp4"
         }
       ]
     }

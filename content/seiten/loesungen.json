@@ -12,13 +12,13 @@
       "eintraege": [
         {
           "titel": "Markteinblicke",
-          "text": "42 Jahre Erfahrung helfen uns, die Märkte zu verstehen und zu Ihrem Vorteil durch diese zu navigieren.",
+          "text": "Über 45 Jahre Erfahrung helfen uns, die Märkte zu verstehen und zu Ihrem Vorteil durch diese zu navigieren.",
           "punkte": [
             "Identifizierung von High-Runnern",
             "Produktalternativen mit geringem Risiko",
             "Vorausschau auf neue Technologien"
           ],
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/1-1024x731.jpg"
+          "bild": "assets/bilder/1-1024x731.jpg"
         },
         {
           "titel": "Engineering-Kompetenz",
@@ -30,7 +30,7 @@
             "Lebensdauerberechnung",
             "Proaktive Prüfung kostengünstiger Alternativen"
           ],
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/2-1024x731.jpg"
+          "bild": "assets/bilder/2-1024x731.jpg"
         },
         {
           "titel": "Nahtlose Versorgung",
@@ -41,12 +41,12 @@
             "Erstklassiges PCN-Management",
             "Kundenspezifische Barcodes"
           ],
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/3-1-1024x731.jpg"
+          "bild": "assets/bilder/3-1-1024x731.jpg"
         },
         {
           "titel": "Führende Lieferanten",
           "text": "Durch vertrauensvolle, langjährige Partnerschaften mit unseren Lieferanten verfügen wir über tiefgreifendes Wissen, wodurch wir Sonderanfertigungen realisieren können, die auch scheinbar unmögliche Anwendungsanforderungen für unsere Kunden erfüllen.",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/leadingsuppliers-1024x731.png"
+          "bild": "assets/bilder/leadingsuppliers-1024x731.png"
         }
       ]
     },
@@ -92,7 +92,7 @@
         {
           "titel": "Tiefe und breite Marktkenntnisse",
           "punkte": [
-            "42+ Jahre Erfahrung",
+            "45+ Jahre Erfahrung",
             "Direkter Kontakt zum Hersteller",
             "Informationen über Lieferzeitentrends",
             "Belieferung einer Vielzahl von Industrien"

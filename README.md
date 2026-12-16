@@ -18,7 +18,7 @@ Aus den JSON-Dateien baut **Eleventy** fertige HTML-Seiten mit echten Adressen (
 | `content/blog.json` | Blogbeiträge |
 | `content/katalog.json` | Artikelkatalog für die Suche (wird per Skript erzeugt, siehe unten) |
 | `content/en/` | Englische Fassung: `site.json` (Menü, Fußzeile, Formular), alle Seiten in `seiten/`, dazu `blog.json`, `jobs.json`, `produktwissen.json`, `bausteine.json` |
-| `src/` | Eleventy: `src/_lib/render.js` baut aus den Abschnitten das HTML, `src/_data/seiten.js` listet alle Seiten, dazu `sitemap.xml` und `robots.txt`. Normalerweise nicht anfassen. |
+| `src/` | Eleventy: `src/_lib/render.js` baut aus den Abschnitten das HTML, `src/_data/seiten.js` listet alle Seiten, dazu Sitemap (`sitemap*.11ty.js`), `robots.txt` und der Katalog-Suchindex (`katalog-index.11ty.js`). Normalerweise nicht anfassen. |
 | `assets/` | Design (`style.css`), Browser-Helfer (`site.js`), Animationen (`motion.js`, `story.js`), Illustrationen (`illus.js`, werden beim Bauen eingesetzt) und die Schrift Source Sans 3 (lokal, ohne Google-Server). Normalerweise nicht anfassen. |
 | `assets/bilder/`, `assets/hersteller/`, `assets/dokumente/` | Fotos, Hersteller-Logos und PDFs (Line Card, ISO-Zertifikat), aus dem OneDrive-Ordner übernommen und verkleinert |
 | `tools/katalog_export.py` | Holt den kompletten Katalog aus dem alten Shop |
@@ -45,7 +45,7 @@ Jeder Eintrag hat links **Deutsch** und rechts **Englisch** (gespeichert in `con
 
 **CMS anpassen (Entwickler):** `tools/cms_config.py` beschreibt jeden Abschnitt-Typ genau einmal (dieselben Namen wie in `src/_lib/render.js`), jede Seite nennt ihre erlaubten Typen. Nach Änderungen `python3 tools/cms_config.py` ausführen. Kommt ein neues Feld dazu, einmal `python3 tools/cms_config.py --ordnen` laufen lassen: Das bringt die JSON-Dateien in die Reihenfolge, in der das CMS speichert, damit Git-Diffs nach einer CMS-Änderung nur die geänderte Zeile zeigen (Inhalt bleibt gleich). Leere optionale Felder speichert das CMS nicht; der Code geht damit um.
 
-Der Artikelkatalog (`content/katalog.json`, bald ca. 49.800 Artikel) ist bewusst **nicht** im CMS; er wird per Skript aus dem Shop bzw. der Warenwirtschaft erzeugt.
+Der Artikelkatalog (`content/katalog.json`, ca. 53.000 Artikel) ist bewusst **nicht** im CMS; er wird per Skript aus dem Shop bzw. der Warenwirtschaft erzeugt.
 
 ## So ist eine Seite aufgebaut
 
@@ -153,13 +153,24 @@ Die Felder des Formulars stehen in `formulare.anfrage`. `"pflicht": true` macht 
 
 ## Artikelkatalog aktualisieren
 
-`content/katalog.json` enthält zurzeit nur 40 Beispielartikel. Den vollständigen Katalog (ca. 49.800 Artikel) erzeugt:
+`content/katalog.json` enthält den kompletten Katalog des alten Shops (ca. 53.000 Artikel, Stand siehe Feld `stand`). Neu erzeugen:
 
 ```
 python3 tools/katalog_export.py
 ```
 
-Das funktioniert, solange der alte Shop noch erreichbar ist. Danach pflegt man den Katalog am besten als Export aus der Warenwirtschaft (gleiche Felder: `nr`, `hersteller`, `gruppe`, `beschreibung`).
+Das Skript liest die Store API des alten Shops (534 Seiten à 100 Artikel, gut 30 Minuten, mit Pausen gegen „429 Too Many Requests"). Jede Seite wird in `tools/export/` zwischengespeichert (steht in `.gitignore`): Bricht der Lauf ab, setzt ein erneuter Aufruf dort fort. Für einen frischen Export den Ordner `tools/export/` vorher löschen.
+
+Felder je Artikel: `nr` (Artikelnummer = Produktname im Shop), `slug` (URL-Teil, 1:1 aus dem Shop: `/produkt/<slug>/`), `sku`, `hersteller` (Shop-Attribut „Brand", sonst aus dem Kürzel der sku), `gruppe` (eine der drei Produktgruppen oder „Sonstige"), `kategorie` (Shop-Kategorie), `beschreibung`, ggf. `alte_slugs` (Dubletten im Shop, werden in M4 per 301 umgeleitet).
+Wenn der alte Shop abgeschaltet ist, kommt der Katalog als Export aus der Warenwirtschaft (gleiche Felder).
+
+**So wird der Katalog gebaut:**
+- Jede Artikelnummer bekommt eine eigene Seite (deutsch `/produkt/<slug>/`, englisch `/en/produkt/<slug>/`) mit Anfrageformular und schema.org-Daten (`Product` mit Hersteller, Artikelnummer, Beschreibung; `BreadcrumbList`). Preise gibt es nicht, daher kein `offers`.
+- Artikel **ohne Beschreibung** gelten als dünne Seiten: `noindex, follow` und nicht in der Sitemap (Regel `duenn()` in `src/_lib/render.js`).
+- Die Seite „Produkte" zeigt die ersten 50 Artikel direkt im HTML. Sobald jemand sucht oder filtert, lädt der Browser `/katalog-index.json` (alle Artikel, kompakt) und zeigt jeweils 100 Treffer, „Weitere Treffer anzeigen" lädt nach. Herstellerseiten zeigen 50 Artikel und verlinken den gefilterten Katalog.
+- Die Sitemap ist geteilt: `/sitemap.xml` ist ein Index auf `/sitemap-1.xml`, `/sitemap-2.xml` … (je 20.000 Adressen).
+- **Vorschau-Builds** (Cloudflare, `VORSCHAU=1`) bauen nur 6.000 Artikel (jeden n-ten), weil Cloudflare im Gratis-Tarif höchstens 20.000 Dateien je Version erlaubt. Die Umgebungsvariable `KATALOG_MAX` ändert das: `KATALOG_MAX=0` baut alles, `KATALOG_MAX=500` macht lokale Builds schnell.
+- Der komplette Build (ca. 107.000 Seiten) braucht etwa 1 GB Platz in `_site/`.
 
 ## Fehler finden
 
@@ -168,6 +179,8 @@ Fast immer fehlt ein Komma zwischen zwei Einträgen, ein Anführungszeichen ist 
 Prüfen kann man eine Datei z. B. auf jsonlint.com. Ein Editor wie VS Code markiert solche Fehler sofort.
 
 ## Veröffentlichen
+
+Schritt für Schritt (lokal, Vorschau über Git/Cloudflare, Live-Server Hetzner) mit Ablaufdiagrammen: siehe `DEPLOY.md`.
 
 `npm run build` erzeugt die fertige Website im Ordner `_site/`; nur dieser Ordner kommt auf den Webspace (später automatisch per GitHub Actions auf Hetzner).
 **Lokal ansehen (Windows):** im Ordner `npm start` ausführen und http://localhost:8080 öffnen. Nach jeder Änderung an einer JSON-Datei baut Eleventy die Seiten neu und lädt den Browser automatisch neu.
@@ -181,5 +194,5 @@ Mit GitHub und Netlify geht es noch bequemer: JSON-Datei direkt auf github.com b
 - [ ] **Zeitleiste** auf „Über uns" füllen: Auf der alten Seite stand dort Platzhaltertext (Lorem ipsum).
 - [ ] **Erklärung zur Barrierefreiheit** prüfen.
 - [ ] **Formular-Endpoint** eintragen und Testanfrage schicken.
-- [ ] **Vollständigen Katalog** exportieren.
+- [x] **Vollständigen Katalog** exportieren (M2).
 - [ ] Alte Adressen der WordPress-Seite, die es so nicht mehr gibt, per 301 auf die neuen umleiten (`.htaccess`, Meilenstein M4).

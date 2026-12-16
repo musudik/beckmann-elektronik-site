@@ -29,6 +29,7 @@ from pathlib import Path
 BASIS = "https://beckmann-elektronik.de/wp-json/wc/store/v1/products"
 ZIEL = Path(__file__).resolve().parent.parent / "content" / "katalog.json"
 PAUSE = 1.0  # Sekunden zwischen den Seiten
+CACHE = Path(__file__).resolve().parent / "export"  # Zwischenspeicher je Seite (in .gitignore), erlaubt Fortsetzen
 
 # Gruppenzuordnung über Stichworte in den WooCommerce-Kategorien
 GRUPPEN = [
@@ -51,9 +52,15 @@ def gruppe(kategorien):
     return "Sonstige"
 
 
+def unterkategorie(kategorien):
+    """Feinste Kategorie (die mit dem längsten Namen ist im Shop meist die Unterkategorie)."""
+    namen = [text(k.get("name")) for k in kategorien if k.get("name")]
+    return max(namen, key=len) if namen else ""
+
+
 def hersteller(p):
     for a in p.get("attributes", []):
-        if "hersteller" in a.get("name", "").lower() or "manufacturer" in a.get("name", "").lower():
+        if a.get("name", "").strip().lower() in ("brand", "marke", "hersteller", "manufacturer") or a.get("taxonomy") == "pa_brand":
             terms = a.get("terms") or []
             if terms:
                 return text(terms[0].get("name"))
@@ -63,6 +70,18 @@ def hersteller(p):
 
 
 def seite(nr):
+    c = CACHE / f"seite-{nr:04d}.json"
+    if c.exists():
+        d = json.loads(c.read_text(encoding="utf-8"))
+        return d["daten"], d["seiten"]
+    daten, tp = seite_laden(nr)
+    if daten:
+        CACHE.mkdir(exist_ok=True)
+        c.write_text(json.dumps({"daten": daten, "seiten": tp}, ensure_ascii=False), encoding="utf-8")
+    return daten, tp
+
+
+def seite_laden(nr):
     url = f"{BASIS}?per_page=100&page={nr}"
     for versuch in range(5):
         try:
@@ -93,13 +112,15 @@ def main():
                 "sku": text(p.get("sku")),
                 "hersteller": hersteller(p),
                 "gruppe": gruppe(p.get("categories", [])),
+                "kategorie": unterkategorie(p.get("categories", [])),
                 "beschreibung": text(p.get("short_description")) or text(p.get("description"))[:200],
             })
         print(f"Seite {nr}/{gesamt_seiten or '?'}: {len(artikel)} Artikel", file=sys.stderr)
         if gesamt_seiten and nr >= gesamt_seiten:
             break
         nr += 1
-        time.sleep(PAUSE)
+        if not (CACHE / f"seite-{nr:04d}.json").exists():
+            time.sleep(PAUSE)  # nur vor echten Abfragen warten
 
     # Dubletten (gleiche sku bzw. gleicher Name): eine Seite, die übrigen Adressen als alte_slugs
     haupt = {}
@@ -116,6 +137,18 @@ def main():
             h.setdefault("alte_slugs", []).extend(a.pop("alte_slugs", []))
         h.setdefault("alte_slugs", []).append(a["slug"])
     artikel = list(haupt.values())
+
+    # Fehlt die Marke im Shop, über das Kürzel vor der Artikelnummer ergänzen (z. B. "NIC-…" → "NIC Components")
+    kuerzel = {}
+    for a in artikel:
+        if a["hersteller"] and "-" in a["sku"]:
+            kuerzel.setdefault(a["sku"].split("-")[0].upper(), {}).setdefault(a["hersteller"], 0)
+            kuerzel[a["sku"].split("-")[0].upper()][a["hersteller"]] += 1
+    for a in artikel:
+        if not a["hersteller"] and "-" in a["sku"]:
+            k = kuerzel.get(a["sku"].split("-")[0].upper())
+            if k:
+                a["hersteller"] = max(k, key=k.get)
 
     ZIEL.write_text(json.dumps({
         "_hinweis": "Automatisch erzeugt mit tools/katalog_export.py. Nicht von Hand bearbeiten, sondern neu exportieren.",

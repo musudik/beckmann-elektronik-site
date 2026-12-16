@@ -13,7 +13,7 @@
         "In Michaels Augen sollte das ideale Unternehmen die Bedürfnisse des Kunden so bedienen, wie sie entstehen. Es sollte in der Lage sein, sich ständig anzupassen und zu verändern, da die Branche selbst einem ständigen Wandel unterworfen ist. Es sollte bestrebt sein, sich ständig zu verbessern und sein Wissen zu erweitern – sowie das Wissen seiner Kunden zu erweitern. Auf diese Weise kann das Unternehmen ständig neue Lösungen entwickeln und die Branche vorantreiben.",
         "Aus diesen Werten heraus wurde Beckmann Elektronik, wie wir es heute kennen, geboren. Bis heute sind wir bestrebt, uns und unsere Kunden an der Spitze der Branche zu halten, neue Lösungen für einzigartige Probleme zu entwickeln und gemeinsam die Zukunft zu gestalten."
       ],
-      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/Beck-History-1024x731.png",
+      "bild": "assets/bilder/Beck-History-1024x731.png",
       "bild_alt": "Beckmann Geschichte"
     },
     {
@@ -26,12 +26,12 @@
       "absaetze": [
         "Der Markt für elektronische Bauelemente ist ein dynamisches Umfeld, in dem die Entwicklungszyklen immer kürzer werden, Produktinnovationen regelmäßig stattfinden und täglich neue individuelle Kundenanforderungen und Logistikkonzepte auftauchen.",
         "Um mit diesen ständig wechselnden Gezeiten Schritt zu halten, müssen wir selbst fluide werden. Beckmann ist in jeden Prozess entlang des Weges involviert, um sowohl den Zugang zum Markt als auch die sich ändernden Bedürfnisse der Branche und unserer individuellen Kunden zu gewährleisten. Indem wir uns an Veränderungen anpassen, sobald sie entstehen, helfen wir, die Industrie voranzubringen.",
-        "- 42+ Jahre Erfahrung",
+        "- 45+ Jahre Erfahrung",
         "- Informationen zu Lieferzeitentrends",
         "- Direkter Kontakt zum Hersteller",
         "- Versorgung verschiedenster Industrien"
       ],
-      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/07/6-scaled.jpg",
+      "bild": "assets/bilder/6-scaled.jpg",
       "bild_alt": "Beckmann Elektronik"
     },
     {
@@ -43,7 +43,7 @@
           "text": "Beckmann Elektronik wurde 1979 gegründet, und wir entwickeln uns bis heute weiter."
         },
         {
-          "titel": "+16 Vertragshersteller",
+          "titel": "18 Vertragshersteller",
           "text": "Unsere Vertragshersteller gehören zu den Weltmarktführern in ihrem Bereich. Sie sind unsere zuverlässigen Partner."
         },
         {
@@ -55,7 +55,7 @@
           "text": "Unser Personal besteht aus Spezialisten auf ihrem Gebiet, die sich ständig weiterbilden und ihr Wissen erweitern."
         },
         {
-          "titel": "42+ Jahre technische Expertise",
+          "titel": "45+ Jahre technische Expertise",
           "text": "Wir stehen für jahrzehntelange und tiefgreifende Erfahrung mit Produkten und deren Anwendungen."
         },
         {
@@ -71,23 +71,23 @@
       "eintraege": [
         {
           "jahr": "1979",
-          "titel": "Start"
+          "titel": "Gründung"
         },
         {
           "jahr": "1992",
-          "titel": "Rebirth"
+          "titel": "Neustart"
         },
         {
           "jahr": "1999",
-          "titel": "First deliveries"
+          "titel": "Erste Lieferungen"
         },
         {
           "jahr": "2002",
-          "titel": "Production"
+          "titel": "Produktion"
         },
         {
           "jahr": "2005",
-          "titel": "Suppliers"
+          "titel": "Lieferanten"
         }
       ]
     },
@@ -98,31 +98,31 @@
         {
           "name": "Michael Beckmann",
           "rolle": "Geschäftsführer",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04169-683x1024-1.jpg",
+          "bild": "assets/bilder/DSC04169-683x1024-1.jpg",
           "video": "https://www.youtube.com/watch?v=eaOtndqEP5c"
         },
         {
           "name": "Martin Wagner",
           "rolle": "Leiter Technischer Vertrieb & Prokurist",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04503-683x1024-1.jpg",
+          "bild": "assets/bilder/DSC04503-683x1024-1.jpg",
           "video": "https://www.youtube.com/watch?v=437nM4N0m40"
         },
         {
           "name": "Matthias Kleinheinz",
           "rolle": "Leiter Einkauf",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/S-681x1024-1.jpg",
-          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoMatthiasKlenheinz.mp4"
+          "bild": "assets/bilder/S-681x1024-1.jpg",
+          "video": "assets/video/VideoMatthiasKlenheinz.mp4"
         },
         {
           "name": "Dimitri Bleile",
           "rolle": "Gebietsleiter",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg",
-          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoDimitriBleile.mp4"
+          "bild": "assets/bilder/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg",
+          "video": "assets/video/VideoDimitriBleile.mp4"
         },
         {
           "name": "Vertriebsinnendienst",
-          "bild": "https://beckmann-elektronik.de/wp-content/uploads/2020/02/VideoInsideSales.jpg",
-          "video": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/VideoInsideSales1.mp4"
+          "bild": "assets/bilder/VideoInsideSales.jpg",
+          "video": "assets/video/VideoInsideSales1.mp4"
         }
       ]
     }

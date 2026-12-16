@@ -7,7 +7,7 @@
       "uebersetzung_von": "was-bietet-die-elektrotechnik-jungen-nachwuchskraeften",
       "datum": "2022-10-26",
       "kategorie": "Careers",
-      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/10/Titelbild_Blogartikel_Nachwuchskrafte-scaled.jpg",
+      "bild": "assets/bilder/Titelbild_Blogartikel_Nachwuchskrafte-scaled.jpg",
       "illustration": "nachwuchs",
       "inhalt": [
         "## Junior sales engineer / technical sales assistant / junior field application manager – a big-picture thinker with a passion for technology",
@@ -42,7 +42,7 @@
       "uebersetzung_von": "polymer-hybrid-kondensatoren-hxf-von-nippon-chemi-con-ncc-das-beste-aus-zwei-kondensator-welten",
       "datum": "2022-10-22",
       "kategorie": "Products",
-      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/10/HXFRA_1.jpg",
+      "bild": "assets/bilder/HXFRA_1.jpg",
       "illustration": "hybrid",
       "inhalt": [
         "They should be reliable and robust and, if possible, ever more compact with increasing performance: the demands on electronic components in general and passive components in particular are constantly growing. With its latest polymer hybrid capacitors, called HXF, Nippon Chemi-Con offers the best of two capacitor worlds.",
@@ -65,11 +65,11 @@
     },
     {
       "titel": "Stabilising supply chains for electronic components",
-      "slug": "does-e-technology-have-an-image-problem-2",
+      "slug": "stabilising-supply-chains-for-electronic-components",
       "uebersetzung_von": "lieferketten-fuer-elektronische-komponenten-stabilisieren",
       "datum": "2022-09-09",
       "kategorie": "Logistics",
-      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/10/Lieferketten-stabilisieren-Bild-scaled.jpg",
+      "bild": "assets/bilder/Lieferketten-stabilisieren-Bild-scaled.jpg",
       "illustration": "lieferkette",
       "inhalt": [
         "The realisation that crises can suddenly blow supply chains apart and bring operations to a standstill has been with the electrical industry constantly over the past two years. And it doesn't even take a global pandemic to strain the supply chain system. Even crises and events confined to a small region, such as a factory fire or a natural disaster, can quickly paralyse the entire supply chain.",
@@ -96,7 +96,7 @@
       "uebersetzung_von": "pandemie-krieg-und-elektrotechnik-immer-wieder-die-lieferketten",
       "datum": "2022-09-07",
       "kategorie": "Logistics",
-      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/logistick.jpg",
+      "bild": "assets/bilder/logistick.jpg",
       "illustration": "lieferkette",
       "inhalt": [
         "They are giving more than just sales engineers and technical consultants worry lines: supply chains – a never-ending story?",
@@ -122,7 +122,7 @@
       "uebersetzung_von": "hat-die-e-technik-ein-imageproblem",
       "datum": "2022-05-20",
       "kategorie": "Electrical engineering",
-      "bild": "https://beckmann-elektronik.de/wp-content/uploads/2022/05/destiny-ayodele-0xdWoqxoF_Q-unsplash-scaled.jpg",
+      "bild": "assets/bilder/destiny-ayodele-0xdWoqxoF_Q-unsplash-scaled.jpg",
       "inhalt": [
         "## Why skilled workers are missing and what this means for young engineers and companies.",
         "Recruitment problems in electrical engineering – nothing new, at first glance. Still worrying. The brief, pandemic-related dip in demand for staff has long since been overcome.1 What's more: the current VDE study \"Labour market 2022 – electrical engineers: figures, facts, conclusions\" identifies a drastic gap between the demand for electrical engineers and young graduates in the field of electrical engineering.2 In 2022 alone, a demand for almost 20,000 additional electrical engineers would be met by only around 8,600 graduates.3 One of the reasons: interest in electrical engineering has been declining for years.4",
