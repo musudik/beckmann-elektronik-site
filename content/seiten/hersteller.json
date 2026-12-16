@@ -26,6 +26,9 @@
             "Kurze Lieferzeiten, kundenspezifische Ausführungen (auch durch eigenen Maschinenbau)",
             "Hohe Qualität"
           ],
+          "produktkategorien": [
+            "Aluminium-Elektrolyt-Kondensatoren"
+          ],
           "industrie": "Alle",
           "applikation": "Bahntechnik, AdBlue Pumpen, Getriebesteuerungen",
           "text": [
@@ -58,6 +61,9 @@
             "Automotive-zertifizierte Keramikkondensatoren",
             "Entstörkondensatoren"
           ],
+          "produktkategorien": [
+            "Keramikkondensatoren"
+          ],
           "industrie": "Industrie, Automotive",
           "applikation": "Alle, Innerhalb & außerhalb von Automobilen, Haustechnik",
           "text": [
@@ -73,6 +79,9 @@
             "Größere Bauformen, hohe Spannungen und hohe Kapazitäten (als Alternativen zu niederkapazitiven Alu-Elkos) für Industrie-Segmente",
             "High CV"
           ],
+          "produktkategorien": [
+            "Keramikkondensatoren"
+          ],
           "industrie": "Industrie, Haustechnik",
           "applikation": "EMI-Filterung",
           "text": [
@@ -87,6 +96,10 @@
           "schwerpunkt": "Keramikkondensatoren und Keramik-Bauteile für Hochfrequenz-Anwendungen",
           "punkte": [
             "Hochfrequenz-Bauteile"
+          ],
+          "produktkategorien": [
+            "Induktivitäten/Drosseln & Spulen",
+            "Keramikkondensatoren"
           ],
           "industrie": "Industrie, Haushalt, Multimedia (smarte Geräte)",
           "applikation": "Drahtlose Kommunikation (WLAN, Bluetooth, Mobilfunk, ISM-Bänder), Industrie 4.0 / Smarte Industrie / Heimanwendungen",
@@ -104,6 +117,24 @@
             "innerhalb der Produktgruppe das komplette Spektrum",
             "einer der Marktführer innerhalb seiner Produktgruppen",
             "Vielfältige Auswahl"
+          ],
+          "produktkategorien": [
+            "Ableiter",
+            "Aluminium-Elektrolyt-Kondensatoren",
+            "DC-Link Kondensatoren",
+            "Entstör-Kondensatoren (X / Y)",
+            "Ferrite & Zubehör",
+            "Ferrite Chip Beads",
+            "Folienkondensatoren",
+            "Induktivitäten/Drosseln & Spulen",
+            "Keramikkondensatoren",
+            "Leistungskondensatoren",
+            "NTC-Thermistoren",
+            "PTC-Thermistoren",
+            "Polymer-Hybrid-Kondensatoren",
+            "Stromkompensierte Drosseln",
+            "Transformatoren & Übertrager",
+            "Varistoren"
           ],
           "industrie": "Alle",
           "applikation": "Alle",
@@ -135,6 +166,21 @@
           "punkte": [
             "Technisch sehr stark bei Aluminium-Elektrolyt-Kondensatoren & Induktivitäten"
           ],
+          "produktkategorien": [
+            "Ableiter",
+            "Aluminium-Elektrolyt-Kondensatoren",
+            "Doppelschicht-Kondensatoren",
+            "Entstör-Kondensatoren (X / Y)",
+            "Ferrite Chip Beads",
+            "Folienkondensatoren",
+            "Induktivitäten/Drosseln & Spulen",
+            "Keramikkondensatoren",
+            "NTC-Thermistoren",
+            "Polymer-Hybrid-Kondensatoren",
+            "Stromkompensierte Drosseln",
+            "Tantal-Kondensatoren",
+            "Varistoren"
+          ],
           "industrie": "Industrie, Automatisierungstechnik, Automotive",
           "applikation": "Alle",
           "text": [
@@ -152,6 +198,9 @@
             "Gute Alternative zu anderen namhaften Herstellern",
             "Whitelabel-Produzent für namhafte Marken"
           ],
+          "produktkategorien": [
+            "Schutzbauteile & Sensoren"
+          ],
           "industrie": "Industrie, Haustechnik, Multimedia",
           "applikation": "jegliche Netzversorgung",
           "text": [
@@ -168,6 +217,13 @@
             "Hochwertige, langlebige Produkte",
             "Sämtliche Bauformen (Radial, SMD, Snap-Ins, Schraub-Elkos)"
           ],
+          "produktkategorien": [
+            "Aluminium-Elektrolyt-Kondensatoren",
+            "Keramikkondensatoren",
+            "Polymer Elektrolyt-Kondensatoren",
+            "Polymer-Hybrid-Kondensatoren",
+            "Varistoren"
+          ],
           "industrie": "Industrie mit hohen Anforderungen an Zuverlässigkeit, Belastbarkeit, Lebensdauer / Automotive, Erneuerbare Energien / weiße Ware",
           "applikation": "Alle",
           "text": [
@@ -181,6 +237,10 @@
           "schwerpunkt": "Keramik- und Aluminium-Elektrolyt-Kondensatoren",
           "punkte": [
             "Sehr gutes Preis/Leistungs-Verhältnis"
+          ],
+          "produktkategorien": [
+            "Aluminium-Elektrolyt-Kondensatoren",
+            "Keramikkondensatoren"
           ],
           "industrie": "Industrie",
           "applikation": "Alle",
@@ -197,6 +257,10 @@
           "punkte": [
             "Hohe Belastbarkeiten (Temperatur, Spannung, Strom)"
           ],
+          "produktkategorien": [
+            "Aluminium-Elektrolyt-Kondensatoren",
+            "Keramikkondensatoren"
+          ],
           "industrie": "Industrie, Luft- & Raumfahrt, Verteidigungstechnik (defensiv)",
           "applikation": "Maschinenbau, Antriebstechnik (Elektromotoren)",
           "text": [
@@ -204,7 +268,8 @@
             "Mit umfangreichen Engineering-Fähigkeiten und einem robusten Entwicklungsprozess ist Exxelia bekannt für seine Fähigkeit, anwendungsspezifische technische Herausforderungen schnell zu bewerten und kostengünstige und effiziente Lösungen anzubieten. Für Anforderungen, die Katalogprodukte nicht erfüllen können, bieten wir kundenspezifische Konfigurationen: verbesserte Leistung, kundenspezifische Geometrien, robuste Verpackung.",
             "Die Exxelia-Gruppe entstand 2009 aus dem Zusammenschluss von fünf alteingesessenen Unternehmen mit komplementären Aktivitäten und Know-how (Eurofarad, Firadec, Sic Safco, Microspire und Astema). Seitdem ist Exxelia weiter gewachsen und hat seine internationale Präsenz durch strategische Akquisitionen in den Vereinigten Staaten, Vietnam, Marokko und Frankreich gestärkt.",
             "Die Produktpalette reicht von Kondensatoren über Magnete bis hin zu Widerständen."
-          ]
+          ],
+          "katalog_name": "Exxelia"
         },
         {
           "name": "Sungho Electronics Corporation",
@@ -215,6 +280,11 @@
             "Funk-Entstörkondensatoren (EMI) in den Entstörklassen X1, X2, Y1 und Y2",
             "Leistungskondensatoren",
             "General-Purpose-Kondensatoren in MKT- und MKP-Ausführung"
+          ],
+          "produktkategorien": [
+            "DC-Link Kondensatoren",
+            "Entstör-Kondensatoren (X / Y)",
+            "Folienkondensatoren"
           ],
           "industrie": "Elektromobilität, erneuerbare Energien, Leistungselektronik",
           "applikation": "Antriebstechnik (Elektromotoren), EMI-Filterung, jegliche Spannungs-/Stromversorgung, Maschinenbau",
@@ -228,7 +298,8 @@
             "- General-Purpose-Kondensatoren in MKT- und MKP-Ausführung",
             "Sungho Electronics verfügt über Qualitäts- und Gefahrstoffmanagementsysteme nach ISO 9001, ISO 14001, IATF 16949 und QC 080000; die Fertigungsprozesse werden zudem nach VDA 6.3 auditiert. Die Folienkondensatoren sind nach AEC-Q200 qualifiziert und werden unter Anwendung von AEC-Q001, AEC-Q002 und JESD 50 gefertigt.",
             "Mit langjähriger Fertigungskompetenz, eigener Materialentwicklung und einem an automotive- sowie industrielle Anforderungen angepasste Qualitätsmanagement ist Sungho Electronics ein zuverlässiger Partner für hochwertige Folienkondensatoren."
-          ]
+          ],
+          "katalog_name": "Sungho"
         },
         {
           "name": "Thinking",
@@ -239,6 +310,13 @@
             "UL (Underwriters Laboratories) Zertifiziert",
             "Schnelle Umsetzung kundenspezifischer Projekte",
             "Gängige Technologien für unterschiedliche Schutzanwendungen"
+          ],
+          "produktkategorien": [
+            "Ableiter",
+            "NTC-Thermistoren",
+            "PTC-Thermistoren",
+            "TVS-Dioden",
+            "Varistoren"
           ],
           "industrie": "Industrie",
           "applikation": "Alle",
@@ -256,6 +334,13 @@
             "Breites Produktspektrum",
             "SMD-Kondensatoren, kleine Bauformen, auch für Leistungselektronik",
             "Made in Germany"
+          ],
+          "produktkategorien": [
+            "DC-Link Kondensatoren",
+            "Doppelschicht-Kondensatoren",
+            "Entstör-Kondensatoren (X / Y)",
+            "Folienkondensatoren",
+            "Metallpapier-Kondensatoren"
           ],
           "industrie": "Alle",
           "applikation": "DC-Link (Zwischenkreise), Frequenzumrichter",

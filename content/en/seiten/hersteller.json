@@ -27,6 +27,9 @@
             "Short lead times, customer-specific versions (also thanks to in-house machine building)",
             "High quality"
           ],
+          "produktkategorien": [
+            "Aluminium electrolytic capacitors"
+          ],
           "industrie": "All",
           "applikation": "Railway technology, AdBlue pumps, transmission control units",
           "text": [
@@ -61,6 +64,9 @@
             "Automotive-qualified ceramic capacitors",
             "Suppression capacitors"
           ],
+          "produktkategorien": [
+            "Ceramic capacitors"
+          ],
           "industrie": "Industry, automotive",
           "applikation": "All, inside & outside vehicles, building technology",
           "text": [
@@ -77,6 +83,9 @@
             "Larger case sizes, high voltages and high capacitance (as alternatives to low-capacitance aluminium electrolytics) for industrial segments",
             "High CV"
           ],
+          "produktkategorien": [
+            "Ceramic capacitors"
+          ],
           "industrie": "Industry, building technology",
           "applikation": "EMI filtering",
           "text": [
@@ -92,6 +101,10 @@
           "schwerpunkt": "Ceramic capacitors and ceramic components for high-frequency applications",
           "punkte": [
             "High-frequency components"
+          ],
+          "produktkategorien": [
+            "Ceramic capacitors",
+            "Inductors/chokes & coils"
           ],
           "industrie": "Industry, household, multimedia (smart devices)",
           "applikation": "Wireless communication (Wi-Fi, Bluetooth, cellular, ISM bands), Industry 4.0 / smart industry / home applications",
@@ -110,6 +123,24 @@
             "The complete spectrum within each product group",
             "One of the market leaders in its product groups",
             "Wide choice"
+          ],
+          "produktkategorien": [
+            "Aluminium electrolytic capacitors",
+            "Ceramic capacitors",
+            "Current-compensated chokes",
+            "DC link capacitors",
+            "Ferrite chip beads",
+            "Ferrites & accessories",
+            "Film capacitors",
+            "Inductors/chokes & coils",
+            "NTC thermistors",
+            "PTC thermistors",
+            "Polymer hybrid capacitors",
+            "Power capacitors",
+            "Suppression capacitors (X / Y)",
+            "Surge arresters",
+            "Transformers",
+            "Varistors"
           ],
           "industrie": "All",
           "applikation": "All",
@@ -143,6 +174,21 @@
           "punkte": [
             "Technically very strong in aluminium electrolytic capacitors & inductors"
           ],
+          "produktkategorien": [
+            "Aluminium electrolytic capacitors",
+            "Ceramic capacitors",
+            "Current-compensated chokes",
+            "Double-layer capacitors",
+            "Ferrite chip beads",
+            "Film capacitors",
+            "Inductors/chokes & coils",
+            "NTC thermistors",
+            "Polymer hybrid capacitors",
+            "Suppression capacitors (X / Y)",
+            "Surge arresters",
+            "Tantalum capacitors",
+            "Varistors"
+          ],
           "industrie": "Industry, automation, automotive",
           "applikation": "All",
           "text": [
@@ -161,6 +207,9 @@
             "A good alternative to other well-known manufacturers",
             "White-label producer for well-known brands"
           ],
+          "produktkategorien": [
+            "Protection components & sensors"
+          ],
           "industrie": "Industry, building technology, multimedia",
           "applikation": "Any mains supply",
           "text": [
@@ -178,6 +227,13 @@
             "High-quality, long-life products",
             "All designs (radial, SMD, snap-in, screw terminal)"
           ],
+          "produktkategorien": [
+            "Aluminium electrolytic capacitors",
+            "Ceramic capacitors",
+            "Polymer electrolytic capacitors",
+            "Polymer hybrid capacitors",
+            "Varistors"
+          ],
           "industrie": "Industry with high demands on reliability, robustness and lifetime / automotive, renewable energy / white goods",
           "applikation": "All",
           "text": [
@@ -192,6 +248,10 @@
           "schwerpunkt": "Ceramic and aluminium electrolytic capacitors",
           "punkte": [
             "Very good value for money"
+          ],
+          "produktkategorien": [
+            "Aluminium electrolytic capacitors",
+            "Ceramic capacitors"
           ],
           "industrie": "Industry",
           "applikation": "All",
@@ -209,6 +269,10 @@
           "punkte": [
             "High ratings (temperature, voltage, current)"
           ],
+          "produktkategorien": [
+            "Aluminium electrolytic capacitors",
+            "Ceramic capacitors"
+          ],
           "industrie": "Industry, aerospace, defence technology (defensive)",
           "applikation": "Mechanical engineering, drive technology (electric motors)",
           "text": [
@@ -216,7 +280,8 @@
             "With extensive engineering capabilities and a robust development process, Exxelia is known for its ability to quickly evaluate application-specific technical challenges and provide cost-effective and efficient solutions. For requirements that catalog products can not meet, we offer custom configurations: enhanced performance, custom geometries, robust packaging.",
             "The Exxelia Group was created in 2009 from the merger of five long-established companies with complementary activities and know-how (Eurofarad, Firadec, Sic Safco, Microspire and Astema). Since then, Exxelia has continued to grow and strengthen its international presence through strategic acquisitions in the United States, Vietnam, Morocco and France.",
             "Its products range from capacitors to magnetics and resistors."
-          ]
+          ],
+          "katalog_name": "Exxelia"
         },
         {
           "name": "Sungho Electronics Corporation",
@@ -228,6 +293,11 @@
             "EMI suppression capacitors in classes X1, X2, Y1 and Y2",
             "Power capacitors",
             "General-purpose capacitors in MKT and MKP versions"
+          ],
+          "produktkategorien": [
+            "DC link capacitors",
+            "Film capacitors",
+            "Suppression capacitors (X / Y)"
           ],
           "industrie": "E-mobility, renewable energy, power electronics",
           "applikation": "Drive technology (electric motors), EMI filtering, any power supply, mechanical engineering",
@@ -241,7 +311,8 @@
             "- General-purpose capacitors in MKT and MKP designs",
             "Sungho Electronics maintains quality and hazardous substance management systems compliant with ISO 9001, ISO 14001, IATF 16949, and QC 080000; its manufacturing processes are also audited according to VDA 6.3. The film capacitors are qualified according to AEC-Q200 and are manufactured in accordance with AEC-Q001, AEC-Q002, and JESD 50.",
             "With many years of manufacturing expertise, in-house material development, and a quality management system tailored to automotive and industrial requirements, Sungho Electronics is a reliable partner for high-quality film capacitors."
-          ]
+          ],
+          "katalog_name": "Sungho"
         },
         {
           "name": "Thinking",
@@ -253,6 +324,13 @@
             "UL (Underwriters Laboratories) certified",
             "Fast execution of customer-specific projects",
             "Common technologies for different protection applications"
+          ],
+          "produktkategorien": [
+            "NTC thermistors",
+            "PTC thermistors",
+            "Surge arresters",
+            "TVS diodes",
+            "Varistors"
           ],
           "industrie": "Industry",
           "applikation": "All",
@@ -271,6 +349,13 @@
             "Broad product range",
             "SMD capacitors, small case sizes, also for power electronics",
             "Made in Germany"
+          ],
+          "produktkategorien": [
+            "DC link capacitors",
+            "Double-layer capacitors",
+            "Film capacitors",
+            "Metallised paper capacitors",
+            "Suppression capacitors (X / Y)"
           ],
           "industrie": "All",
           "applikation": "DC link circuits, frequency inverters",

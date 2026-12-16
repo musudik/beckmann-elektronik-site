@@ -22,6 +22,7 @@ Aus den JSON-Dateien baut **Eleventy** fertige HTML-Seiten mit echten Adressen (
 | `assets/` | Design (`style.css`), Browser-Helfer (`site.js`), Animationen (`motion.js`, `story.js`), Illustrationen (`illus.js`, werden beim Bauen eingesetzt) und die Schrift Source Sans 3 (lokal, ohne Google-Server). Normalerweise nicht anfassen. |
 | `assets/bilder/`, `assets/hersteller/`, `assets/dokumente/` | Fotos, Hersteller-Logos und PDFs (Line Card, ISO-Zertifikat), aus dem OneDrive-Ordner übernommen und verkleinert |
 | `tools/katalog_export.py` | Holt den kompletten Katalog aus dem alten Shop |
+| `tools/katalog_csv_import.py` | Ergänzt die Artikel, die es nur im englischen Shop gab (`content/katalog-en.json`) |
 | `tools/cms_config.py` | Erzeugt `admin/config.yml` (Aufbau des CMS). Änderungen am CMS nur hier, dann `python3 tools/cms_config.py` |
 | `admin/` | Sveltia CMS unter `/admin/`; `config.yml` wird erzeugt, nicht von Hand bearbeiten |
 
@@ -164,13 +165,21 @@ Das Skript liest die Store API des alten Shops (534 Seiten à 100 Artikel, gut 3
 Felder je Artikel: `nr` (Artikelnummer = Produktname im Shop), `slug` (URL-Teil, 1:1 aus dem Shop: `/produkt/<slug>/`), `sku`, `hersteller` (Shop-Attribut „Brand", sonst aus dem Kürzel der sku), `gruppe` (eine der drei Produktgruppen oder „Sonstige"), `kategorie` (Shop-Kategorie), `beschreibung`, ggf. `alte_slugs` (Dubletten im Shop, werden in M4 per 301 umgeleitet).
 Wenn der alte Shop abgeschaltet ist, kommt der Katalog als Export aus der Warenwirtschaft (gleiche Felder).
 
+**Artikel, die es nur im englischen Shop gab** (TDK/EPCOS, NIC, Nippon Chemi-Con, Samwha, Johanson, Exxelia, Thinking … zusammen ca. 174.000): Der deutsche Shop liefert über die Store API fast nur WIMA. Die übrigen Artikel kommen aus einem CSV-Export des Shops nach `content/katalog-en.json` (die Seite liest beide Dateien zusammen):
+
+```
+python3 tools/katalog_csv_import.py tools/export/produkte-en.csv.gz
+```
+
+Nach jedem `katalog_export.py` erneut ausführen. Diese Artikel haben `"seite": false`: Sie sind in der Suche und auf den Herstellerseiten, bekommen aber **keine eigene Seite**; der Link führt zur Anfrage im Kontaktformular, alte Adressen `/produkt/<slug>/` gehen per 301 auf `/our-products/?q=<slug>` (siehe `data/redirects.csv`). Artikel mit Google-Klicks bekommen eine eigene Seite: Liste der Adressen/slugs (eine pro Zeile, z. B. aus der Search Console) übergeben mit `--seiten klicks.txt`.
+
 **So wird der Katalog gebaut:**
 - Jede Artikelnummer bekommt eine eigene Seite (deutsch `/produkt/<slug>/`, englisch `/en/produkt/<slug>/`) mit Anfrageformular und schema.org-Daten (`Product` mit Hersteller, Artikelnummer, Beschreibung; `BreadcrumbList`). Preise gibt es nicht, daher kein `offers`.
 - Artikel **ohne Beschreibung** gelten als dünne Seiten: `noindex, follow` und nicht in der Sitemap (Regel `duenn()` in `src/_lib/render.js`).
 - Die Seite „Produkte" zeigt die ersten 50 Artikel direkt im HTML. Sobald jemand sucht oder filtert, lädt der Browser `/katalog-index.json` (alle Artikel, kompakt) und zeigt jeweils 100 Treffer, „Weitere Treffer anzeigen" lädt nach. Herstellerseiten zeigen 50 Artikel und verlinken den gefilterten Katalog.
 - Die Sitemap ist geteilt: `/sitemap.xml` ist ein Index auf `/sitemap-1.xml`, `/sitemap-2.xml` … (je 20.000 Adressen).
 - **Vorschau-Builds** (Cloudflare, `VORSCHAU=1`) bauen nur 6.000 Artikel (jeden n-ten), weil Cloudflare im Gratis-Tarif höchstens 20.000 Dateien je Version erlaubt. Die Umgebungsvariable `KATALOG_MAX` ändert das: `KATALOG_MAX=0` baut alles, `KATALOG_MAX=500` macht lokale Builds schnell.
-- Der komplette Build (ca. 107.000 Seiten) braucht etwa 1 GB Platz in `_site/`.
+- Der komplette Build (ca. 107.000 Seiten) braucht etwa 1,7 GB Platz in `_site/` und knapp 5 GB Arbeitsspeicher. Bricht er mit „Aborted“ / „heap out of memory“ ab: vorher `NODE_OPTIONS=--max-old-space-size=6144` setzen (Windows: `set NODE_OPTIONS=--max-old-space-size=6144`).
 
 ## Fehler finden
 

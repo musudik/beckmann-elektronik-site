@@ -51,19 +51,21 @@ $$('[data-pw]').forEach(root => {
 $$('[data-katalog]').forEach(root => {
   const D = root.dataset, tbody = root.querySelector('tbody'), leer = root.querySelector('.kein-treffer'), count = root.querySelector('.count');
   const mehr = root.querySelector('.mehr'), q = root.querySelector('[name=q]'), h = root.querySelector('[name=h]'), g = root.querySelector('[name=g]');
-  const zahl = (n) => n.toLocaleString(D.zahlen), SEITE = 100;
+  const zahl = (n) => n.toLocaleString(D.zahlen), SEITE = 100, kompakt = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   let idx = null, laden = null, treffer = [], gezeigt = 0;
   root.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
   const holen = () => laden || (laden = fetch(D.index).then(r => r.json()).then(j => {
     idx = j;
     /* Suchtext je Artikel einmal vorbereiten */
     idx.s = idx.a.map(r => (r[0] + ' ' + (idx.h[r[2]] || '') + ' ' + (r[4] || '')).toLowerCase());
+    /* ohne Leer- und Sonderzeichen, damit z. B. "eks-10035" (alte Adresse) auch "EKS 100/35" findet */
+    idx.c = idx.s.map(kompakt);
   }));
   const zeile = (r) => {
-    const url = D.url.replace('{slug}', encodeURIComponent(r[1])), tr = document.createElement('tr');
+    const url = r[1] ? D.url.replace('{slug}', encodeURIComponent(r[1])) : D.kontakt + '?artikel=' + encodeURIComponent(r[0]), tr = document.createElement('tr');
     tr.className = 'z';
     tr.innerHTML = `<td class="nr" data-l="${esc(D.lArtikel)}"><a href="${esc(url)}">${esc(r[0])}</a></td><td data-l="${esc(D.lHersteller)}">${esc(idx.h[r[2]] || '')}</td>`
-      + `<td data-l="${esc(D.lBeschreibung)}">${esc(r[4] || '–')}</td><td data-l=""><a class="btn small ghost" href="${esc(url)}#contact-form">${esc(D.anfragen)}</a></td>`;
+      + `<td data-l="${esc(D.lBeschreibung)}">${esc(r[4] || '–')}</td><td data-l=""><a class="btn small ghost" href="${esc(r[1] ? url + '#contact-form' : url + '#anfrage')}">${esc(D.anfragen)}</a></td>`;
     return tr;
   };
   const zeigen = () => {
@@ -79,7 +81,7 @@ $$('[data-katalog]').forEach(root => {
     if (!idx) { count.textContent = D.laedt; await holen(); }
     const worte = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const hi = h.value ? idx.h.indexOf(h.value) : -1, gi = g.value ? idx.g.indexOf(g.value) : -1;
-    treffer = idx.a.filter((r, i) => (hi < 0 || r[2] === hi) && (gi < 0 || r[3] === gi) && worte.every(w => idx.s[i].includes(w)));
+    treffer = idx.a.filter((r, i) => (hi < 0 || r[2] === hi) && (gi < 0 || r[3] === gi) && worte.every(w => idx.s[i].includes(w) || (kompakt(w) && idx.c[i].includes(kompakt(w)))));
     $$('tr[data-s], tr.z', tbody).forEach(tr => tbody.removeChild(tr));
     gezeigt = 0; leer.hidden = treffer.length > 0;
     zeigen();

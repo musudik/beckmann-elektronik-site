@@ -37,3 +37,5 @@ alt;neu;hinweis
 /shop-2/ /einkaufswagen/ /zur-kasse/ /mein-account/ (EN: /shop/ /cart/ /checkout/ /my-account/);;OFFEN: Shop-Seiten → /our-products/
 /rueckerstattung_rueckgaben/;;OFFEN: Rückgabe-Richtlinie, kein Inhalt auf der neuen Seite
 16 Bautagebuch-Beiträge von 2008 (/kw-10-2008/, /spatenstich-kw-08-08/ …);;OFFEN: übernehmen, auf /about/ umleiten oder 410
+/produkt/<slug>/ (Artikel ohne eigene Seite);/our-products/?q=<slug>;"Regel für alle Artikel aus content/katalog-en.json (""seite"": false) und alle übrigen /produkt/-Adressen ohne Datei: 301 auf die Suche (Apache: RewriteCond %{REQUEST_FILENAME} !-d)"
+/en/produkt/<slug>/ (Artikel ohne eigene Seite);/en/our-products/?q=<slug>;"wie oben, englisch (alte Adresse /produkt/<slug>/?lang=en läuft über die ?lang=en-Regel hierher)"

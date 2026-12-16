@@ -15,7 +15,7 @@ const load = (f) => STORE[f] || (STORE[f] = (() => {
 })());
 const exists = (f) => { try { readFileSync(new URL(f, ROOT)); return true; } catch { return false; } };
 /* Englische Fassung: content/X.json wird als content/en/X.json gesucht; fehlt die Datei, gilt die deutsche */
-const NUR_DE = ['content/katalog.json'];
+const NUR_DE = ['content/katalog.json', 'content/katalog-en.json'];
 const loadL = (f) => LANG === 'en' && f.startsWith('content/') && !f.startsWith('content/en/') && !NUR_DE.includes(f) && exists('content/en/' + f.slice(8)) ? load('content/en/' + f.slice(8)) : load(f);
 
 /* ---------- Artikelkatalog (content/katalog.json, ~50.000 Artikel) ----------
@@ -23,8 +23,9 @@ const loadL = (f) => LANG === 'en' && f.startsWith('content/') && !f.startsWith(
    damit alle Hersteller vertreten sind. KATALOG_MAX=0 baut alles, KATALOG_MAX=500 z. B. für schnelle lokale Tests. */
 const KATALOG_MAX = process.env.KATALOG_MAX !== undefined ? Number(process.env.KATALOG_MAX) : (process.env.VORSCHAU === '1' || process.env.CF_PAGES === '1' || process.env.NETLIFY === 'true' || process.env.WORKERS_CI === '1') ? 6000 : 0;
 export const katalog = () => STORE.__katalog || (STORE.__katalog = (() => {
-  const d = load('content/katalog.json'), alle = d.artikel || [];
-  if (!KATALOG_MAX || alle.length <= KATALOG_MAX) return { ...d, gesamt: alle.length };
+  /* katalog-en.json: Artikel, die es im alten Shop nur auf Englisch gab (tools/katalog_csv_import.py), meist ohne eigene Seite */
+  const d = load('content/katalog.json'), alle = [...(d.artikel || []), ...(exists('content/katalog-en.json') ? load('content/katalog-en.json').artikel || [] : [])];
+  if (!KATALOG_MAX || alle.length <= KATALOG_MAX) return { ...d, artikel: alle, gesamt: alle.length };
   const schritt = alle.length / KATALOG_MAX;
   const artikel = Array.from({ length: KATALOG_MAX }, (_, i) => alle[Math.floor(i * schritt)]);
   console.warn(`[katalog] Vorschau: ${artikel.length} von ${alle.length} Artikeln gebaut (KATALOG_MAX)`);
@@ -63,7 +64,7 @@ const T = {
     artikelnummer: 'Artikelnummer', produktgruppe: 'Produktgruppe', alle_produkte: 'Alle Produkte', von: 'von', preis_anfragen: 'Preis und Verfügbarkeit anfragen',
     produkt_text: 'Preise, Verfügbarkeit, Datenblatt und Alternativen erhalten Sie auf Anfrage – meist noch am selben Arbeitstag.',
     distributor: 'Autorisierter Distributor', distributor_titel: 'autorisierter Distributor in Deutschland', mehr_ueber: 'Mehr über {x}', alle_hersteller_link: 'Alle Hersteller',
-    produkte_von: 'Produkte von {x}', katalog_von: 'Alle {x}-Artikel im Katalog', schwerpunkte: 'Schwerpunkte', ueber: 'Über {x}',
+    produkte_von: 'Produkte von {x}', katalog_von: 'Alle {x}-Artikel im Katalog', schwerpunkte: 'Schwerpunkte', produktkategorien: 'Produktkategorien', ueber: 'Über {x}',
     hersteller_cta: 'Sie suchen ein Bauteil von {x}?', hersteller_cta_text: 'Wir prüfen Preis, Verfügbarkeit und Alternativen und beraten Sie zur passenden Serie – meist noch am selben Arbeitstag.' },
   en: { kategorien: 'categories', alle_artikel: 'All articles', menue: 'Menu', mehr_lesen: 'Read more', suchen: 'Search', sprache: 'Language', schritt_vor: 'Next step', schritt_zurueck: 'Previous step',
     alle: 'All', gruppen: { 'Kondensatoren': 'Capacitors', 'Induktive Bauteile & Ferrite': 'Inductive components & ferrites', 'Schutzbauteile & Sensoren': 'Protection components & sensors' }, industrie: 'Industry', applikation: 'Application', beratung: 'Ask for advice', alle_hersteller: 'All manufacturers', alle_gruppen: 'All groups',
@@ -78,7 +79,7 @@ const T = {
     artikelnummer: 'Part number', produktgruppe: 'Product group', alle_produkte: 'All products', von: 'from', preis_anfragen: 'Ask for price and availability',
     produkt_text: 'Prices, availability, datasheet and alternatives on request – usually on the same working day.',
     distributor: 'Authorised distributor', distributor_titel: 'authorised distributor in Germany', mehr_ueber: 'More about {x}', alle_hersteller_link: 'All suppliers',
-    produkte_von: 'Products from {x}', katalog_von: 'All {x} parts in the catalogue', schwerpunkte: 'Key strengths', ueber: 'About {x}',
+    produkte_von: 'Products from {x}', katalog_von: 'All {x} parts in the catalogue', schwerpunkte: 'Key strengths', produktkategorien: 'Product categories', ueber: 'About {x}',
     hersteller_cta: 'Looking for {x} components?', hersteller_cta_text: 'We check price, availability and alternatives and advise you on the right series – usually on the same working day.' }
 };
 const t = (k) => (T[LANG] || T.de)[k] ?? T.de[k];
@@ -96,6 +97,8 @@ const muster = (art, slug, lang) => ((site(lang).url_muster || {})[art] || (lang
 const blogUrl = (slug, lang = LANG) => muster('blog', slug, lang);
 const jobUrl = (slug, lang = LANG) => muster('job', slug, lang);
 const produktUrl = (slug, lang = LANG) => muster('produkt', slug, lang);
+/* Artikel ohne eigene Seite ("seite": false) verlinken auf die Anfrage im Kontaktformular */
+const artikelLink = (r, anker = '') => r.seite === false ? link('#/kontakt') + '?artikel=' + encodeURIComponent(r.nr) + '#anfrage' : produktUrl(r.slug) + anker;
 const herstellerUrl = (slug, lang = LANG) => muster('hersteller', slug, lang);
 /* Englische Blogbeiträge und Stellen haben eigene slugs; "uebersetzung_von" nennt den deutschen slug */
 const enDatei = (f) => exists('content/en/' + f) ? load('content/en/' + f) : null;
@@ -298,7 +301,7 @@ const R = {
     const zahl = (n) => n.toLocaleString(t('zahlenformat'));
     const auszug = d.gesamt > alle.length ? t('auszug')(zahl(d.gesamt)) : '';
     const count = t('erste_artikel').replace('{k}', zahl(rows.length)).replace('{m}', zahl(alle.length)) + auszug;
-    return `<section class="band"><div class="wrap" id="katalog" data-katalog data-index="/katalog-index.json" data-url="${esc(produktUrl('{slug}'))}" data-zahlen="${esc(t('zahlenformat'))}"
+    return `<section class="band"><div class="wrap" id="katalog" data-katalog data-index="/katalog-index.json" data-url="${esc(produktUrl('{slug}'))}" data-kontakt="${esc(link('#/kontakt'))}" data-zahlen="${esc(t('zahlenformat'))}"
       data-treffer="${esc(t('treffer'))}" data-erste="${esc(t('erste'))}" data-auszug="${esc(auszug)}" data-laedt="${esc(t('katalog_laedt'))}" data-anfragen="${esc(a.button_anfrage || t('anfragen'))}"
       data-l-artikel="${esc(t('artikel'))}" data-l-hersteller="${esc(t('hersteller'))}" data-l-beschreibung="${esc(t('beschreibung'))}"><h2>${esc(a.ueberschrift)}</h2><p class="muted">${esc(a.text)}</p>
       <form class="search" role="search" action="" method="get"><input name="q" id="katalog-suche" type="search" placeholder="${esc(t('suche_bsp'))}" aria-label="${esc(t('suche'))}">
@@ -306,8 +309,8 @@ const R = {
         <select name="g" id="katalog-gruppe" aria-label="${esc(t('gruppe'))}"><option value="">${esc(t('alle_gruppen'))}</option>${gs.map(g => `<option value="${esc(g)}">${esc(gname(g))}</option>`).join('')}</select></form>
       <p class="count" aria-live="polite">${esc(count)}</p>
       <div class="scroll"><table class="stack"><thead><tr><th>${esc(t('artikel'))}</th><th>${esc(t('hersteller'))}</th><th>${esc(t('beschreibung'))}</th><th></th></tr></thead><tbody>${rows.map(r => `<tr data-h="${esc(r.hersteller)}" data-g="${esc(r.gruppe)}" data-s="${esc((r.nr + ' ' + r.hersteller + ' ' + (r.beschreibung || '')).toLowerCase())}">
-          <td class="nr" data-l="${esc(t('artikel'))}"><a href="${esc(produktUrl(r.slug))}">${esc(r.nr)}</a></td><td data-l="${esc(t('hersteller'))}">${esc(r.hersteller)}</td><td data-l="${esc(t('beschreibung'))}">${esc(r.beschreibung || '–')}</td>
-          <td data-l=""><a class="btn small ghost" href="${esc(produktUrl(r.slug))}#contact-form">${esc(a.button_anfrage || t('anfragen'))}</a></td></tr>`).join('')}
+          <td class="nr" data-l="${esc(t('artikel'))}"><a href="${esc(artikelLink(r))}">${esc(r.nr)}</a></td><td data-l="${esc(t('hersteller'))}">${esc(r.hersteller)}</td><td data-l="${esc(t('beschreibung'))}">${esc(r.beschreibung || '–')}</td>
+          <td data-l=""><a class="btn small ghost" href="${esc(artikelLink(r, '#contact-form'))}">${esc(a.button_anfrage || t('anfragen'))}</a></td></tr>`).join('')}
         <tr class="kein-treffer" hidden><td colspan="4">${esc(t('kein_treffer'))}</td></tr></tbody></table></div>
       <p class="mehr" hidden><button type="button" class="btn ghost">${esc(t('mehr_zeigen'))}</button></p>
     </div></section>`;
@@ -445,13 +448,14 @@ const BODY = {
         <div class="card" style="display:flex;flex-direction:column;gap:12px;align-self:start">
           <div class="logo">${e.logo ? `<img src="${esc(src(e.logo))}" alt="${esc(name)}" data-ph="${esc(name)}">` : `<div class="ph">${esc(name)}</div>`}</div>
           ${(e.punkte || []).length ? `<h3 style="margin:0">${esc(t('schwerpunkte'))}</h3><ul class="ticks">${(e.punkte || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+          ${(e.produktkategorien || []).length ? `<h3 style="margin:0">${esc(t('produktkategorien'))}</h3><ul class="ticks">${e.produktkategorien.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
           <dl class="kv"><dt>${esc(t('industrie'))}</dt><dd>${esc(e.industrie || '–')}</dd><dt>${esc(t('applikation'))}</dt><dd>${esc(e.applikation || '–')}</dd></dl>
         </div>
         <article class="prose"><h2>${esc(t('ueber').replace('{x}', name))}</h2>${absaetze(e.text || [])}</article>
       </div></div></section>
       ${rows.length ? `<section class="band alt"><div class="wrap"><h2>${esc(t('produkte_von').replace('{x}', name))}</h2>
         <div class="scroll"><table class="stack"><thead><tr><th>${esc(t('artikel'))}</th><th>${esc(t('produktgruppe'))}</th><th>${esc(t('beschreibung'))}</th></tr></thead><tbody>${rows.map(r => `<tr>
-          <td class="nr" data-l="${esc(t('artikel'))}"><a href="${esc(produktUrl(r.slug))}">${esc(r.nr)}</a></td><td data-l="${esc(t('produktgruppe'))}">${esc(gname(r.gruppe))}</td><td data-l="${esc(t('beschreibung'))}">${esc(r.beschreibung || '–')}</td></tr>`).join('')}</tbody></table></div>
+          <td class="nr" data-l="${esc(t('artikel'))}"><a href="${esc(artikelLink(r))}">${esc(r.nr)}</a></td><td data-l="${esc(t('produktgruppe'))}">${esc(gname(r.gruppe))}</td><td data-l="${esc(t('beschreibung'))}">${esc(r.beschreibung || '–')}</td></tr>`).join('')}</tbody></table></div>
         ${alleRows.length > rows.length ? `<p class="muted" style="margin-top:12px">${esc(t('erste_artikel').replace('{k}', zahl(rows.length)).replace('{m}', zahl(alleRows.length)))}</p>` : ''}
         <p style="margin-top:18px"><a class="arrow" href="${esc(link('#/produkte') + '?h=' + encodeURIComponent(kHersteller))}">${esc(alleRows.length > rows.length ? t('alle_x').replace('{m}', zahl(alleRows.length)) : t('katalog_von').replace('{x}', name))} →</a></p></div></section>` : ''}
       <section class="band"><div class="wrap"><div class="card"><h2>${esc(t('hersteller_cta').replace('{x}', name))}</h2><p>${esc(t('hersteller_cta_text'))}</p>
@@ -599,6 +603,7 @@ export function buildPages() {
       const slug = r.slug;
       if (seen.has(slug)) throw new Error(`katalog.json: slug "${slug}" kommt doppelt vor`);
       seen.add(slug);
+      if (r.seite === false) continue;   /* nur in der Suche, keine eigene Seite (alte Adresse -> 301 auf die Suche) */
       pages.push({ art: 'produkt', lang, url: produktUrl(slug), bereich: '/produkte', artikel: r, noindex: duenn(r),
         titel: `${r.nr} – ${gname(r.gruppe)} ${t('von')} ${r.hersteller}`,
         beschreibung: kurz(`${r.nr} ${t('von')} ${r.hersteller}: ${r.beschreibung || gname(r.gruppe)}. ${t('produkt_text')}`),

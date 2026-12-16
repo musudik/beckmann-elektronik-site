@@ -878,6 +878,15 @@ collections:
                           name: "punkt"
                           label: "Punkt"
                           widget: "string"
+                      - name: "produktkategorien"
+                        label: "Produktkategorien"
+                        widget: "list"
+                        required: false
+                        hint: "Wird auf der Herstellerseite als Liste angezeigt."
+                        field:
+                          name: "punkt"
+                          label: "Kategorie"
+                          widget: "string"
                       - name: "industrie"
                         label: "Industrie"
                         widget: "string"
