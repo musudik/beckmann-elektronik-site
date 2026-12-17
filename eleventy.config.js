@@ -4,6 +4,8 @@ export default function (eleventyConfig) {
   // Dateien unverändert übernehmen (illus.js wird nur beim Bauen gebraucht, nicht im Browser)
   eleventyConfig.addPassthroughCopy("assets", { filter: (p) => !/(^|[\\/])illus\.js$/.test(p) });
   eleventyConfig.addPassthroughCopy("admin");   // Sveltia CMS unter /admin/
+  // PHP-Skripte für den Hetzner-Webspace: Kontaktformular und Weiterleitung alter Artikeladressen
+  eleventyConfig.addPassthroughCopy({ "server/kontakt.php": "kontakt.php", "server/weiterleitung.php": "weiterleitung.php" });
   // Neu bauen, wenn das CMS eine Inhaltsdatei speichert oder sich eine Zeichnung ändert
   eleventyConfig.addWatchTarget("./content/");
   eleventyConfig.addWatchTarget("./assets/story.js");

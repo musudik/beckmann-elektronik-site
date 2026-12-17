@@ -18,21 +18,46 @@ const exists = (f) => { try { readFileSync(new URL(f, ROOT)); return true; } cat
 const NUR_DE = ['content/katalog.json', 'content/katalog-en.json'];
 const loadL = (f) => LANG === 'en' && f.startsWith('content/') && !f.startsWith('content/en/') && !NUR_DE.includes(f) && exists('content/en/' + f.slice(8)) ? load('content/en/' + f.slice(8)) : load(f);
 
-/* ---------- Artikelkatalog (content/katalog.json, ~50.000 Artikel) ----------
-   Vorschau-Builds (Cloudflare: max. 20.000 Dateien je Version im Gratis-Tarif) nehmen nur jeden n-ten Artikel,
-   damit alle Hersteller vertreten sind. KATALOG_MAX=0 baut alles, KATALOG_MAX=500 z. B. für schnelle lokale Tests. */
-const KATALOG_MAX = process.env.KATALOG_MAX !== undefined ? Number(process.env.KATALOG_MAX) : (process.env.VORSCHAU === '1' || process.env.CF_PAGES === '1' || process.env.NETLIFY === 'true' || process.env.WORKERS_CI === '1') ? 6000 : 0;
+/* ---------- Artikelkatalog ----------
+   content/katalog.json   alle ~227.000 Artikel (kompakt, von tools/serien_import.py aus der Produktliste)
+   content/serien.json    eine Zeile je Serie (Anzeigename und Einleitung im CMS änderbar)
+   content/produktgruppen.json  die Produktgruppen-Seiten unter /our-products/<slug>/
+   Seiten: je Serie eine Seite unter der Herstellerseite (/supplier/wima/mks4/), große Serien zusätzlich je Teil
+   (/supplier/wima/mks4/400-v-dc/); eigene Artikelseiten (/produkt/<slug>/) nur für Artikel mit "seite" = 1.
+   KATALOG_MAX=500 baut für schnelle lokale Tests nur jede n-te Serie. */
+const KATALOG_MAX = Number(process.env.KATALOG_MAX || 0);
+export const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 export const katalog = () => STORE.__katalog || (STORE.__katalog = (() => {
-  /* katalog-en.json: Artikel, die es im alten Shop nur auf Englisch gab (tools/katalog_csv_import.py), meist ohne eigene Seite */
-  const d = load('content/katalog.json'), alle = [...(d.artikel || []), ...(exists('content/katalog-en.json') ? load('content/katalog-en.json').artikel || [] : [])];
-  if (!KATALOG_MAX || alle.length <= KATALOG_MAX) return { ...d, artikel: alle, gesamt: alle.length };
-  const schritt = alle.length / KATALOG_MAX;
-  const artikel = Array.from({ length: KATALOG_MAX }, (_, i) => alle[Math.floor(i * schritt)]);
-  console.warn(`[katalog] Vorschau: ${artikel.length} von ${alle.length} Artikeln gebaut (KATALOG_MAX)`);
-  return { ...d, artikel, gesamt: alle.length };
+  const d = load('content/katalog.json'), sp = Object.fromEntries(d.spalten.map((n, j) => [n, j]));
+  const pg = load('content/produktgruppen.json').gruppen;
+  let sl = load('content/serien.json').serien;
+  if (KATALOG_MAX) { const n = Math.max(1, Math.round(sl.length / Math.max(1, KATALOG_MAX / 100))); sl = sl.filter((s, i) => i % n === 0); console.warn(`[katalog] KATALOG_MAX: ${sl.length} Serien gebaut`); }
+  const serien = new Map(sl.map(s => [s.id, { ...s, artikel: [], teile: new Map() }]));
+  const gruppen = new Map(pg.map(g => [g.id, { ...g, serien: [], artikel: 0 }]));
+  const artikel = [];
+  for (const a of d.artikel) {
+    const nr = a[sp.nr], hi = a[sp.h], s = serien.get(a[sp.serie]);
+    if (KATALOG_MAX && a[sp.serie] && !s) continue;
+    const r = { nr, slug: a[sp.slug] || slug(nr), sku: a[sp.sku] || `${d.hersteller_kuerzel[hi] || ''}-${nr}`, hersteller: d.hersteller[hi],
+      hseite: d.hersteller_seite[d.hersteller[hi]] || '', serie: s || null, gruppe: d.gruppen[a[sp.g]], untergruppe: d.untergruppen[a[sp.u]],
+      b: a[sp.b] || '', be: a[sp.be] || '', seite: a[sp.seite] === 1, teil: a[sp.teil] || '' };
+    if (s) {
+      s.artikel.push(r);
+      if (r.teil) { const k = slug(r.teil); if (!s.teile.has(k)) s.teile.set(k, { slug: k, name: r.teil, artikel: [] }); s.teile.get(k).artikel.push(r); }
+    }
+    const g = gruppen.get(r.gruppe); if (g) g.artikel++;
+    artikel.push(r);
+  }
+  for (const s of serien.values()) {
+    /* Teile nach Spannung sortieren ("weitere" zuletzt) */
+    const zahl = (n) => { const m = /^([\d.]+)\s*(k?)V/.exec(n); return m ? parseFloat(m[1]) * (m[2] ? 1000 : 1) : 1e12; };
+    s.teile = new Map([...s.teile].sort((x, y) => zahl(x[1].name) - zahl(y[1].name) || x[1].name.localeCompare(y[1].name, 'de', { numeric: true })));
+    const g = gruppen.get(s.gruppe); if (g && s.artikel.length) g.serien.push(s);
+  }
+  return { artikel, serien, gruppen, entfernt: d.entfernt || [], stand: d.stand, gesamt: artikel.length };
 })());
-/* Dünne Artikelseiten (keine eigene Beschreibung) bekommen noindex und fehlen in der Sitemap, bleiben aber erreichbar */
-export const duenn = (r) => { const b = String(r.beschreibung || '').trim().toLowerCase(); return !b || b === String(r.nr).toLowerCase(); };
+/* Beschreibung in der Sprache der Seite (deutsch gibt es fast nur für WIMA) */
+const beschr = (r) => (LANG === 'en' ? r.be || r.b : r.b || r.be) || '';
 
 /* ---------- Zeichnungen aus assets/story.js und assets/illus.js (dieselben Dateien wie im Browser) ---------- */
 const sandbox = { document: { documentElement: { lang: 'de' } }, matchMedia: () => ({ matches: false }), performance: { now: () => 0 } };
@@ -58,14 +83,20 @@ const T = {
     artikel: 'Artikel', hersteller: 'Hersteller', beschreibung: 'Beschreibung', anfragen: 'Anfragen', kein_treffer: 'Kein Treffer. Fragen Sie uns trotzdem – wir finden das passende Bauteil.',
     suche_bsp: 'z. B. MKS4, Varistor, 470V', suche: 'Suche', gruppe: 'Gruppe', telefon: 'Telefon', fax: 'Fax', video: 'Video ansehen', karte: 'Auf Karte ansehen',
     anfrage_artikel: 'Anfrage zu Artikel {x}: Bitte um Preis und Verfügbarkeit.\nMenge: ', anfrage_thema: 'Beratung zu: {x}\n', datenschutz: 'Datenschutzerklärung',
-    pflicht: 'Bitte alle Pflichtfelder (*) ausfüllen und die Datenschutzerklärung bestätigen.', vorschau: '<strong>Vorschau-Modus:</strong> In content/site.json ist noch kein Formular-Dienst eingetragen ("formulare" → "endpoint"), daher wurde nichts gesendet.',
+    pflicht: 'Bitte alle Pflichtfelder (*) ausfüllen und die Datenschutzerklärung bestätigen.', vorschau: '<strong>Vorschau-Modus:</strong> Auf der Vorschau-Adresse (oder ohne "formulare" → "endpoint" in content/site.json) wird nichts gesendet. Live geht die Anfrage über kontakt.php an info@.',
     karriere_kicker: 'Karriere @ Beckmann', bewerben: 'Bewerben', jetzt_bewerben: 'Jetzt bewerben', bewerbung: 'Bewerbung: ', alle_stellen: 'Alle Stellen',
     nicht_gefunden: 'Seite nicht gefunden', nicht_gefunden_text: 'Diese Seite gibt es nicht (mehr).', zur_startseite: 'Zur Startseite', zahlenformat: 'de-DE',
     artikelnummer: 'Artikelnummer', produktgruppe: 'Produktgruppe', alle_produkte: 'Alle Produkte', von: 'von', preis_anfragen: 'Preis und Verfügbarkeit anfragen',
     produkt_text: 'Preise, Verfügbarkeit, Datenblatt und Alternativen erhalten Sie auf Anfrage – meist noch am selben Arbeitstag.',
     distributor: 'Autorisierter Distributor', distributor_titel: 'autorisierter Distributor in Deutschland', mehr_ueber: 'Mehr über {x}', alle_hersteller_link: 'Alle Hersteller',
     produkte_von: 'Produkte von {x}', katalog_von: 'Alle {x}-Artikel im Katalog', schwerpunkte: 'Schwerpunkte', produktkategorien: 'Produktkategorien', ueber: 'Über {x}',
-    hersteller_cta: 'Sie suchen ein Bauteil von {x}?', hersteller_cta_text: 'Wir prüfen Preis, Verfügbarkeit und Alternativen und beraten Sie zur passenden Serie – meist noch am selben Arbeitstag.' },
+    hersteller_cta: 'Sie suchen ein Bauteil von {x}?', hersteller_cta_text: 'Wir prüfen Preis, Verfügbarkeit und Alternativen und beraten Sie zur passenden Serie – meist noch am selben Arbeitstag.',
+    zu_gross: 'Der Anhang ist zu groß (maximal {n} MB).', weitere: 'weitere', serie: 'Serie', serien: 'Serien', teil: 'Ausführung', artikel_n: 'Artikel', alle_serien: 'Alle Serien', serien_von: 'Serien von {x}', serien_in: 'Serien: {x}',
+    serie_suche: 'In dieser Serie suchen, z. B. 470 oder 400V', serie_text: '{x} von {h}: {n} Artikel. Preise, Verfügbarkeit und Datenblätter erhalten Sie auf Anfrage – meist noch am selben Arbeitstag.',
+    teile_text: 'Die Serie hat {n} Artikel und ist nach Spannung und Bauform aufgeteilt. Wählen Sie eine Ausführung:', zur_serie: 'Zur Serie {x}', serie_von: 'Serie {x} von {h}',
+    sortieren: 'Sortieren nach {x}', n_von_m: '{n} von {m} Artikeln', untergruppe: 'Untergruppe', produktgruppen: 'Produktgruppen', zur_gruppe: 'Alle {x}',
+    gruppe_text: '{n} Artikel in {s} Serien von {h} Herstellern. Wählen Sie eine Serie oder suchen Sie direkt nach der Artikelnummer.', ohne_serie: 'Artikel ohne Serienzuordnung',
+    weitere_artikel: 'Weitere Artikel der Serie {x}', anfrage_serie: 'Anfrage zur Serie {x}: ' },
   en: { kategorien: 'categories', alle_artikel: 'All articles', menue: 'Menu', mehr_lesen: 'Read more', suchen: 'Search', sprache: 'Language', schritt_vor: 'Next step', schritt_zurueck: 'Previous step',
     alle: 'All', gruppen: { 'Kondensatoren': 'Capacitors', 'Induktive Bauteile & Ferrite': 'Inductive components & ferrites', 'Schutzbauteile & Sensoren': 'Protection components & sensors' }, industrie: 'Industry', applikation: 'Application', beratung: 'Ask for advice', alle_hersteller: 'All manufacturers', alle_gruppen: 'All groups',
     treffer: '{n} of {m} items', auszug: (n) => ` (excerpt, full catalogue: ${n} items)`, erste: ' – showing the first {k}', mehr_zeigen: 'Show more results',
@@ -73,17 +104,23 @@ const T = {
     artikel: 'Part', hersteller: 'Manufacturer', beschreibung: 'Description', anfragen: 'Enquire', kein_treffer: 'No match. Ask us anyway – we will find the right component.',
     suche_bsp: 'e.g. MKS4, varistor, 470V', suche: 'Search', gruppe: 'Group', telefon: 'Phone', fax: 'Fax', video: 'Watch video', karte: 'View on map',
     anfrage_artikel: 'Enquiry for part {x}: please send price and availability.\nQuantity: ', anfrage_thema: 'Advice on: {x}\n', datenschutz: 'Privacy policy',
-    pflicht: 'Please fill in all required fields (*) and confirm the privacy policy.', vorschau: '<strong>Preview mode:</strong> no form service is set in content/site.json ("formulare" → "endpoint"), so nothing was sent.',
+    pflicht: 'Please fill in all required fields (*) and confirm the privacy policy.', vorschau: '<strong>Preview mode:</strong> nothing is sent on the preview address (or without "formulare" → "endpoint" in content/site.json). On the live site the enquiry goes to info@ via kontakt.php.',
     karriere_kicker: 'Careers @ Beckmann', bewerben: 'Apply', jetzt_bewerben: 'Apply now', bewerbung: 'Application: ', alle_stellen: 'All vacancies',
     nicht_gefunden: 'Page not found', nicht_gefunden_text: 'This page does not exist (any more).', zur_startseite: 'To the home page', zahlenformat: 'en-US',
     artikelnummer: 'Part number', produktgruppe: 'Product group', alle_produkte: 'All products', von: 'from', preis_anfragen: 'Ask for price and availability',
     produkt_text: 'Prices, availability, datasheet and alternatives on request – usually on the same working day.',
     distributor: 'Authorised distributor', distributor_titel: 'authorised distributor in Germany', mehr_ueber: 'More about {x}', alle_hersteller_link: 'All suppliers',
     produkte_von: 'Products from {x}', katalog_von: 'All {x} parts in the catalogue', schwerpunkte: 'Key strengths', produktkategorien: 'Product categories', ueber: 'About {x}',
-    hersteller_cta: 'Looking for {x} components?', hersteller_cta_text: 'We check price, availability and alternatives and advise you on the right series – usually on the same working day.' }
+    hersteller_cta: 'Looking for {x} components?', hersteller_cta_text: 'We check price, availability and alternatives and advise you on the right series – usually on the same working day.',
+    zu_gross: 'The attachment is too large (maximum {n} MB).', weitere: 'other', serie: 'Series', serien: 'Series', teil: 'Version', artikel_n: 'Parts', alle_serien: 'All series', serien_von: 'Series from {x}', serien_in: 'Series: {x}',
+    serie_suche: 'Search this series, e.g. 470 or 400V', serie_text: '{x} from {h}: {n} parts. Prices, availability and datasheets on request – usually on the same working day.',
+    teile_text: 'This series has {n} parts and is split by voltage and package. Choose a version:', zur_serie: 'To the {x} series', serie_von: '{x} series from {h}',
+    sortieren: 'Sort by {x}', n_von_m: '{n} of {m} parts', untergruppe: 'Subgroup', produktgruppen: 'Product groups', zur_gruppe: 'All {x}',
+    gruppe_text: '{n} parts in {s} series from {h} manufacturers. Choose a series or search directly for the part number.', ohne_serie: 'Parts without a series',
+    weitere_artikel: 'More parts of the {x} series', anfrage_serie: 'Enquiry about the {x} series: ' }
 };
 const t = (k) => (T[LANG] || T.de)[k] ?? T.de[k];
-const gname = (g) => (T[LANG] && T[LANG].gruppen && T[LANG].gruppen[g]) || g;
+const gname = (id) => gruppeName(gruppeVon(id));
 
 /* ---------- Adressen: "#/kontakt" aus den JSON-Dateien wird zur echten URL der jeweiligen Sprache ---------- */
 const site = (lang = LANG) => load(lang === 'en' ? 'content/en/site.json' : 'content/site.json');
@@ -97,9 +134,25 @@ const muster = (art, slug, lang) => ((site(lang).url_muster || {})[art] || (lang
 const blogUrl = (slug, lang = LANG) => muster('blog', slug, lang);
 const jobUrl = (slug, lang = LANG) => muster('job', slug, lang);
 const produktUrl = (slug, lang = LANG) => muster('produkt', slug, lang);
-/* Artikel ohne eigene Seite ("seite": false) verlinken auf die Anfrage im Kontaktformular */
-const artikelLink = (r, anker = '') => r.seite === false ? link('#/kontakt') + '?artikel=' + encodeURIComponent(r.nr) + '#anfrage' : produktUrl(r.slug) + anker;
 const herstellerUrl = (slug, lang = LANG) => muster('hersteller', slug, lang);
+/* Serienseite liegt unter der Herstellerseite: /supplier/wima/mks4/ bzw. /en/supplier/wima/mks4/, Teile darunter */
+const serieUrl = (s, lang = LANG, teil = '') => {
+  const [h, k] = s.id.split('/');
+  return herstellerUrl(herstellerPendant(h, lang) || h, lang) + k + '/' + (teil ? teil + '/' : '');
+};
+const gruppeUrl = (g, lang = LANG) => seitenUrl('/produkte', lang) + (lang === 'en' ? g.slug_en : g.slug) + '/';
+const gruppeName = (g) => (LANG === 'en' ? g.name_en : g.name) || g.id;
+const ugName = (g, u) => { const x = (g.untergruppen || []).find(e => e.id === u); return x ? (LANG === 'en' ? x.name_en : x.name) || u : u; };
+const gruppeVon = (id) => katalog().gruppen.get(id) || { id, name: id, name_en: id, slug: slug(id), slug_en: slug(id), untergruppen: [] };
+/* Teilname: "1.6 kV DC · RM 27.5" -> deutsch mit Komma; "weitere" übersetzt */
+const teilName = (n) => { n = String(n).replace(/weitere/g, t('weitere')); return LANG === 'de' ? n.replace(/(\d)\.(\d)/g, '$1,$2') : n; };
+const sn = (s) => (LANG === 'en' && s.name_en) || s.name;
+const serieTitel = (s) => `${s.hersteller} ${sn(s)}`;
+/* Wohin ein Artikel verlinkt: eigene Seite, sonst seine Zeile auf der Serien- bzw. Teilseite, sonst die Herstellerseite */
+const artikelLink = (r, lang = LANG) => r.seite ? produktUrl(r.slug, lang)
+  : r.serie ? serieUrl(r.serie, lang, r.teil ? slug(r.teil) : '') + '#' + r.slug
+  : r.hseite ? herstellerUrl(herstellerPendant(r.hseite, lang) || r.hseite, lang) : seitenUrl('/produkte', lang);
+const anfrageLink = (r) => link('#/kontakt') + '?artikel=' + encodeURIComponent(r.nr) + '#anfrage';
 /* Englische Blogbeiträge und Stellen haben eigene slugs; "uebersetzung_von" nennt den deutschen slug */
 const enDatei = (f) => exists('content/en/' + f) ? load('content/en/' + f) : null;
 const deSlug = (e) => e.uebersetzung_von || e.slug;
@@ -294,24 +347,24 @@ const R = {
       <div class="acc">${(d.eintraege || []).map(e => `<details data-g="${esc(e.gruppe)}"><summary>${esc(e.titel)}<span class="grp">${esc(e.gruppe)}</span></summary><div class="body">${absaetze(e.absaetze)}<a class="arrow" href="${href('#/kontakt?thema=' + encodeURIComponent(e.titel))}">${esc(t('beratung'))} →</a></div></details>`).join('')}</div>
     </div></section>`;
   },
-  /* Katalog: die ersten 50 Artikel stehen im HTML (ohne JavaScript lesbar), die Suche lädt den kompletten Index /katalog-index.json */
+  /* Katalog (/our-products/): Produktgruppen als Kacheln, darunter die Artikelsuche über alle Artikel.
+     Die Suche lädt /katalog-index.json erst, wenn jemand tippt (siehe assets/site.js). */
   katalog(a) {
-    const d = katalog(), alle = d.artikel || [], ERSTE = 50, rows = alle.slice(0, ERSTE);
-    const hs = [...new Set(alle.map(r => r.hersteller).filter(Boolean))].sort((x, y) => x.localeCompare(y)), gs = [...new Set(alle.map(r => r.gruppe))].sort();
-    const zahl = (n) => n.toLocaleString(t('zahlenformat'));
-    const auszug = d.gesamt > alle.length ? t('auszug')(zahl(d.gesamt)) : '';
-    const count = t('erste_artikel').replace('{k}', zahl(rows.length)).replace('{m}', zahl(alle.length)) + auszug;
-    return `<section class="band"><div class="wrap" id="katalog" data-katalog data-index="/katalog-index.json" data-url="${esc(produktUrl('{slug}'))}" data-kontakt="${esc(link('#/kontakt'))}" data-zahlen="${esc(t('zahlenformat'))}"
-      data-treffer="${esc(t('treffer'))}" data-erste="${esc(t('erste'))}" data-auszug="${esc(auszug)}" data-laedt="${esc(t('katalog_laedt'))}" data-anfragen="${esc(a.button_anfrage || t('anfragen'))}"
-      data-l-artikel="${esc(t('artikel'))}" data-l-hersteller="${esc(t('hersteller'))}" data-l-beschreibung="${esc(t('beschreibung'))}"><h2>${esc(a.ueberschrift)}</h2><p class="muted">${esc(a.text)}</p>
+    const K = katalog(), zahl = (n) => n.toLocaleString(t('zahlenformat'));
+    const gs = [...K.gruppen.values()].filter(g => g.artikel), hs = [...new Set(K.artikel.map(r => r.hersteller))].filter(h => h && h !== 'unbekannt').sort((x, y) => x.localeCompare(y));
+    return `<section class="band"><div class="wrap"><h2>${esc(t('produktgruppen'))}</h2>
+      <div class="grid gruppen">${gs.map(g => `<a class="card gruppe" href="${esc(gruppeUrl(g))}"><h3>${esc(gruppeName(g))}</h3>
+        <p class="muted">${esc(g.untergruppen.filter(u => u.id !== 'ohne Untergruppe').map(u => LANG === 'en' ? u.name_en : u.name).join(' · '))}</p>
+        <p class="count">${esc(zahl(g.artikel))} ${esc(t('artikel_n'))} · ${esc(zahl(g.serien.length))} ${esc(t('serien'))}</p></a>`).join('')}</div></div></section>
+    <section class="band alt"><div class="wrap" id="katalog" data-katalog data-index="/katalog-index.json" data-kontakt="${esc(link('#/kontakt'))}" data-zahlen="${esc(t('zahlenformat'))}" data-lang="${LANG}"
+      data-treffer="${esc(t('treffer'))}" data-erste="${esc(t('erste'))}" data-laedt="${esc(t('katalog_laedt'))}" data-anfragen="${esc(a.button_anfrage || t('anfragen'))}"
+      data-l-artikel="${esc(t('artikel'))}" data-l-hersteller="${esc(t('hersteller'))}" data-l-serie="${esc(t('serie'))}" data-l-beschreibung="${esc(t('beschreibung'))}"><h2>${esc(a.ueberschrift)}</h2><p class="muted">${esc(a.text)}</p>
       <form class="search" role="search" action="" method="get"><input name="q" id="katalog-suche" type="search" placeholder="${esc(t('suche_bsp'))}" aria-label="${esc(t('suche'))}">
         <select name="h" id="katalog-hersteller" aria-label="${esc(t('hersteller'))}"><option value="">${esc(t('alle_hersteller'))}</option>${hs.map(h => `<option>${esc(h)}</option>`).join('')}</select>
-        <select name="g" id="katalog-gruppe" aria-label="${esc(t('gruppe'))}"><option value="">${esc(t('alle_gruppen'))}</option>${gs.map(g => `<option value="${esc(g)}">${esc(gname(g))}</option>`).join('')}</select></form>
-      <p class="count" aria-live="polite">${esc(count)}</p>
-      <div class="scroll"><table class="stack"><thead><tr><th>${esc(t('artikel'))}</th><th>${esc(t('hersteller'))}</th><th>${esc(t('beschreibung'))}</th><th></th></tr></thead><tbody>${rows.map(r => `<tr data-h="${esc(r.hersteller)}" data-g="${esc(r.gruppe)}" data-s="${esc((r.nr + ' ' + r.hersteller + ' ' + (r.beschreibung || '')).toLowerCase())}">
-          <td class="nr" data-l="${esc(t('artikel'))}"><a href="${esc(artikelLink(r))}">${esc(r.nr)}</a></td><td data-l="${esc(t('hersteller'))}">${esc(r.hersteller)}</td><td data-l="${esc(t('beschreibung'))}">${esc(r.beschreibung || '–')}</td>
-          <td data-l=""><a class="btn small ghost" href="${esc(artikelLink(r, '#contact-form'))}">${esc(a.button_anfrage || t('anfragen'))}</a></td></tr>`).join('')}
-        <tr class="kein-treffer" hidden><td colspan="4">${esc(t('kein_treffer'))}</td></tr></tbody></table></div>
+        <select name="g" id="katalog-gruppe" aria-label="${esc(t('gruppe'))}"><option value="">${esc(t('alle_gruppen'))}</option>${gs.map(g => `<option value="${esc(g.id)}">${esc(gruppeName(g))}</option>`).join('')}</select></form>
+      <p class="count" aria-live="polite">${esc(zahl(K.gesamt))} ${esc(t('artikel_n'))}</p>
+      <div class="scroll" hidden><table class="stack"><thead><tr><th>${esc(t('artikel'))}</th><th>${esc(t('hersteller'))}</th><th>${esc(t('serie'))}</th><th>${esc(t('beschreibung'))}</th><th></th></tr></thead><tbody>
+        <tr class="kein-treffer" hidden><td colspan="5">${esc(t('kein_treffer'))}</td></tr></tbody></table></div>
       <p class="mehr" hidden><button type="button" class="btn ghost">${esc(t('mehr_zeigen'))}</button></p>
     </div></section>`;
   },
@@ -384,10 +437,13 @@ function formular(s, vor = '') {
   const field = (x) => {
     const req = x.pflicht ? ' required' : '', star = x.pflicht ? '*' : '', id = 'f-' + x.name;
     if (x.typ === 'text') return `<label class="full" for="${id}">${esc(x.label)}${star}<textarea id="${id}" name="${esc(x.name)}"${req}>${esc(vor)}</textarea></label>`;
+    if (x.typ === 'datei') return `<label class="full" for="${id}">${esc(x.label)}${star}<input id="${id}" name="${esc(x.name)}" type="file"${x.formate ? ` accept="${esc(x.formate)}"` : ''}${req}>${x.hinweis ? `<small class="muted">${esc(x.hinweis)}</small>` : ''}</label>`;
     if (x.typ === 'auswahl') return `<label for="${id}">${esc(x.label)}${star}<select id="${id}" name="${esc(x.name)}"${req}>${(x.optionen || []).map(o => `<option>${esc(o)}</option>`).join('')}</select></label>`;
     return `<label for="${id}">${esc(x.label)}${star}<input id="${id}" name="${esc(x.name)}" type="${esc(x.typ || 'text')}"${req}></label>`;
   };
-  return `<h3>${esc(A.titel)}</h3><form class="form" id="anfrage" novalidate data-endpoint="${esc(F.endpoint || '')}" data-danke="${esc(A.danke)}" data-fehler="${esc(A.fehler)}"
+  /* Vorschau-Adresse (Cloudflare) hat kein PHP: dort nichts senden, sondern den Vorschau-Hinweis zeigen */
+  const endpoint = VORSCHAU ? '' : (F.endpoint || '');
+  return `<h3>${esc(A.titel)}</h3><form class="form" id="anfrage" novalidate method="post" enctype="multipart/form-data" action="${esc(endpoint)}" data-endpoint="${esc(endpoint)}" data-max-mb="${esc(F.max_mb || 5)}" data-zu-gross="${esc(t('zu_gross').replace('{n}', F.max_mb || 5))}" data-danke="${esc(A.danke)}" data-fehler="${esc(A.fehler)}"
     data-pflicht="${esc(t('pflicht'))}" data-vorschau="${esc(t('vorschau'))}" data-vor-artikel="${esc(t('anfrage_artikel'))}" data-vor-thema="${esc(t('anfrage_thema'))}">
     ${A.felder.map(field).join('')}
     <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -401,6 +457,32 @@ function render(abschnitt) {
   if (!fn) throw new Error(`Unbekannter Abschnitt-Typ "${abschnitt.typ}"`);
   return fn(abschnitt);
 }
+
+/* ---------- Katalog-Bausteine: Brotkrumen, sortierbare Artikeltabelle ---------- */
+const sortKopf = (label, i) => `<button type="button" class="sort" data-sort="${i}" aria-label="${esc(t('sortieren').replace('{x}', label))}">${esc(label)}</button>`;
+/* Artikeltabelle einer Serie: Suche + Sortierung im Browser (assets/site.js), ohne JavaScript vollständig lesbar.
+   Jede Zeile hat id="<alter slug>", damit die Weiterleitung von /produkt/<slug>/ direkt auf die Zeile springt. */
+const artikelTabelle = (rows) => {
+  const zahl = (n) => n.toLocaleString(t('zahlenformat'));
+  return `<div data-tabelle data-n-von-m="${esc(t('n_von_m'))}" data-zahlen="${esc(t('zahlenformat'))}">
+    <div class="search eins"><input type="search" placeholder="${esc(t('serie_suche'))}" aria-label="${esc(t('suche'))}"></div>
+    <p class="count" aria-live="polite">${esc(zahl(rows.length))} ${esc(t('artikel_n'))}</p>
+    <div class="scroll"><table class="stack" data-sortierbar><thead><tr><th>${sortKopf(t('artikel'), 0)}</th><th>${sortKopf(t('beschreibung'), 1)}</th><th></th></tr></thead><tbody>${rows.map(r => `<tr id="${esc(r.slug)}">
+      <td class="nr" data-l="${esc(t('artikel'))}">${r.seite ? `<a href="${esc(produktUrl(r.slug))}">${esc(r.nr)}</a>` : esc(r.nr)}</td><td data-l="${esc(t('beschreibung'))}">${esc(beschr(r) || '–')}</td>
+      <td data-l=""><a class="btn small ghost" href="${esc(anfrageLink(r))}" rel="nofollow">${esc(t('anfragen'))}</a></td></tr>`).join('')}
+      <tr class="kein-treffer" hidden><td colspan="3">${esc(t('kein_treffer'))}</td></tr></tbody></table></div></div>`;
+};
+/* Brotkrumen (sichtbar + BreadcrumbList in jsonLd) */
+const krumenListe = (p) => {
+  const k = [[t('alle_produkte'), seitenUrl('/produkte')]];
+  const r = p.artikel, s = p.serie || (r && r.serie), g = p.gruppe || gruppeVon((s || r).gruppe);
+  k.push([gruppeName(g), gruppeUrl(g)]);
+  if (s) k.push([serieTitel(s), serieUrl(s)]);
+  if (p.teil) k.push([teilName(s.teile.get(p.teil).name), serieUrl(s, LANG, p.teil)]);
+  if (r) k.push([r.nr, produktUrl(r.slug)]);
+  return k;
+};
+const krumen = (p) => `<nav class="krumen" aria-label="Breadcrumb"><div class="wrap"><a href="${esc(seitenUrl('/'))}">${esc(site().firma.name)}</a>${krumenListe(p).map(([n, u], i, a) => ` › ${i === a.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${esc(u)}">${esc(n)}</a>`}`).join('')}</div></nav>`;
 
 /* ---------- Seiteninhalte, die nicht aus content/seiten/ kommen ---------- */
 const BODY = {
@@ -421,28 +503,71 @@ const BODY = {
       <a class="btn" href="mailto:${esc(s.firma.karriere_email)}?subject=${encodeURIComponent(t('bewerbung') + e.titel)}">${esc(t('jetzt_bewerben'))}</a></div>
       <p style="margin-top:28px"><a class="arrow" href="${href('#/karriere')}">← ${esc(t('alle_stellen'))}</a></p></div></section>`;
   },
-  /* Artikelseite /produkt/<slug>/ aus content/katalog.json (Daten: tools/katalog_export.py); schema.org-Daten siehe jsonLd() */
+  /* Artikelseite /produkt/<slug>/ – nur für Artikel mit Google-Klicks ("seite" = 1 in katalog.json); schema.org-Daten siehe jsonLd() */
   produkt: (p) => {
-    const r = p.artikel;
-    return `<section class="pagehead"><div class="wrap"><p>${esc(r.hersteller)} · ${esc(gname(r.gruppe))}</p><h1>${esc(r.nr)}</h1>${r.beschreibung ? `<p>${esc(r.beschreibung)}</p>` : ''}</div></section>
+    const r = p.artikel, s = r.serie, b = beschr(r), g = gruppeVon(r.gruppe);
+    const nachbarn = s ? s.artikel.filter(x => x !== r && (!r.teil || x.teil === r.teil)).slice(0, 12) : [];
+    return `${krumen(p)}<section class="pagehead"><div class="wrap"><p>${esc(r.hersteller)} · ${esc(s ? sn(s) : gruppeName(g))}</p><h1>${esc(r.nr)}</h1>${b ? `<p>${esc(b)}</p>` : ''}</div></section>
       <section class="band"><div class="wrap"><div class="card prose">
         <dl class="kv"><dt>${esc(t('artikelnummer'))}</dt><dd class="nr">${esc(r.nr)}</dd><dt>${esc(t('hersteller'))}</dt><dd>${esc(r.hersteller)}</dd>
-          <dt>${esc(t('produktgruppe'))}</dt><dd>${esc(gname(r.gruppe))}</dd><dt>${esc(t('beschreibung'))}</dt><dd>${esc(r.beschreibung || '–')}</dd></dl>
+          ${s ? `<dt>${esc(t('serie'))}</dt><dd><a href="${esc(serieUrl(s))}">${esc(sn(s))}</a></dd>` : ''}
+          <dt>${esc(t('produktgruppe'))}</dt><dd><a href="${esc(gruppeUrl(g))}">${esc(gruppeName(g))}</a> · ${esc(ugName(g, r.untergruppe))}</dd><dt>${esc(t('beschreibung'))}</dt><dd>${esc(b || '–')}</dd></dl>
         <p style="margin-top:18px">${esc(t('produkt_text'))}</p>
-        <div class="btns"><a class="btn" href="#contact-form">${esc(t('preis_anfragen'))}</a></div></div>
-      <p style="margin-top:28px"><a class="arrow" href="${href('#/produkte')}">← ${esc(t('alle_produkte'))}</a></p></div></section>
+        <div class="btns"><a class="btn" href="#contact-form">${esc(t('preis_anfragen'))}</a>${s ? `<a class="btn ghost" href="${esc(serieUrl(s))}">${esc(t('zur_serie').replace('{x}', sn(s)))}</a>` : ''}</div></div>
+      ${nachbarn.length ? `<h2 style="margin-top:36px">${esc(t('weitere_artikel').replace('{x}', sn(s)))}</h2>
+        <div class="scroll"><table class="stack"><thead><tr><th>${esc(t('artikel'))}</th><th>${esc(t('beschreibung'))}</th></tr></thead><tbody>${nachbarn.map(x => `<tr>
+          <td class="nr" data-l="${esc(t('artikel'))}"><a href="${esc(artikelLink(x))}">${esc(x.nr)}</a></td><td data-l="${esc(t('beschreibung'))}">${esc(beschr(x) || '–')}</td></tr>`).join('')}</tbody></table></div>
+        <p style="margin-top:12px"><a class="arrow" href="${esc(serieUrl(s))}">${esc(t('zur_serie').replace('{x}', sn(s)))} →</a></p>` : ''}
+      </div></section>
       <section class="band alt" id="contact-form" style="scroll-margin-top:72px"><div class="wrap contact-grid">
         <div class="addr"><h2>${esc(t('preis_anfragen'))}</h2><p>${esc(t('artikelnummer'))}: <strong class="nr">${esc(r.nr)}</strong><br>${esc(t('hersteller'))}: ${esc(r.hersteller)}</p>
           <p>${esc(t('telefon'))}: ${esc(site().firma.telefon)}<br><a href="mailto:${esc(site().firma.email)}">${esc(site().firma.email)}</a></p></div>
         <div>${formular(site(), t('anfrage_artikel').replace('{x}', r.nr))}</div></div></section>`;
   },
-  /* Herstellerseite /supplier/<slug>/ (Inhalt aus hersteller.json, Artikel aus katalog.json) */
+  /* Serienseite /supplier/<hersteller>/<serie>/ und Teilseite /supplier/<hersteller>/<serie>/<teil>/:
+     Tabelle aller Artikel mit Suche und Sortierung (assets/site.js); Artikelnummern stehen als Text im HTML */
+  serie: (p) => {
+    const s = p.serie, teil = p.teil ? s.teile.get(p.teil) : null, g = gruppeVon(s.gruppe), zahl = (n) => n.toLocaleString(t('zahlenformat'));
+    const text = (LANG === 'en' ? s.text_en : s.text) || t('serie_text').replace('{x}', sn(s)).replace('{h}', s.hersteller).replace('{n}', zahl((teil || s).artikel.length));
+    const uebersicht = s.teile.size && !teil;
+    return `${krumen(p)}<section class="pagehead"><div class="wrap"><p>${esc(s.hersteller)} · ${esc(gruppeName(g))}</p>
+        <h1>${esc(serieTitel(s))}${teil ? ` <span class="teil">${esc(teilName(teil.name))}</span>` : ''}</h1><p>${esc(text)}</p></div></section>
+      <section class="band"><div class="wrap">
+      ${uebersicht ? `<p>${esc(t('teile_text').replace('{n}', zahl(s.artikel.length)))}</p>
+        <div class="scroll"><table class="stack"><thead><tr><th>${esc(t('teil'))}</th><th>${esc(t('artikel_n'))}</th><th>${esc(t('beschreibung'))}</th></tr></thead><tbody>${[...s.teile.values()].map(x => `<tr>
+          <td data-l="${esc(t('teil'))}"><a href="${esc(serieUrl(s, LANG, x.slug))}">${esc(teilName(x.name))}</a></td><td data-l="${esc(t('artikel_n'))}">${esc(zahl(x.artikel.length))}</td>
+          <td data-l="${esc(t('beschreibung'))}">${esc(beschr(x.artikel[0]) || '–')}${x.artikel.length > 1 ? ' …' : ''}</td></tr>`).join('')}</tbody></table></div>`
+      : artikelTabelle(teil ? teil.artikel : s.artikel)}
+      ${teil ? `<p style="margin-top:18px"><a class="arrow" href="${esc(serieUrl(s))}">← ${esc(t('zur_serie').replace('{x}', sn(s)))}</a></p>` : ''}
+      </div></section>
+      <section class="band alt"><div class="wrap"><div class="card"><h2>${esc(t('hersteller_cta').replace('{x}', serieTitel(s)))}</h2><p>${esc(t('hersteller_cta_text'))}</p>
+        <div class="btns"><a class="btn" href="${esc(link('#/kontakt') + '?thema=' + encodeURIComponent(serieTitel(s)))}#anfrage">${esc(t('beratung'))}</a></div></div>
+        <p style="margin-top:28px"><a class="arrow" href="${esc(gruppeUrl(g))}">← ${esc(t('zur_gruppe').replace('{x}', gruppeName(g)))}</a> &nbsp; <a class="arrow" href="${esc(herstellerUrl(herstellerPendant(s.id.split('/')[0], LANG) || s.id.split('/')[0]))}">${esc(t('serien_von').replace('{x}', s.hersteller))} →</a></p></div></section>`;
+  },
+  /* Produktgruppe /our-products/<slug>/: Untergruppen mit ihren Serien und dem Text aus produktwissen.json */
+  gruppe: (p) => {
+    const g = p.gruppe, zahl = (n) => n.toLocaleString(t('zahlenformat')), pw = loadL('content/produktwissen.json').eintraege;
+    const hs = new Set(g.serien.map(s => s.hersteller));
+    const text = (LANG === 'en' ? g.text_en : g.text) || t('gruppe_text').replace('{n}', zahl(g.artikel)).replace('{s}', zahl(g.serien.length)).replace('{h}', zahl(hs.size));
+    const ugs = g.untergruppen.map(u => ({ u, serien: g.serien.filter(s => s.untergruppen.includes(u.id)).sort((x, y) => y.artikel.length - x.artikel.length) })).filter(x => x.serien.length);
+    return `${krumen(p)}<section class="pagehead"><div class="wrap"><p>${esc(t('produktgruppe'))}</p><h1>${esc(gruppeName(g))}</h1><p>${esc(text)}</p></div></section>
+      ${ugs.map(({ u, serien }, i) => {
+        const w = pw.find(e => e.titel === (LANG === 'en' ? u.wissen_en : u.wissen));
+        return `<section class="band${i % 2 ? ' alt' : ''}"><div class="wrap"><h2>${esc((LANG === 'en' ? u.name_en : u.name) || u.id)}</h2>
+          ${w ? `<details class="wissen"><summary>${esc(t('mehr_lesen'))}</summary><div class="prose">${absaetze(w.absaetze)}</div></details>` : ''}
+          <div class="scroll"><table class="stack serien" data-sortierbar><thead><tr><th>${sortKopf(t('serie'), 0)}</th><th>${sortKopf(t('hersteller'), 1)}</th><th>${sortKopf(t('artikel_n'), 2)}</th></tr></thead><tbody>${serien.map(s => `<tr>
+            <td data-l="${esc(t('serie'))}"><a href="${esc(serieUrl(s))}">${esc(sn(s))}</a></td><td data-l="${esc(t('hersteller'))}">${esc(s.hersteller)}</td><td data-l="${esc(t('artikel_n'))}" data-wert="${s.artikel.length}">${esc(zahl(s.artikel.length))}</td></tr>`).join('')}</tbody></table></div>
+        </div></section>`;
+      }).join('')}
+      <section class="band"><div class="wrap"><p><a class="arrow" href="${href('#/produkte')}">← ${esc(t('alle_produkte'))}</a></p></div></section>`;
+  },
+  /* Herstellerseite /supplier/<slug>/ (Inhalt aus hersteller.json, Serien aus serien.json) */
   hersteller: (p) => {
-    const e = herstellerListe().find(x => x.slug === p.slug), name = e.name;
-    const kname = (e.katalog_name || name).toLowerCase();
-    const alleRows = katalog().artikel.filter(r => String(r.hersteller).toLowerCase() === kname), rows = alleRows.slice(0, 50);
-    const kHersteller = rows.length ? rows[0].hersteller : '';
-    const zahl = (n) => n.toLocaleString(t('zahlenformat'));
+    const e = herstellerListe().find(x => x.slug === p.slug), name = e.name, deS = deSlug(e);
+    const K = katalog(), zahl = (n) => n.toLocaleString(t('zahlenformat'));
+    const serien = [...K.serien.values()].filter(s => s.id.split('/')[0] === deS && s.artikel.length);
+    const gruppen = [...K.gruppen.values()].map(g => ({ g, serien: serien.filter(s => s.gruppe === g.id) })).filter(x => x.serien.length);
+    const n = serien.reduce((a, s) => a + s.artikel.length, 0);
     return `<section class="pagehead"><div class="wrap"><p>${esc(t('distributor'))}</p><h1>${esc(name)}</h1>${e.schwerpunkt ? `<p>${esc(e.schwerpunkt)}</p>` : ''}</div></section>
       <section class="band"><div class="wrap"><div class="split">
         <div class="card" style="display:flex;flex-direction:column;gap:12px;align-self:start">
@@ -453,11 +578,10 @@ const BODY = {
         </div>
         <article class="prose"><h2>${esc(t('ueber').replace('{x}', name))}</h2>${absaetze(e.text || [])}</article>
       </div></div></section>
-      ${rows.length ? `<section class="band alt"><div class="wrap"><h2>${esc(t('produkte_von').replace('{x}', name))}</h2>
-        <div class="scroll"><table class="stack"><thead><tr><th>${esc(t('artikel'))}</th><th>${esc(t('produktgruppe'))}</th><th>${esc(t('beschreibung'))}</th></tr></thead><tbody>${rows.map(r => `<tr>
-          <td class="nr" data-l="${esc(t('artikel'))}"><a href="${esc(artikelLink(r))}">${esc(r.nr)}</a></td><td data-l="${esc(t('produktgruppe'))}">${esc(gname(r.gruppe))}</td><td data-l="${esc(t('beschreibung'))}">${esc(r.beschreibung || '–')}</td></tr>`).join('')}</tbody></table></div>
-        ${alleRows.length > rows.length ? `<p class="muted" style="margin-top:12px">${esc(t('erste_artikel').replace('{k}', zahl(rows.length)).replace('{m}', zahl(alleRows.length)))}</p>` : ''}
-        <p style="margin-top:18px"><a class="arrow" href="${esc(link('#/produkte') + '?h=' + encodeURIComponent(kHersteller))}">${esc(alleRows.length > rows.length ? t('alle_x').replace('{m}', zahl(alleRows.length)) : t('katalog_von').replace('{x}', name))} →</a></p></div></section>` : ''}
+      ${gruppen.length ? `<section class="band alt"><div class="wrap"><h2>${esc(t('serien_von').replace('{x}', name))}</h2><p class="muted">${esc(zahl(n))} ${esc(t('artikel_n'))} · ${esc(zahl(serien.length))} ${esc(t('serien'))}</p>
+        ${gruppen.map(({ g, serien }) => `<h3 style="margin-top:24px"><a href="${esc(gruppeUrl(g))}">${esc(gruppeName(g))}</a></h3>
+          <ul class="serienliste">${serien.map(s => `<li><a href="${esc(serieUrl(s))}">${esc(sn(s))}</a> <span class="muted">${esc(zahl(s.artikel.length))}</span></li>`).join('')}</ul>`).join('')}
+      </div></section>` : ''}
       <section class="band"><div class="wrap"><div class="card"><h2>${esc(t('hersteller_cta').replace('{x}', name))}</h2><p>${esc(t('hersteller_cta_text'))}</p>
         <div class="btns"><a class="btn" href="${esc(link('#/kontakt') + '?thema=' + encodeURIComponent(name))}">${esc(t('beratung'))}</a></div></div>
       <p style="margin-top:28px"><a class="arrow" href="${href('#/hersteller')}">← ${esc(t('alle_hersteller_link'))}</a></p></div></section>`;
@@ -543,20 +667,15 @@ ${p.story ? '<script src="/assets/story.js" defer></script>\n' : ''}<script src=
 
 /* ---------- schema.org (JSON-LD) für Artikelseiten: Product + BreadcrumbList; ohne Preis, daher ohne "offers" ---------- */
 function jsonLd(p, canonical) {
-  if (p.art !== 'produkt') return '';
-  const r = p.artikel, s = site();
-  const produkte = seitenUrl('/produkte');
-  const data = [{
-    '@context': 'https://schema.org', '@type': 'Product', name: r.nr, mpn: r.nr, sku: r.sku || r.nr, url: canonical,
-    ...(r.hersteller ? { brand: { '@type': 'Brand', name: r.hersteller } } : {}),
-    ...(r.beschreibung ? { description: r.beschreibung } : {}),
-    category: gname(r.gruppe)
-  }, {
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: s.firma?.name || 'Beckmann Elektronik', item: DOMAIN + seitenUrl('/') },
-      { '@type': 'ListItem', position: 2, name: t('alle_produkte'), item: DOMAIN + produkte },
-      { '@type': 'ListItem', position: 3, name: r.nr, item: canonical }]
-  }];
+  if (!['produkt', 'serie', 'gruppe'].includes(p.art)) return '';
+  const st = site(), data = [];
+  if (p.art === 'produkt') {
+    const r = p.artikel, b = beschr(r);
+    data.push({ '@context': 'https://schema.org', '@type': 'Product', name: r.nr, mpn: r.nr, sku: r.sku || r.nr, url: canonical,
+      ...(r.hersteller ? { brand: { '@type': 'Brand', name: r.hersteller } } : {}), ...(b ? { description: b } : {}), category: gname(r.gruppe) });
+  }
+  data.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[st.firma?.name || 'Beckmann Elektronik', seitenUrl('/')], ...krumenListe(p)]
+    .map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: DOMAIN + u })) });
   return data.map(d => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>\n`).join('');
 }
 
@@ -596,22 +715,83 @@ export function buildPages() {
         beschreibung: e.meta_beschreibung || kurz(`${e.name}: ${e.schwerpunkt ? e.schwerpunkt + '. ' : ''}${ersterAbsatz(e.text)}`),
         alt: { de: d && herstellerUrl(d, 'de'), en: en && herstellerUrl(en, 'en') } });
     }
+    /* Katalog: Produktgruppen, Serien (+ Teile großer Serien), eigene Artikelseiten */
+    const K = katalog(), zahl = (n) => n.toLocaleString(t('zahlenformat'));
+    for (const g of K.gruppen.values()) {
+      if (!g.artikel) continue;
+      pages.push({ art: 'gruppe', lang, url: gruppeUrl(g), bereich: '/produkte', gruppe: g, titel: `${gruppeName(g)} – ${t('alle_produkte')}`,
+        beschreibung: kurz((lang === 'en' ? g.text_en : g.text) || `${gruppeName(g)}: ${t('gruppe_text').replace('{n}', zahl(g.artikel)).replace('{s}', zahl(g.serien.length)).replace('{h}', zahl(new Set(g.serien.map(s => s.hersteller)).size))}`),
+        alt: { de: gruppeUrl(g, 'de'), en: gruppeUrl(g, 'en') } });
+    }
+    for (const s of K.serien.values()) {
+      if (!s.artikel.length) continue;
+      const g = gruppeVon(s.gruppe), bsp = s.artikel.slice(0, 3).map(r => r.nr).join(', ');
+      pages.push({ art: 'serie', lang, url: serieUrl(s), bereich: '/produkte', serie: s, titel: `${serieTitel(s)} – ${gruppeName(g)}`,
+        beschreibung: kurz(`${t('serie_von').replace('{x}', sn(s)).replace('{h}', s.hersteller)}: ${zahl(s.artikel.length)} ${t('artikel_n')}, z. B. ${bsp}. ${t('produkt_text')}`.replace('z. B.', lang === 'en' ? 'e.g.' : 'z. B.')),
+        alt: { de: serieUrl(s, 'de'), en: serieUrl(s, 'en') } });
+      for (const x of s.teile.values()) {
+        pages.push({ art: 'serie', lang, url: serieUrl(s, lang, x.slug), bereich: '/produkte', serie: s, teil: x.slug, titel: `${serieTitel(s)} ${teilName(x.name)} – ${gruppeName(g)}`,
+          beschreibung: kurz(`${t('serie_von').replace('{x}', sn(s)).replace('{h}', s.hersteller)}, ${teilName(x.name)}: ${zahl(x.artikel.length)} ${t('artikel_n')}, ${x.artikel.slice(0, 3).map(r => r.nr).join(', ')}. ${t('produkt_text')}`),
+          alt: { de: serieUrl(s, 'de', x.slug), en: serieUrl(s, 'en', x.slug) } });
+      }
+    }
     const seen = new Set();
-    for (const r of katalog().artikel) {
-      /* slug kommt 1:1 aus dem alten Shop (tools/katalog_export.py), damit /produkt/<slug>/ gleich bleibt */
-      if (!r.slug) { r.slug = slugify(r.nr); if (lang === 'de') console.warn(`[katalog] ${r.nr}: kein slug aus dem Shop, verwende ${r.slug}`); }
-      const slug = r.slug;
-      if (seen.has(slug)) throw new Error(`katalog.json: slug "${slug}" kommt doppelt vor`);
-      seen.add(slug);
-      if (r.seite === false) continue;   /* nur in der Suche, keine eigene Seite (alte Adresse -> 301 auf die Suche) */
-      pages.push({ art: 'produkt', lang, url: produktUrl(slug), bereich: '/produkte', artikel: r, noindex: duenn(r),
-        titel: `${r.nr} – ${gname(r.gruppe)} ${t('von')} ${r.hersteller}`,
-        beschreibung: kurz(`${r.nr} ${t('von')} ${r.hersteller}: ${r.beschreibung || gname(r.gruppe)}. ${t('produkt_text')}`),
-        alt: { de: produktUrl(slug, 'de'), en: produktUrl(slug, 'en') } });
+    for (const r of K.artikel) {
+      if (!r.seite) continue;   /* alle anderen alten /produkt/-Adressen leiten auf ihre Serie um (weiterleitung.php) */
+      if (seen.has(r.slug)) throw new Error(`katalog.json: slug "${r.slug}" kommt doppelt vor`);
+      seen.add(r.slug);
+      const b = beschr(r);
+      pages.push({ art: 'produkt', lang, url: produktUrl(r.slug), bereich: '/produkte', artikel: r,
+        titel: `${r.nr} – ${r.serie ? serieTitel(r.serie) : r.hersteller} | ${gname(r.gruppe)}`,
+        beschreibung: kurz(`${r.nr} ${t('von')} ${r.hersteller}${b ? ': ' + b : ''}. ${t('produkt_text')}`),
+        alt: { de: produktUrl(r.slug, 'de'), en: produktUrl(r.slug, 'en') } });
     }
   }
   pages.push({ art: '404', lang: 'de', url: '/404.html', bereich: '', titel: T.de.nicht_gefunden, beschreibung: '', alt: { de: '/', en: '/en/' } });
   const urls = new Set();
   for (const p of pages) { if (urls.has(p.url)) throw new Error('Doppelte URL: ' + p.url); urls.add(p.url); }
   return pages;
+}
+
+/* ---------- Suchindex /katalog-index.json (src/katalog-index.11ty.js) ---------- */
+export function indexDaten() {
+  const K = katalog(), h = [], hi = new Map(), g = [...K.gruppen.keys()], gi = new Map(g.map((x, i) => [x, i])), p = [], pi = new Map();
+  const hNr = (x) => { if (!hi.has(x)) { hi.set(x, h.length); h.push(x); } return hi.get(x); };
+  const seite = (r) => {
+    if (!r.serie) return -1;
+    const s = r.serie, k = s.id + '|' + r.teil;
+    if (!pi.has(k)) {
+      const ts = r.teil ? slug(r.teil) : '';
+      const name = (l) => { LANG = l; return sn(s) + (r.teil ? ' · ' + teilName(r.teil) : ''); };
+      pi.set(k, p.length);
+      p.push([name('de'), hNr(s.hersteller), gi.get(s.gruppe) ?? -1, (LANG = 'de', serieUrl(s, 'de', ts)), (LANG = 'en', serieUrl(s, 'en', ts)), name('en')]);
+    }
+    return pi.get(k);
+  };
+  const a = K.artikel.map(r => {
+    hNr(r.hersteller);
+    const z = [r.nr, seite(r), r.slug === slug(r.nr) ? '' : r.slug, r.seite ? 1 : 0, gi.get(r.gruppe) ?? -1, hi.get(r.hersteller)];
+    const b = r.be || r.b; if (b) z.push(b.length > 90 ? b.slice(0, 89) + "…" : b);
+    return z;
+  });
+  return { h, g, p, a };
+}
+
+/* ---------- Daten für /weiterleitung.php (src/weiterleitung.11ty.js) ----------
+   seiten: Liste [URL deutsch, URL englisch] der Ziele (Serien-, Teil-, Hersteller-, Katalogseite);
+   teile:  { "ab": { "<slug>": Zielnummer, … }, … } nach den ersten zwei Zeichen des slugs; -1 = eigene Artikelseite */
+export function weiterleitungDaten() {
+  const K = katalog(), seiten = [], si = new Map(), teile = {};
+  const ziel = (de, en) => { const k = de + '|' + en; if (!si.has(k)) { si.set(k, seiten.length); seiten.push([de, en]); } return si.get(k); };
+  const teil = (s) => { const k = s.slice(0, 2).replace(/[^a-z0-9]/g, '_'); return teile[k] || (teile[k] = {}); };
+  const fuer = (r) => r.seite ? -1 : ziel(...['de', 'en'].map(l => { LANG = l; return artikelLink(r, l).split('#')[0]; }));
+  ziel(seitenUrl('/produkte', 'de'), seitenUrl('/produkte', 'en'));   /* Nr. 0 = Katalog (Fallback) */
+  for (const r of K.artikel) teil(r.slug)[r.slug] = fuer(r);
+  /* alte Adressen, die nicht mehr im Katalog sind: TDK B-Nummern auf ihre Serie (B + 5 Ziffern), sonst die TDK-Herstellerseite */
+  for (const [sl, nr] of K.entfernt) {
+    if (teil(sl)[sl] !== undefined) continue;
+    const s = /^B\d{5}/i.test(nr) && K.serien.get('tdk-corporation/' + nr.slice(0, 6).toLowerCase());
+    teil(sl)[sl] = s ? ziel(serieUrl(s, 'de'), serieUrl(s, 'en')) : /^B\d{5}/i.test(nr) ? ziel(herstellerUrl('tdk-corporation', 'de'), herstellerUrl(herstellerPendant('tdk-corporation', 'en') || 'tdk-corporation', 'en')) : 0;
+  }
+  return { seiten, teile };
 }

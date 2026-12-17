@@ -139,7 +139,7 @@
     "action": "https://t9fab643f.emailsys1a.net/42/8072/dfe406442e/subscribe/form.html"
   },
   "formulare": {
-    "hinweis_endpoint": "Hier die Adresse des Formular-Dienstes eintragen (z. B. https://formspree.io/f/xxxx). Leer = Vorschau-Modus, es wird nichts gesendet.",
+    "hinweis_endpoint": "Adresse des Formular-Skripts. /kontakt.php liegt auf dem eigenen Server (Hetzner) und schickt jede Anfrage per E-Mail an info@; gespeichert wird nichts. Auf der Vorschau-Adresse wird nie gesendet.",
     "anfrage": {
       "titel": "Kontaktieren Sie uns:",
       "felder": [
@@ -202,13 +202,23 @@
           "label": "Ihre Anfrage",
           "pflicht": true,
           "typ": "text"
+        },
+        {
+          "name": "anhang",
+          "label": "Anhang (optional, z. B. Stückliste oder Zeichnung)",
+          "pflicht": false,
+          "typ": "datei",
+          "formate": ".pdf,.xlsx,.xls,.csv,.docx,.doc,.png,.jpg,.jpeg",
+          "hinweis": "PDF, Excel, Word, CSV oder Bild, max. 5 MB"
         }
       ],
       "einwilligung": "Ich habe die Datenschutzerklärung zur Kenntnis genommen. Ich stimme zu, dass meine Daten und Angaben zur Beantwortung meiner Anfrage elektronisch erhoben und gespeichert werden dürfen.",
       "button": "Anfrage senden",
       "danke": "Vielen Dank! Wir werden in der Regel innerhalb von 24 Stunden antworten.",
       "fehler": "Das hat leider nicht geklappt. Bitte rufen Sie uns an oder schreiben Sie an info@beckmann-elektronik.de."
-    }
+    },
+    "endpoint": "/kontakt.php",
+    "max_mb": 5
   },
   "url_muster": {
     "blog": "/{slug}/",

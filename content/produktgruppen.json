@@ -1,0 +1,261 @@
+{
+ "_hinweis": "Produktgruppen-Seiten unter /our-products/<slug>/ (englisch /en/our-products/<slug_en>/). 'id' und 'untergruppen[].id' müssen genau so heißen wie in der Produktliste (Excel); Namen, slugs und Texte dürfen geändert werden. 'wissen' = Titel des passenden Eintrags in produktwissen.json (deutsch/englisch), dessen Text auf der Gruppenseite erscheint.",
+ "gruppen": [
+  {
+   "id": "Aluminium-Elektrolytkondensatoren",
+   "name": "Aluminium-Elektrolytkondensatoren",
+   "name_en": "Aluminium electrolytic capacitors",
+   "slug": "aluminium-elektrolytkondensatoren",
+   "slug_en": "aluminium-electrolytic-capacitors",
+   "text": "",
+   "text_en": "",
+   "untergruppen": [
+    {
+     "id": "Aluminium-Elektrolytkondensatoren",
+     "name": "Aluminium-Elektrolytkondensatoren",
+     "name_en": "Aluminium electrolytic capacitors",
+     "wissen": "Aluminium-Elektrolyt-Kondensatoren",
+     "wissen_en": "Aluminium electrolytic capacitors"
+    },
+    {
+     "id": "Polymer-Kondensatoren",
+     "name": "Polymer-Kondensatoren",
+     "name_en": "Polymer capacitors",
+     "wissen": "Polymer Elektrolyt-Kondensatoren",
+     "wissen_en": "Polymer electrolytic capacitors"
+    },
+    {
+     "id": "Polymer-Hybrid-Kondensatoren",
+     "name": "Polymer-Hybrid-Kondensatoren",
+     "name_en": "Polymer hybrid capacitors",
+     "wissen": "",
+     "wissen_en": ""
+    }
+   ]
+  },
+  {
+   "id": "Folienkondensatoren",
+   "name": "Folienkondensatoren",
+   "name_en": "Film capacitors",
+   "slug": "folienkondensatoren",
+   "slug_en": "film-capacitors",
+   "text": "",
+   "text_en": "",
+   "untergruppen": [
+    {
+     "id": "Folienkondensatoren",
+     "name": "Folienkondensatoren",
+     "name_en": "Film capacitors",
+     "wissen": "Folienkondensatoren",
+     "wissen_en": "Film capacitors"
+    },
+    {
+     "id": "Entstör-Kondensatoren (X/Y)",
+     "name": "Entstör-Kondensatoren (X/Y)",
+     "name_en": "Suppression capacitors (X/Y)",
+     "wissen": "Entstör-Kondensatoren (X / Y)",
+     "wissen_en": "Suppression capacitors (X / Y)"
+    },
+    {
+     "id": "Metallpapier-Kondensatoren",
+     "name": "Metallpapier-Kondensatoren",
+     "name_en": "Metallised paper capacitors",
+     "wissen": "Metallpapier-Kondensatoren",
+     "wissen_en": "Metallised paper capacitors"
+    }
+   ]
+  },
+  {
+   "id": "Leistungskondensatoren",
+   "name": "Leistungskondensatoren",
+   "name_en": "Power capacitors",
+   "slug": "leistungskondensatoren",
+   "slug_en": "power-capacitors",
+   "text": "",
+   "text_en": "",
+   "untergruppen": [
+    {
+     "id": "DC-Link-Kondensatoren",
+     "name": "DC-Link-Kondensatoren",
+     "name_en": "DC link capacitors",
+     "wissen": "DC-Link Kondensatoren",
+     "wissen_en": "DC link capacitors"
+    },
+    {
+     "id": "Leistungskondensatoren",
+     "name": "Leistungskondensatoren",
+     "name_en": "Power capacitors",
+     "wissen": "Leistungskondensatoren",
+     "wissen_en": "Power capacitors"
+    }
+   ]
+  },
+  {
+   "id": "Keramikkondensatoren",
+   "name": "Keramikkondensatoren",
+   "name_en": "Ceramic capacitors",
+   "slug": "keramikkondensatoren",
+   "slug_en": "ceramic-capacitors",
+   "text": "",
+   "text_en": "",
+   "untergruppen": [
+    {
+     "id": "Keramikkondensatoren",
+     "name": "Keramikkondensatoren",
+     "name_en": "Ceramic capacitors",
+     "wissen": "Keramikkondensatoren",
+     "wissen_en": "Ceramic capacitors"
+    }
+   ]
+  },
+  {
+   "id": "Kondensatoren (Übersicht)",
+   "name": "Tantal-, Doppelschicht- und weitere Kondensatoren",
+   "name_en": "Tantalum, double-layer and other capacitors",
+   "slug": "weitere-kondensatoren",
+   "slug_en": "other-capacitors",
+   "text": "",
+   "text_en": "",
+   "untergruppen": [
+    {
+     "id": "Tantal-Kondensatoren",
+     "name": "Tantal-Kondensatoren",
+     "name_en": "Tantalum capacitors",
+     "wissen": "Tantal-Kondensatoren",
+     "wissen_en": "Tantalum capacitors"
+    },
+    {
+     "id": "Doppelschicht-Kondensatoren",
+     "name": "Doppelschicht-Kondensatoren",
+     "name_en": "Double-layer capacitors",
+     "wissen": "Doppelschicht-Kondensatoren",
+     "wissen_en": "Double-layer capacitors"
+    },
+    {
+     "id": "ohne Untergruppe",
+     "name": "Weitere",
+     "name_en": "Other capacitors",
+     "wissen": "",
+     "wissen_en": ""
+    }
+   ]
+  },
+  {
+   "id": "Induktive Bauelemente & Ferrite",
+   "name": "Induktive Bauelemente & Ferrite",
+   "name_en": "Inductive components & ferrites",
+   "slug": "induktive-bauelemente-ferrite",
+   "slug_en": "inductive-components-ferrites",
+   "text": "",
+   "text_en": "",
+   "untergruppen": [
+    {
+     "id": "Induktivitäten, Drosseln & Spulen",
+     "name": "Induktivitäten, Drosseln & Spulen",
+     "name_en": "Inductors, chokes & coils",
+     "wissen": "Induktivitäten/Drosseln & Spulen",
+     "wissen_en": "Inductors/chokes & coils"
+    },
+    {
+     "id": "Stromkompensierte Drosseln",
+     "name": "Stromkompensierte Drosseln",
+     "name_en": "Current-compensated chokes",
+     "wissen": "Stromkompensierte Drosseln",
+     "wissen_en": "Current-compensated chokes"
+    },
+    {
+     "id": "Transformatoren & Übertrager",
+     "name": "Transformatoren & Übertrager",
+     "name_en": "Transformers",
+     "wissen": "Transformatoren & Übertrager",
+     "wissen_en": "Transformers"
+    },
+    {
+     "id": "Ferrite & Zubehör",
+     "name": "Ferrite & Zubehör",
+     "name_en": "Ferrites & accessories",
+     "wissen": "Ferrite & Zubehör",
+     "wissen_en": "Ferrites & accessories"
+    },
+    {
+     "id": "Ferrite Chip Beads",
+     "name": "Ferrite Chip Beads",
+     "name_en": "Ferrite chip beads",
+     "wissen": "Ferrite Chip Beads",
+     "wissen_en": "Ferrite chip beads"
+    },
+    {
+     "id": "ohne Untergruppe",
+     "name": "Weitere",
+     "name_en": "Other inductive components",
+     "wissen": "",
+     "wissen_en": ""
+    }
+   ]
+  },
+  {
+   "id": "Thermistoren & Temperatursensoren",
+   "name": "Thermistoren & Temperatursensoren",
+   "name_en": "Thermistors & temperature sensors",
+   "slug": "thermistoren-temperatursensoren",
+   "slug_en": "thermistors-temperature-sensors",
+   "text": "",
+   "text_en": "",
+   "untergruppen": [
+    {
+     "id": "NTC-Thermistoren",
+     "name": "NTC-Thermistoren",
+     "name_en": "NTC thermistors",
+     "wissen": "NTC-Thermistoren",
+     "wissen_en": "NTC thermistors"
+    },
+    {
+     "id": "PTC-Thermistoren",
+     "name": "PTC-Thermistoren",
+     "name_en": "PTC thermistors",
+     "wissen": "PTC-Thermistoren",
+     "wissen_en": "PTC thermistors"
+    }
+   ]
+  },
+  {
+   "id": "Varistoren & Überspannungsschutz",
+   "name": "Varistoren & Überspannungsschutz",
+   "name_en": "Varistors & surge protection",
+   "slug": "varistoren-ueberspannungsschutz",
+   "slug_en": "varistors-surge-protection",
+   "text": "",
+   "text_en": "",
+   "untergruppen": [
+    {
+     "id": "Varistoren",
+     "name": "Varistoren",
+     "name_en": "Varistors",
+     "wissen": "Varistoren",
+     "wissen_en": "Varistors"
+    },
+    {
+     "id": "Ableiter",
+     "name": "Ableiter",
+     "name_en": "Surge arresters",
+     "wissen": "Ableiter",
+     "wissen_en": "Surge arresters"
+    },
+    {
+     "id": "TVS-Dioden",
+     "name": "TVS-Dioden",
+     "name_en": "TVS diodes",
+     "wissen": "TVS-Dioden",
+     "wissen_en": "TVS diodes"
+    },
+    {
+     "id": "ohne Untergruppe",
+     "name": "Weitere",
+     "name_en": "Other protection components",
+     "wissen": "",
+     "wissen_en": ""
+    }
+   ]
+  }
+ ]
+}

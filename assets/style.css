@@ -730,3 +730,27 @@ footer .legal{display:flex;justify-content:space-between;align-items:center;gap:
 @keyframes logo-shine{0%{background-position:130% 0}14%,100%{background-position:-30% 0}}
 @keyframes logo-shine-now{from{background-position:130% 0}to{background-position:-30% 0}}
 @media (prefers-reduced-motion: reduce){.brand::after{display:none}}
+
+/* ---------- Katalog: Brotkrumen, Produktgruppen, Serien, sortierbare Tabellen ---------- */
+.krumen{font-size:13px;padding:10px 0;color:var(--muted);background:var(--bg);border-bottom:1px solid var(--line)}
+table.stack th{white-space:nowrap}
+.krumen a{color:inherit}
+.krumen [aria-current]{color:var(--ink)}
+.gruppen{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card.gruppe{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+.card.gruppe:hover{border-color:var(--band);transform:translateY(-2px)}
+.card.gruppe h3{margin:0}
+.card.gruppe .count{margin-top:auto}
+.serienliste{list-style:none;padding:0;margin:8px 0 0;columns:4 180px;column-gap:24px}
+.serienliste li{break-inside:avoid;padding:3px 0}
+.pagehead .teil{white-space:nowrap;opacity:.75}
+details.wissen{margin:0 0 16px}
+details.wissen summary{cursor:pointer;font-weight:600}
+details.wissen .prose{margin-top:10px;max-width:900px}
+.search.eins{grid-template-columns:minmax(0,1fr);max-width:560px}
+button.sort{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.sort::after{content:"↕";opacity:.35;font-size:.9em}
+th[aria-sort=ascending] button.sort::after{content:"↑";opacity:1}
+th[aria-sort=descending] button.sort::after{content:"↓";opacity:1}
+tr.ziel td{background:rgba(4,130,176,.12)}
+tr[id]{scroll-margin-top:90px}

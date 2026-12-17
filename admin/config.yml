@@ -1154,7 +1154,7 @@ collections:
                     label: "Datei"
                     widget: "string"
                     required: false
-                    hint: "Immer content/katalog.json (wird per Skript aus dem Shop erzeugt, nicht im CMS)."
+                    hint: "Wird nicht mehr verwendet: der Katalog kommt aus content/katalog.json (tools/serien_import.py aus der Produktliste, nicht im CMS)."
                   - name: "button_anfrage"
                     label: "Text Anfrage-Button"
                     widget: "string"
@@ -3715,6 +3715,86 @@ collections:
                   label: "Absatz"
                   widget: "text"
         icon: "help"
+  - name: "produktgruppen"
+    label: "Produktgruppen"
+    icon: "category"
+    description: "content/produktgruppen.json · Seiten /our-products/[slug]/ (deutsch und englisch in einer Datei). Serien und Artikel kommen aus der Produktliste (tools/serien_import.py)."
+    editor:
+      preview: false
+    files:
+      - name: "gruppen"
+        label: "Produktgruppen · produktgruppen.json"
+        file: "content/produktgruppen.json"
+        format: "json"
+        icon: "category"
+        fields:
+          - name: "_hinweis"
+            label: "Hinweis für Entwickler"
+            widget: "hidden"
+          - name: "gruppen"
+            label: "Gruppen"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.name}}"
+            allow_add: false
+            allow_remove: false
+            allow_reorder: true
+            fields:
+              - name: "id"
+                label: "Name in der Produktliste"
+                widget: "string"
+                hint: "Genau wie Spalte 'Produktgruppe (Seite)' in der Excel-Liste. Nicht ändern."
+              - name: "name"
+                label: "Name deutsch"
+                widget: "string"
+              - name: "name_en"
+                label: "Name englisch"
+                widget: "string"
+              - name: "slug"
+                label: "URL-Teil deutsch"
+                widget: "string"
+                hint: "Ergibt /our-products/[URL-Teil]/. Nach Veröffentlichung nicht mehr ändern."
+                pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Ziffern und Bindestriche"]
+              - name: "slug_en"
+                label: "URL-Teil englisch"
+                widget: "string"
+                pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Ziffern und Bindestriche"]
+              - name: "text"
+                label: "Einleitung deutsch"
+                widget: "text"
+                required: false
+                hint: "Leer = automatischer Text mit Anzahl Artikel/Serien."
+              - name: "text_en"
+                label: "Einleitung englisch"
+                widget: "text"
+                required: false
+              - name: "untergruppen"
+                label: "Untergruppen"
+                widget: "list"
+                required: false
+                collapsed: true
+                summary: "{{fields.name}}"
+                allow_add: false
+                allow_remove: false
+                fields:
+                  - name: "id"
+                    label: "Name in der Produktliste"
+                    widget: "string"
+                    hint: "Genau wie Spalte 'Untergruppe' in der Excel-Liste. Nicht ändern."
+                  - name: "name"
+                    label: "Name deutsch"
+                    widget: "string"
+                  - name: "name_en"
+                    label: "Name englisch"
+                    widget: "string"
+                  - name: "wissen"
+                    label: "Produktwissen-Eintrag (deutscher Titel)"
+                    widget: "string"
+                    required: false
+                  - name: "wissen_en"
+                    label: "Produktwissen-Eintrag (englischer Titel)"
+                    widget: "string"
+                    required: false
   - name: "bausteine"
     label: "Bausteine"
     icon: "widgets"

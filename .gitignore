@@ -16,6 +16,7 @@ yarn-error.log*
 .env.*
 !.env.example
 *.pem
+kontakt.config.php
 *.key
 
 # Python (tools/katalog_export.py)

@@ -182,7 +182,7 @@ TYPEN = {
     ]),
     "katalog": ("Artikelkatalog mit Suche", [
         S("ueberschrift", "Überschrift"), T("text", "Text"),
-        S("datei", "Datei", hint="Immer content/katalog.json (wird per Skript aus dem Shop erzeugt, nicht im CMS)."),
+        S("datei", "Datei", hint="Wird nicht mehr verwendet: der Katalog kommt aus content/katalog.json (tools/serien_import.py aus der Produktliste, nicht im CMS)."),
         S("button_anfrage", "Text Anfrage-Button"),
     ]),
     "baustein": ("Baustein einfügen (aus Bausteine)", [
@@ -347,6 +347,24 @@ collections = [
      "description": "content/produktwissen.json · englisch content/en/produktwissen.json (erscheint auf Produkte und FAQ)",
      "i18n": True, "editor": {"preview": False},
      "files": [datei("themen", "Themen", sprachpfad("produktwissen.json"), LISTE_PW, icon="help")]},
+    {"name": "produktgruppen", "label": "Produktgruppen", "icon": "category",
+     "description": "content/produktgruppen.json · Seiten /our-products/<slug>/ (deutsch und englisch in einer Datei). Serien und Artikel kommen aus der Produktliste (tools/serien_import.py).",
+     "editor": {"preview": False},
+     "files": [{"name": "gruppen", "label": "Produktgruppen · produktgruppen.json", "file": "content/produktgruppen.json", "format": "json", "icon": "category", "fields": [
+        HINWEIS,
+        f("gruppen", "Gruppen", "list", req=True, collapsed=True, summary="{{fields.name}}", allow_add=False, allow_remove=False, allow_reorder=True, fields=[
+            S("id", "Name in der Produktliste", req=True, hint="Genau wie Spalte 'Produktgruppe (Seite)' in der Excel-Liste. Nicht ändern."),
+            S("name", "Name deutsch", req=True), S("name_en", "Name englisch", req=True),
+            S("slug", "URL-Teil deutsch", req=True, pattern=["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Ziffern und Bindestriche"], hint="Ergibt /our-products/<URL-Teil>/. Nach Veröffentlichung nicht mehr ändern."),
+            S("slug_en", "URL-Teil englisch", req=True, pattern=["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Ziffern und Bindestriche"]),
+            T("text", "Einleitung deutsch", req=False, hint="Leer = automatischer Text mit Anzahl Artikel/Serien."), T("text_en", "Einleitung englisch", req=False),
+            f("untergruppen", "Untergruppen", "list", collapsed=True, summary="{{fields.name}}", allow_add=False, allow_remove=False, fields=[
+                S("id", "Name in der Produktliste", req=True, hint="Genau wie Spalte 'Untergruppe' in der Excel-Liste. Nicht ändern."),
+                S("name", "Name deutsch", req=True), S("name_en", "Name englisch", req=True),
+                S("wissen", "Produktwissen-Eintrag (deutscher Titel)", req=False), S("wissen_en", "Produktwissen-Eintrag (englischer Titel)", req=False),
+            ]),
+        ]),
+     ]}]},
     {"name": "bausteine", "label": "Bausteine", "icon": "widgets",
      "description": "content/bausteine.json · Abschnitte, die auf mehreren Seiten erscheinen (Abschnitt-Typ 'Baustein')",
      "i18n": True, "editor": {"preview": False},

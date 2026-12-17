@@ -139,7 +139,7 @@
     "action": "https://t9fab643f.emailsys1a.net/42/8072/dfe406442e/subscribe/form.html"
   },
   "formulare": {
-    "hinweis_endpoint": "Enter the address of the form service here (e.g. https://formspree.io/f/xxxx). Empty = preview mode, nothing is sent. Use the same value as in content/site.json.",
+    "hinweis_endpoint": "Address of the form script. /kontakt.php runs on our own server (Hetzner) and emails each enquiry to info@; nothing is stored. Nothing is sent on the preview address.",
     "anfrage": {
       "titel": "Contact us:",
       "felder": [
@@ -202,13 +202,23 @@
           "label": "Your enquiry",
           "pflicht": true,
           "typ": "text"
+        },
+        {
+          "name": "anhang",
+          "label": "Attachment (optional, e.g. bill of materials or drawing)",
+          "pflicht": false,
+          "typ": "datei",
+          "formate": ".pdf,.xlsx,.xls,.csv,.docx,.doc,.png,.jpg,.jpeg",
+          "hinweis": "PDF, Excel, Word, CSV or image, max. 5 MB"
         }
       ],
       "einwilligung": "I have read the privacy policy. I agree that my data and details may be collected and stored electronically in order to answer my enquiry.",
       "button": "Send enquiry",
       "danke": "Thank you! We usually reply within 24 hours.",
       "fehler": "Unfortunately that did not work. Please call us or write to info@beckmann-elektronik.de."
-    }
+    },
+    "endpoint": "/kontakt.php",
+    "max_mb": 5
   },
   "url_muster": {
     "blog": "/en/{slug}/",
